@@ -1,0 +1,5 @@
+duckdb>=1.0.0
+pytz
+markdown-it-py
+mdit-py-plugins
+

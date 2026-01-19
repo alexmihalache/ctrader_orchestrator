@@ -1,0 +1,12 @@
+/Users/alexmihalache/ctrader_orchestrator/strategies/tickcapture_v1/tickcapture_v1/obj/Release/net6.0/tickcapture_v1.GeneratedMSBuildEditorConfig.editorconfig
+/Users/alexmihalache/ctrader_orchestrator/strategies/tickcapture_v1/tickcapture_v1/obj/Release/net6.0/tickcapture_v1.csproj.CoreCompileInputs.cache
+/Users/alexmihalache/ctrader_orchestrator/strategies/tickcapture_v1/tickcapture_v1/bin/Release/net6.0/tickcapture_v1.deps.json
+/Users/alexmihalache/ctrader_orchestrator/strategies/tickcapture_v1/tickcapture_v1/bin/Release/net6.0/tickcapture_v1.dll
+/Users/alexmihalache/ctrader_orchestrator/strategies/tickcapture_v1/tickcapture_v1/bin/Release/net6.0/tickcapture_v1.pdb
+/Users/alexmihalache/ctrader_orchestrator/strategies/tickcapture_v1/tickcapture_v1/obj/Release/net6.0/tickcapture_v1.csproj.AssemblyReference.cache
+/Users/alexmihalache/ctrader_orchestrator/strategies/tickcapture_v1/tickcapture_v1/obj/Release/net6.0/tickcapture_v1.AssemblyInfoInputs.cache
+/Users/alexmihalache/ctrader_orchestrator/strategies/tickcapture_v1/tickcapture_v1/obj/Release/net6.0/tickcapture_v1.AssemblyInfo.cs
+/Users/alexmihalache/ctrader_orchestrator/strategies/tickcapture_v1/tickcapture_v1/obj/Release/net6.0/tickcapture_v1.dll
+/Users/alexmihalache/ctrader_orchestrator/strategies/tickcapture_v1/tickcapture_v1/obj/Release/net6.0/refint/tickcapture_v1.dll
+/Users/alexmihalache/ctrader_orchestrator/strategies/tickcapture_v1/tickcapture_v1/obj/Release/net6.0/tickcapture_v1.pdb
+/Users/alexmihalache/ctrader_orchestrator/strategies/tickcapture_v1/tickcapture_v1/obj/Release/net6.0/ref/tickcapture_v1.dll

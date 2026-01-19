@@ -1,0 +1,37 @@
+{
+  "$schema": "https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json",
+  "version": "0.2",
+  "language": "en",
+  "ignorePaths": [
+    "**/.venv/**",
+    "**/__pycache__/**",
+    "artifacts/**",
+    "research_log/results/**"
+  ],
+  "words": [
+    "ansi",
+    "cspell",
+    "ctrader",
+    "duckdb",
+    "jd",
+    "jm",
+    "jsonl",
+    "len",
+    "lr",
+    "plc0415",
+    "mtime",
+    "noqa",
+    "pipsize",
+    "rk",
+    "roi",
+    "ruff",
+    "simons",
+    "tj",
+    "tui",
+    "tickcapture",
+    "ts",
+    "utf",
+    "jid"
+  ]
+}
+

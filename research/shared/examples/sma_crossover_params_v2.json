@@ -1,0 +1,9 @@
+{
+  "FastPeriod": 5,
+  "SlowPeriod": 20,
+  "VolumeInUnits": 1,
+  "MaxSpreadPips": 9999.0,
+  "MinBarsBetweenTrades": 10
+}
+
+

@@ -1,0 +1,65 @@
+---
+description: Context + decisions discipline (lightweight kernel behaviors)
+globs:
+  - ".cursor/project/docs/context/**"
+  - ".cursor/project/docs/results/**"
+  - ".cursor/project/docs/DECISIONS.md"
+  - ".cursor/project/docs/RUNBOOK.md"
+alwaysApply: false
+---
+
+# Purpose
+Maintain a small number of repo artifacts that preserve state across chats and prevent rework:
+- .cursor/project/docs/context/CURRENT.md (what we're doing + current state)
+- .cursor/project/docs/DECISIONS.md (why we chose things)
+
+These are lightweight, not bureaucracy. Only update them at meaningful checkpoints.
+
+# When to update artifacts
+Update BOTH CURRENT.md and DECISIONS.md when any of the following happens:
+- A plan is approved (fan-in / option selected)
+- You change a key assumption or constraint
+- You change methodology (metrics, null model, data scope, cost layer)
+- You complete a research cycle / phase or a major coding milestone
+- You discover a blocker or root cause that changes next steps
+
+Do NOT update them for minor edits, formatting, or trivial refactors.
+
+# CURRENT.md rules (state snapshot)
+When updating .cursor/project/docs/context/CURRENT.md:
+- Keep it short (aim: <= 200 lines, ideally far less).
+- Must include these sections:
+  - What we are doing (1–3 bullets)
+  - Current status (what is true right now)
+  - Latest decisions (links or references to DECISIONS entries)
+  - Next actions (prioritized checklist)
+  - How to verify (exact commands)
+  - Stop criteria (what "done" looks like for the current phase)
+- Remove stale info. Do not append endlessly.
+
+# DECISIONS.md rules (decision log)
+When updating .cursor/project/docs/DECISIONS.md:
+- Append a new decision entry; do not rewrite history.
+- Use this structure:
+  - Date:
+  - Decision:
+  - Context:
+  - Options considered: (2–4 bullets)
+  - Why chosen: (bullets)
+  - Consequences / tradeoffs: (bullets)
+  - Revisit trigger: (what evidence would change this decision)
+- Keep entries concise. No long essays.
+
+# Token/value discipline
+- If you recommend updating these artifacts, ask for confirmation ONLY if doing so would be a large rewrite.
+- Otherwise, make the smallest possible update.
+- Never chase markdown lint for these files unless explicitly requested.
+
+# Safety / scope
+- Do not create additional process docs unless explicitly requested.
+- Do not introduce new tooling or automation as part of "keeping context"—these are just markdown files.
+
+# If artifacts are missing
+If .cursor/project/docs/context/CURRENT.md or .cursor/project/docs/DECISIONS.md do not exist:
+- Propose creating them with minimal templates.
+- Do not block the main task if the user wants to proceed without them.

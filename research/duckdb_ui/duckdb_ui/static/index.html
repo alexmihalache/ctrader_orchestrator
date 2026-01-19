@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DuckDB UI (local)</title>
+    <link rel="stylesheet" href="/static/styles.css?v=20260115-003" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar__title">
+        <div class="brand">DuckDB UI</div>
+        <div class="muted">local • light</div>
+      </div>
+
+      <div class="topbar__actions">
+        <button id="btnTabDuckdb" class="btn btn--tab btn--tab-active" type="button">DuckDB</button>
+        <button id="btnTabJobs" class="btn btn--tab" type="button">Jobs</button>
+        <button id="btnTabDocs" class="btn btn--tab" type="button">Docs</button>
+        <div class="topbar__sep"></div>
+        <button id="btnAddDb" class="btn">Add DB</button>
+        <button id="btnRemoveDb" class="btn" disabled>Remove</button>
+        <button id="btnDisconnect" class="btn btn--warn" disabled>Disconnect</button>
+      </div>
+    </header>
+
+    <main id="pageDuckdb" class="layout">
+      <aside class="panel panel--nav">
+        <div class="panel__header">
+          <div class="panel__title">Databases</div>
+          <div class="panel__subtitle" id="dbStatus">No DB selected</div>
+        </div>
+        <div class="panel__body">
+          <div id="dbList" class="list"></div>
+        </div>
+      </aside>
+
+      <section class="panel panel--main">
+        <div class="panel__header">
+          <div class="panel__title">Query</div>
+          <div class="panel__subtitle" id="connStatus">Disconnected</div>
+        </div>
+        <div class="panel__body">
+          <div class="row row--tight">
+            <button id="btnConnect" class="btn btn--primary" disabled>Connect (read-only)</button>
+            <button id="btnConnectSnapshot" class="btn" disabled>Open snapshot if locked</button>
+            <div class="spacer"></div>
+            <label class="field">
+              <span class="field__label">Max rows</span>
+              <input id="maxRows" class="input input--num" type="number" min="1" max="50000" value="1000" />
+            </label>
+          </div>
+
+          <div class="muted" id="statusDetail"></div>
+
+          <textarea id="sql" class="sql" spellcheck="false">select 1 as ok;</textarea>
+
+          <div class="row">
+            <button id="btnRun" class="btn btn--primary" disabled>Run</button>
+            <button id="btnLoadSchema" class="btn" disabled>Refresh schema</button>
+            <div class="spacer"></div>
+            <div class="muted" id="runMeta"></div>
+          </div>
+
+          <div class="split">
+            <div class="panel panel--sub">
+              <div class="panel__header">
+                <div class="panel__title">Schema</div>
+                <div class="panel__subtitle">tables/views</div>
+              </div>
+              <div class="panel__body">
+                <div id="schema" class="schema"></div>
+              </div>
+            </div>
+
+            <div class="panel panel--sub">
+              <div class="panel__header">
+                <div class="panel__title">Results</div>
+                <div class="panel__subtitle" id="resultMeta"></div>
+              </div>
+              <div class="panel__body">
+                <div id="results" class="results"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <main id="pageJobs" class="layout" style="display: none">
+      <aside class="panel panel--nav">
+        <div class="panel__header">
+          <div class="panel__title">Jobs</div>
+          <div class="panel__subtitle" id="jobsStatus">No artifacts root selected</div>
+        </div>
+        <div class="panel__body">
+          <div class="row row--tight">
+            <label class="field" style="flex: 1">
+              <span class="field__label">Artifacts root</span>
+              <select id="jobsArtifactsRoot" class="input"></select>
+            </label>
+          </div>
+
+          <div class="row row--tight">
+            <button id="btnJobsRefreshRecent" class="btn btn--primary" type="button">Recent</button>
+            <div class="spacer"></div>
+            <label class="field">
+              <span class="field__label">DB enrich</span>
+              <input id="jobsDbEnrich" type="checkbox" />
+            </label>
+            <label class="field">
+              <span class="field__label">Snapshot if locked</span>
+              <input id="jobsDbSnapshot" type="checkbox" />
+            </label>
+          </div>
+
+          <div class="row row--tight">
+            <label class="field" style="flex: 1">
+              <span class="field__label">Manifest</span>
+              <input id="jobsManifestPath" class="input" type="text" placeholder=".../jobs_*.jsonl" />
+            </label>
+          </div>
+          <div class="row row--tight">
+            <button id="btnJobsBrowseManifest" class="btn" type="button">Browse</button>
+            <button id="btnJobsLoadManifest" class="btn btn--primary" type="button">Load</button>
+            <div class="spacer"></div>
+            <button id="btnJobsPrev" class="btn" type="button" disabled>Prev</button>
+            <button id="btnJobsNext" class="btn" type="button" disabled>Next</button>
+          </div>
+
+          <div id="manifestSummary" class="summary" style="display: none">
+            <div class="summary__row">
+              <div class="summary__title">Manifest progress</div>
+              <div class="summary__meta" id="manifestEta"></div>
+              <div class="spacer"></div>
+              <button id="btnManifestRefresh" class="btn" type="button">Refresh</button>
+              <label class="field">
+                <span class="field__label">Auto</span>
+                <input id="manifestAuto" type="checkbox" />
+              </label>
+            </div>
+            <div class="progress">
+              <div class="progress__bar" id="manifestProgressBar" style="width: 0%"></div>
+            </div>
+            <div class="summary__counts" id="manifestCounts"></div>
+            <div class="summary__recent" id="manifestRecent"></div>
+            <div class="summary__recent" id="manifestError"></div>
+
+            <div class="summary__lists">
+              <div class="summary__list">
+                <div class="summary__listTitle">Running (stalled first)</div>
+                <div id="manifestRunning" class="list list--compact"></div>
+              </div>
+              <div class="summary__list">
+                <div class="summary__listTitle">Errors / incomplete</div>
+                <div id="manifestErrors" class="list list--compact"></div>
+              </div>
+
+              <details id="manifestRemainingDetails" class="summary__list">
+                <summary class="summary__listTitle">
+                  Remaining (not started) <span class="muted" id="manifestRemainingCount"></span>
+                </summary>
+                <div class="muted" style="margin: 6px 0 8px 0">Tip: use the table filter “missing” to browse all remaining jobs.</div>
+                <div id="manifestRemaining" class="list list--compact"></div>
+              </details>
+            </div>
+          </div>
+
+          <div class="muted">Use the manifest table on the right to browse jobs + metrics.</div>
+        </div>
+      </aside>
+
+      <section class="panel panel--main">
+        <div class="panel__header">
+          <div class="panel__title">Manifest</div>
+          <div class="panel__subtitle" id="manifestTitle">Load a manifest to see job metrics</div>
+        </div>
+        <div class="panel__body panel__body--vsplit">
+          <div id="manifestTablePane" class="pane pane--table">
+            <div id="manifestTableControls" class="row row--tight sticky">
+              <label class="field">
+                <span class="field__label">Status</span>
+                <select id="jobsFilterStatus" class="input">
+                  <option value="all">all</option>
+                  <option value="running">running</option>
+                  <option value="ok">ok</option>
+                  <option value="error_or_incomplete">error</option>
+                  <option value="missing">missing</option>
+                </select>
+              </label>
+              <label class="field" style="flex: 1">
+                <span class="field__label">Search</span>
+                <input id="jobsFilterSearch" class="input" type="text" placeholder="label / job_id / params_id…" />
+              </label>
+              <label class="field">
+                <span class="field__label">Rows/page</span>
+                <select id="jobsPageSize" class="input">
+                  <option value="100">100</option>
+                  <option value="200" selected>200</option>
+                  <option value="500">500</option>
+                  <option value="1000">1000</option>
+                </select>
+              </label>
+              <button id="btnManifestPrevR" class="btn" type="button">Prev</button>
+              <button id="btnManifestNextR" class="btn" type="button">Next</button>
+              <label class="field">
+                <span class="field__label">Compact</span>
+                <input id="jobsCompact" type="checkbox" />
+              </label>
+              <div class="spacer"></div>
+              <div class="muted" id="manifestTableMeta"></div>
+            </div>
+
+            <div class="row row--tight">
+              <div class="chips">
+                <button id="chipAll" class="btn btn--chip" type="button">All</button>
+                <button id="chipRunning" class="btn btn--chip" type="button">Running</button>
+                <button id="chipError" class="btn btn--chip" type="button">Error</button>
+                <button id="chipMissing" class="btn btn--chip" type="button">Missing</button>
+                <button id="chipOk" class="btn btn--chip" type="button">OK</button>
+              </div>
+              <div class="spacer"></div>
+              <label class="field">
+                <span class="field__label">Select top</span>
+                <input id="jobsSelectTopN" class="input input--num" type="number" min="1" max="5000" value="25" />
+              </label>
+              <button id="btnSelectTopN" class="btn" type="button">Select</button>
+              <button id="btnClearSelection" class="btn" type="button">Clear</button>
+              <button id="btnOpenNextSelected" class="btn btn--primary" type="button">Open next selected</button>
+            </div>
+
+            <div class="tableWrap">
+              <table id="manifestTable"></table>
+            </div>
+          </div>
+
+          <div id="splitter" class="splitter" title="Drag to resize"></div>
+
+          <div id="jobDetailPane" class="pane pane--detail">
+            <div class="row">
+              <div class="panel__subtitle" id="jobDetailMeta">Select a job</div>
+              <div class="spacer"></div>
+              <div id="jobStatusChip" class="chip chip--muted">no job</div>
+            </div>
+
+            <div class="row">
+              <button id="btnJobRefresh" class="btn" type="button" disabled>Refresh</button>
+              <label class="field">
+                <span class="field__label">Auto-refresh</span>
+                <input id="jobAutoRefresh" type="checkbox" />
+              </label>
+              <div class="spacer"></div>
+              <button id="btnOpenReportHtml" class="btn" type="button" disabled>Open report.html</button>
+            </div>
+
+            <div id="jobCards" class="cards"></div>
+
+            <div class="tabs">
+              <button id="tabOverview" class="tab tab--active" type="button">Overview</button>
+              <button id="tabParams" class="tab" type="button">Params</button>
+              <button id="tabLogs" class="tab" type="button">Logs</button>
+              <button id="tabFiles" class="tab" type="button">Files</button>
+            </div>
+
+            <div id="jobViewOverview" class="jobview">
+              <div class="muted" id="jobOverviewMeta"></div>
+              <div class="row row--tight">
+                <button id="btnChartFit" class="btn" type="button">Fit</button>
+                <button id="btnChartReset" class="btn" type="button">Reset</button>
+                <div class="spacer"></div>
+                <div class="muted" id="chartMeta"></div>
+              </div>
+              <div class="chart">
+                <svg id="equityChart" preserveAspectRatio="none"></svg>
+              </div>
+              <pre id="jobOverviewJson" class="pre"></pre>
+            </div>
+
+            <div id="jobViewParams" class="jobview" style="display: none">
+              <div class="row row--tight">
+                <label class="field" style="flex: 1">
+                  <span class="field__label">cbotset path</span>
+                  <input id="cbotsetPath" class="input" type="text" readonly />
+                </label>
+                <button id="btnCopyCbotset" class="btn" type="button" disabled>Copy</button>
+              </div>
+              <div class="muted" id="cbotsetPathNote"></div>
+              <div id="jobParams" class="kv"></div>
+            </div>
+
+            <div id="jobViewLogs" class="jobview" style="display: none">
+              <div class="row row--tight">
+                <button id="btnTailStdout" class="btn" type="button" disabled>Refresh stdout</button>
+                <button id="btnTailStderr" class="btn" type="button" disabled>Refresh stderr</button>
+                <div class="spacer"></div>
+                <div class="muted" id="logsMeta"></div>
+              </div>
+              <div class="split split--logs">
+                <pre id="stdoutBox" class="pre"></pre>
+                <pre id="stderrBox" class="pre"></pre>
+              </div>
+            </div>
+
+            <div id="jobViewFiles" class="jobview" style="display: none">
+              <div id="jobFiles" class="list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <main id="pageDocs" class="layout" style="display: none">
+      <aside class="panel panel--nav">
+        <div class="panel__header">
+          <div class="panel__title">Docs</div>
+          <div class="panel__subtitle" id="docsStatus">Pick a root</div>
+        </div>
+        <div class="panel__body">
+          <div class="row row--tight">
+            <label class="field" style="flex: 1">
+              <span class="field__label">Root</span>
+              <select id="docsRoot" class="input"></select>
+            </label>
+          </div>
+          <div class="row row--tight">
+            <button id="btnDocsUp" class="btn" type="button" disabled>Up</button>
+            <button id="btnDocsRefresh" class="btn" type="button" disabled>Refresh</button>
+            <div class="spacer"></div>
+            <label class="field" style="flex: 1">
+              <span class="field__label">Search</span>
+              <input id="docsSearch" class="input" type="text" placeholder="filter…" />
+            </label>
+          </div>
+          <div class="row row--tight">
+            <label class="field" style="flex: 1">
+              <span class="field__label">Custom root</span>
+              <input id="docsRootPath" class="input" type="text" placeholder="/abs/path/within/allowed_roots" />
+            </label>
+            <button id="btnDocsUseRoot" class="btn" type="button">Use</button>
+          </div>
+          <div class="muted" id="docsPath"></div>
+          <div id="docsList" class="list"></div>
+        </div>
+      </aside>
+
+      <section class="panel panel--main">
+        <div class="panel__header">
+          <div class="panel__title">Markdown</div>
+          <div class="panel__subtitle" id="docsTitle">Select a .md file</div>
+          <div class="row row--tight" style="margin-top: 10px">
+            <div class="spacer"></div>
+            <button id="btnDocsFocus" class="btn" type="button">Full screen</button>
+            <button id="btnDocsTocToggle" class="btn" type="button">Minimize TOC</button>
+            <button id="btnDocsOpenExternal" class="btn" type="button" disabled>Open raw</button>
+          </div>
+        </div>
+        <div class="panel__body panel__body--vsplit">
+          <div id="docsTocPane" class="pane pane--table" style="height: 160px">
+            <div class="row row--tight sticky">
+              <div class="panel__subtitle">Table of contents</div>
+            </div>
+            <div id="docsToc" class="list list--compact"></div>
+          </div>
+          <div id="docsSplitter" class="splitter" title="Drag to resize"></div>
+          <div class="pane pane--detail">
+            <div id="docsContent" class="md"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="dlgBrowse" class="dialog">
+      <form method="dialog" class="dialog__card">
+        <div class="dialog__header">
+          <div>
+            <div class="dialog__title">Add DuckDB file</div>
+            <div class="muted" id="browsePath"></div>
+          </div>
+          <button class="btn" value="cancel">Close</button>
+        </div>
+        <div class="dialog__body">
+          <div class="row row--tight">
+            <label class="field">
+              <span class="field__label">Root</span>
+              <select id="rootSelect" class="input"></select>
+            </label>
+            <button id="btnUp" class="btn" type="button" disabled>Up</button>
+          </div>
+          <div id="browseList" class="list list--browse"></div>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlgPickManifest" class="dialog">
+      <form method="dialog" class="dialog__card">
+        <div class="dialog__header">
+          <div>
+            <div class="dialog__title">Pick manifest (`.jsonl`)</div>
+            <div class="muted" id="manifestBrowsePath"></div>
+          </div>
+          <button class="btn" value="cancel">Close</button>
+        </div>
+        <div class="dialog__body">
+          <div class="row row--tight">
+            <label class="field">
+              <span class="field__label">Root</span>
+              <select id="manifestRootSelect" class="input"></select>
+            </label>
+            <button id="btnManifestUp" class="btn" type="button" disabled>Up</button>
+          </div>
+          <div id="manifestBrowseList" class="list list--browse"></div>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="/static/app.js?v=20260115-003"></script>
+  </body>
+</html>
+

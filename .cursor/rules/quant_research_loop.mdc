@@ -1,0 +1,56 @@
+---
+description: Quant research loop (repo-wide) — experiments + methods registry
+globs:
+  - "research/experiments/**"
+  - "research/methods/**"
+alwaysApply: false
+---
+
+# Quant Research Loop (repo-wide)
+
+This rule adapts `documentation/quant_research_agent_loop_spec.md` to the existing track system:
+
+- **Current state** lives in `docs/context/tracks/<TRK>/CURRENT.md`.
+- **Decisions** are appended to `docs/DECISIONS.MD` with `[TRK: <TRK>]`.
+- **Raw logs** go to `tmp/agent/<TRK>/...` and are referenced by path.
+- **Experiments** live in `research/experiments/EXP-YYYYMMDD-NNN/`.
+- **Methods registry** is repo-wide under `research/methods/`.
+
+## Modes
+
+### Exploration (fast)
+Required minimum:
+- hypothesis (mechanism + falsifier)
+- data scope (instrument/timeframe/window)
+- **Data Window Validity Gate output** in `sanity.md`
+- quick snapshot vs trivial baseline
+- next step (expected information gain)
+
+### Validation (strict)
+Any “this works” claim requires:
+- `plan.md` that includes: null, baselines, OOS plan, after-cost metrics, robustness, tails/confounds.
+- required gates below must be addressed (explicitly in `results.md`).
+
+## Hard gates (Validation unless noted)
+- **Data Window Validity Gate** (mandatory in both modes): presence/coverage/non-degeneracy; mark INVALID when violated.
+- **Leakage Gate**: features must be strictly prior to labels/horizon; use leakage trap tests if uncertain.
+- **Baseline Discipline**: compare to do-nothing + naive baseline + strong baseline when available; after-cost.
+- **OOS / Walk-forward**: time-based splits (no random shuffle without justification).
+- **Cost & execution realism**: include spread/commission/slippage proxy; show sensitivity curve when edge is small.
+- **Robustness**: pass at least two (walk-forward stability, regime split, parameter perturbation, subsampling).
+- **Tail risk & concentration**: max drawdown, worst 1%/5%, top-N concentration.
+- **Confounding checks**: test at least one suspected confounder when results look strong.
+
+## Method registry discipline (mandatory)
+When a method is used:
+- Ensure its card exists in `research/methods/METHODS.yml`.
+- Append a usage record to `research/methods/USAGE_LOG.ndjson`.
+- Regenerate scorecard: `python3 research/methods/build_scorecard.py`.
+
+## Reproducibility metadata (mandatory)
+Each experiment must include `RUN_METADATA.json` with:
+- command executed + timestamps + exit_code
+- environment fingerprint (best effort)
+- dataset identifiers (best effort)
+- code reference(s)
+

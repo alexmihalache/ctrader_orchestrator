@@ -1,0 +1,12 @@
+{
+  "start": "2024-01-02 00:00",
+  "end": "2024-01-02 00:10",
+  "commission": 0.0,
+  "starting_balance": 10000.0,
+  "profile": "DEFAULT",
+  "metadata_json": {
+    "note": "Uses CTRADER_SYMBOL/CTRADER_PERIOD from .env; 10-minute window to keep data load small"
+  }
+}
+
+

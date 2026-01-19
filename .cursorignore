@@ -1,0 +1,34 @@
+**/bin/**
+**/obj/**
+**/.venv/**
+**/node_modules/**
+**/__pycache__/**
+
+# Large/raw artifacts
+# **/*.parquet
+# **/*.duckdb
+# **/*.csv
+# **/*.tsv
+# **/*.zip
+# **/*.tar
+# **/*.gz
+
+## Raw logs and agent temp
+# **/*.log
+# tmp/agent/**
+# .cursor/project/tmp/agent/**
+
+!tmp/agent/_hooks/
+!tmp/agent/_hooks/**
+!.cursor/project/tmp/agent/_hooks/
+!.cursor/project/tmp/agent/_hooks/**
+
+# Generated reports
+# **/report.html
+# **/reports/**
+
+## Allow Cursor hook audit reports/state (needed for self-correction + debugging gating)
+!tmp/agent/_hooks/reports/
+!tmp/agent/_hooks/reports/**
+!.cursor/project/tmp/agent/_hooks/reports/
+!.cursor/project/tmp/agent/_hooks/reports/**

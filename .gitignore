@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+.venv
+venv/
+
+# Artifacts (generated)
+artifacts/
+
+# Research workspaces (generated)
+research/**/artifacts/
+
+# Generated catalog outputs (rebuildable)
+research/catalog/INDEX.jsonl
+research/catalog/exports/
+
+# OS / IDE
+.DS_Store
+.vscode/
+
+# Secrets / local env
+.env
+.env.*
+env_preview.txt
+env_preview*.txt
+
+# Agent temp
+.cursor/project/tmp/agent/
+.cursor/project/tmp/tmp/
+tmp/agent/
+
+# Research notebooks / transient
+research/**/.ipynb_checkpoints/
+research/**/.jupyter/
+
+
+
+# Research workspaces (real trading data - do not commit)
+research/workspaces/
+
+# Cursor plans (internal planning artifacts)
+.cursor/plans/
+
+# Database files
+*.duckdb
+*.duckdb.wal
+*.db
+
+# Additional OS files
+Thumbs.db

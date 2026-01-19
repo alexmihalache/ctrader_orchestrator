@@ -1,0 +1,16 @@
+{
+  "experiment_id": "EXP-20260119-001",
+  "mode": "exploration",
+  "data_scope": {
+    "instruments": [],
+    "timeframes": [],
+    "window": null,
+    "timezone": "UTC",
+    "session_boundary": null
+  },
+  "params": {},
+  "seeds": {},
+  "dataset_ids": {},
+  "notes": ""
+}
+

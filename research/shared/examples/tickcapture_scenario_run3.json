@@ -1,0 +1,14 @@
+{
+  "symbol": "NAS100_SB",
+  "period": "t1",
+  "start": "2024-01-02 00:00",
+  "end": "2024-01-02 00:05",
+  "commission": 0.0,
+  "starting_balance": 10000.0,
+  "profile": "DEFAULT",
+  "metadata_json": {
+    "note": "5-minute tick window; explicitly includes symbol/period (no .env defaults)"
+  }
+}
+
+

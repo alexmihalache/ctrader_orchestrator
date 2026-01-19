@@ -1,0 +1,7 @@
+research/experiments/EXP-20260119-001/ (templates only; no code executed)
+
+# When used for a real run, include:
+# - script path(s)
+# - commit hash (if available)
+# - key entry points and config references
+

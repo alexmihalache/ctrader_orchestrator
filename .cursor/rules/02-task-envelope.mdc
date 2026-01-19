@@ -1,0 +1,20 @@
+---
+description: Task envelope + stop criteria
+globs:
+  - ".cursor/project/tasks/**"
+  - ".cursor/project/docs/context/**"
+  - ".cursor/project/docs/results/**"
+alwaysApply: false
+---
+
+# Task envelope (required for non-trivial work)
+If the request is more than a tiny edit, start by producing:
+
+1) Objective (1 sentence)
+2) Constraints (bullets)
+3) Touch-points (files/dirs likely to change)
+4) Acceptance criteria (bullets)
+5) Verification (exact commands)
+6) Stop criteria (when to stop iterating)
+
+Do not begin coding until the envelope is stated OR the user explicitly says "skip planning".

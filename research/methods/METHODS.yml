@@ -1,0 +1,52 @@
+version: 1
+purpose: >
+  Repo-wide method catalog for the quant research loop.
+  Method usage is logged in USAGE_LOG.ndjson and summarized in METHOD_SCORECARD.csv.
+
+method_cards:
+  - method_id: data_window_validity_gate
+    name: Data Window Validity Gate
+    tags: [data_integrity, sanity_checks, mandatory]
+    status: preferred
+    problem_signals:
+      - "Any feature/result computed over a time window (session/rolling/first N minutes)"
+      - "Unexpectedly many zeros, constants, or NaNs"
+    how_to:
+      - "Compute observation counts per window; record % windows with 0 observations."
+      - "Compute timestamp coverage and declare timezone/session boundary."
+      - "Check degeneracy: % zeros, #unique, variance/IQR."
+      - "Hard stop: mark experiment INVALID if %0-obs windows exceeds tolerance."
+    failure_modes:
+      - "Wrong timezone/session boundary yields empty windows."
+      - "Missing data coerced to zeros/constants."
+    evidence_refs: []
+
+  - method_id: leakage_trap_tests
+    name: Leakage Trap Tests (Shifts & Placebos)
+    tags: [leakage, sanity_checks, validation]
+    status: preferred
+    problem_signals:
+      - "Performance seems too good"
+      - "Complex feature pipelines or joins"
+    how_to:
+      - "Placebo horizon test."
+      - "Shift labels forward/back; verify performance degrades when it should."
+      - "Shuffle labels (block-aware if needed)."
+    failure_modes:
+      - "Pipeline manufactures alpha via leakage or target encoding."
+    evidence_refs: []
+
+  - method_id: baseline_discipline
+    name: Baseline Discipline
+    tags: [evaluation, baselines, validation, mandatory]
+    status: preferred
+    problem_signals:
+      - "Any claim of improvement"
+    how_to:
+      - "Always include: do-nothing, naive/random-frequency, simple heuristic baseline."
+      - "Include strongest known baseline from this repo when available."
+      - "Compare after-cost metrics, not just gross."
+    failure_modes:
+      - "Strawman baselines create false confidence."
+    evidence_refs: []
+

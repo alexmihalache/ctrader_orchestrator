@@ -1,0 +1,14 @@
+{
+  "symbol": "USDJPY_SB",
+  "period": "d1",
+  "start": "2024-01-02 00:00",
+  "end": "2024-12-31 23:59",
+  "commission": 0.0,
+  "starting_balance": 1000.0,
+  "profile": "DEFAULT",
+  "metadata_json": {
+    "note": "TSMOM v1 daily backtest window (2024 full year) with £1000 start for this market"
+  }
+}
+
+

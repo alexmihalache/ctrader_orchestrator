@@ -1,0 +1,12 @@
+/Users/alexmihalache/ctrader_orchestrator/research/shared/strategies/barcapture_v1/barcapture_v1/bin/Debug/net6.0/barcapture_v1.deps.json
+/Users/alexmihalache/ctrader_orchestrator/research/shared/strategies/barcapture_v1/barcapture_v1/bin/Debug/net6.0/barcapture_v1.dll
+/Users/alexmihalache/ctrader_orchestrator/research/shared/strategies/barcapture_v1/barcapture_v1/bin/Debug/net6.0/barcapture_v1.pdb
+/Users/alexmihalache/ctrader_orchestrator/research/shared/strategies/barcapture_v1/barcapture_v1/obj/Debug/net6.0/barcapture_v1.csproj.AssemblyReference.cache
+/Users/alexmihalache/ctrader_orchestrator/research/shared/strategies/barcapture_v1/barcapture_v1/obj/Debug/net6.0/barcapture_v1.GeneratedMSBuildEditorConfig.editorconfig
+/Users/alexmihalache/ctrader_orchestrator/research/shared/strategies/barcapture_v1/barcapture_v1/obj/Debug/net6.0/barcapture_v1.AssemblyInfoInputs.cache
+/Users/alexmihalache/ctrader_orchestrator/research/shared/strategies/barcapture_v1/barcapture_v1/obj/Debug/net6.0/barcapture_v1.AssemblyInfo.cs
+/Users/alexmihalache/ctrader_orchestrator/research/shared/strategies/barcapture_v1/barcapture_v1/obj/Debug/net6.0/barcapture_v1.csproj.CoreCompileInputs.cache
+/Users/alexmihalache/ctrader_orchestrator/research/shared/strategies/barcapture_v1/barcapture_v1/obj/Debug/net6.0/barcapture_v1.dll
+/Users/alexmihalache/ctrader_orchestrator/research/shared/strategies/barcapture_v1/barcapture_v1/obj/Debug/net6.0/refint/barcapture_v1.dll
+/Users/alexmihalache/ctrader_orchestrator/research/shared/strategies/barcapture_v1/barcapture_v1/obj/Debug/net6.0/barcapture_v1.pdb
+/Users/alexmihalache/ctrader_orchestrator/research/shared/strategies/barcapture_v1/barcapture_v1/obj/Debug/net6.0/ref/barcapture_v1.dll

@@ -1,0 +1,18 @@
+{
+  "pack_id": "PACK-<YYYY-MM-DD>-<TRK>-<NNN>",
+  "pcid": "<SET_ON_INSTALL>",
+  "track": "<TRK>",
+  "scid": "<SCID>",
+  "included": [
+    "artifacts/CURRENT.md",
+    "artifacts/CHECKPOINT.md",
+    "artifacts/RESULTS.md",
+    "artifacts/DECISIONS.md"
+  ],
+  "source_paths": {
+    "track_current": ".cursor/project/docs/context/tracks/<TRK>/CURRENT.md",
+    "checkpoint": ".cursor/project/docs/context/tracks/<TRK>/checkpoints/<CPID>.md",
+    "results_latest": ".cursor/project/docs/results/tracks/<TRK>/latest.md"
+  }
+}
+

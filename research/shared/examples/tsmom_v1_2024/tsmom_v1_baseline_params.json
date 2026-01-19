@@ -1,0 +1,19 @@
+{
+  "LookbackBars": 60,
+  "SignalThresholdPct": 0.0,
+  "AllowLong": true,
+  "AllowShort": true,
+  "RiskPerTradePct": 1.0,
+  "AtrPeriod": 14,
+  "StopAtrMult": 2.5,
+  "TakeProfitAtrMult": 5.0,
+  "UseTrailingStop": true,
+  "TrailAtrMult": 3.0,
+  "MaxHoldingBars": 0,
+  "CloseOnNeutral": false,
+  "MaxSpreadPips": 9999.0,
+  "MinBarsBetweenEntries": 1,
+  "MaxVolumeInUnits": 0
+}
+
+

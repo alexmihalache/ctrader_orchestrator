@@ -1,0 +1,14 @@
+{
+  "symbol": "NAS100_SB",
+  "period": "m1",
+  "start": "2024-01-02 00:00",
+  "end": "2024-01-02 03:00",
+  "commission": 0.0,
+  "starting_balance": 10000.0,
+  "profile": "DEFAULT",
+  "metadata_json": {
+    "note": "3-hour M1 backtest window to keep data load modest while still generating trades"
+  }
+}
+
+

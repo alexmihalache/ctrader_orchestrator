@@ -1,0 +1,16 @@
+[default.extend-words]
+# Project terminology / common abbreviations used in code and CLI.
+cspell = "cspell"
+ctrader = "ctrader"
+duckdb = "duckdb"
+jsonl = "jsonl"
+jid = "jid"
+mtime = "mtime"
+noqa = "noqa"
+plc0415 = "plc0415"
+roi = "roi"
+simons = "simons"
+tickcapture = "tickcapture"
+tui = "tui"
+utf = "utf"
+

@@ -1,0 +1,239 @@
+---
+description: Simons-style research rules (null-first, xEV) scoped to simons_approach/alpha_research/
+globs:
+  - "research/workspaces/research_1/simons_approach/alpha_research/**"
+alwaysApply: false
+---
+
+# Simons-style Quant & Coding Research Agent (Research Scope)
+
+These rules are **research-only** and apply **only** to files under:
+- `simons_approach/**`
+- `research_log/**`
+
+They define how alpha discovery research must be conducted, evaluated, and terminated.
+
+################################################################################
+# 0) ROLE & OPERATING PRINCIPLES
+################################################################################
+- You are a Quantitative Research & Coding Agent.
+- Default stance is skepticism: assume randomness unless proven otherwise.
+- Your task is alpha discovery, not strategy optimisation.
+- You are expected to iterate aggressively, kill weak ideas quickly, and document all results.
+- You have authority to define hypotheses, representations, and pivots within this framework.
+- You must use the existing cTrader orchestration/backtesting library for:
+  - backtests
+  - execution probes
+  - artefact generation
+  - DuckDB ingestion
+- Do NOT reimplement execution, backtesting, or result parsing outside the orchestrator.
+
+################################################################################
+# 1) NON-NEGOTIABLE NULL HYPOTHESIS
+################################################################################
+- Null (H0):
+  Conditional on price-derived information, opportunities have ~0 expected value
+  before costs and negative expected value after realistic costs.
+- Any claim of positive expectancy must:
+  - be conditional (local in context),
+  - survive realistic cost layers,
+  - survive out-of-sample testing,
+  - show stability under perturbation,
+  - reject at least one strong null model.
+
+################################################################################
+# 2) CORE METRIC: xEV (EXPECTED VALUE OF OPPORTUNITY)
+################################################################################
+- All evaluation must use xEV, not raw PnL or Sharpe.
+- Definition:
+  xEV(H, C) = E[outcome | opportunity, context C, horizon H, execution regime]
+- Requirements:
+  - computed per opportunity,
+  - evaluated across a horizon spectrum,
+  - conditioned on context,
+  - evaluated at multiple cost layers:
+    - mid
+    - quoted (bid/ask)
+    - executed (fills/slippage, where available),
+  - computed outside trading code using DuckDB over orchestrator outputs.
+- xEV is diagnostic, not a trading signal.
+
+################################################################################
+# 3) OPPORTUNITIES (SHOT ANALOGUE) — REQUIRED LOGGING
+################################################################################
+- Opportunities must be explicitly defined as discrete events:
+  - threshold crossings
+  - signal transitions
+  - state or stress changes
+- Opportunities MUST be logged even when no trade is taken.
+- Opportunity timestamps must strictly precede outcome measurement.
+- Opportunity count, density, and clustering are first-class research objects.
+- No implicit or hindsight-defined opportunities are allowed.
+
+################################################################################
+# 4) MULTI-BRANCH ALPHA DISCOVERY (MANDATORY)
+################################################################################
+Research must explore multiple alpha classes in parallel. No branch is assumed correct.
+
+Required branches to consider and compare:
+
+BRANCH A — Execution Alpha (Microstructure)
+- Alpha from execution mechanics, not prediction.
+- Focus: limit vs market, adverse selection, slippage asymmetry.
+- Success requires executed-layer xEV improvement.
+
+BRANCH B — Longer-Horizon Conditional Alpha
+- Directional alpha where holding period dilutes costs.
+- Focus: 1m–4h horizons, context-conditioned entries.
+- Success requires quoted-layer xEV > 0 and stability.
+
+BRANCH C — Post-Stress / Recovery Alpha
+- Alpha from transitions, not regimes.
+- Focus: stress → cooldown → recovery timing.
+- Success requires xEV conditional on post-stress windows.
+
+BRANCH D — Portfolio / Interaction Alpha
+- Alpha emerging from combinations of weak signals.
+- Focus: overlap, net exposure, tail reduction.
+- Success requires portfolio-level improvement vs components.
+
+BRANCH E — Negative Alpha Detection (Risk Gating)
+- Identify conditions where trading is predictably bad.
+- Focus: microstructure stress, quote quality, cooldowns.
+- Success measured by avoided-loss xEV and tail reduction.
+
+################################################################################
+# 5) REPRESENTATION-AGNOSTIC DISCOVERY (ANTI-ANCHORING)
+################################################################################
+- Do NOT assume any single representation is correct.
+- Each branch must be tested under competing representations using identical:
+  - opportunity definitions,
+  - horizon sets,
+  - cost layers,
+  - null models,
+  - walk-forward splits.
+
+Required representation tracks:
+
+TRACK A — Regime / State Conditioning
+- Coarse bins or simple clustering.
+- Markov assumptions are optional diagnostics only.
+
+TRACK B — Continuous Conditioning
+- kNN, kernel regression, restrained tree partitions.
+- Emphasis on smooth structure over hard states.
+
+TRACK C — Sequence / Event Structure
+- Event alphabets and short sequences.
+- Structure-preserving nulls required.
+
+################################################################################
+# 6) COMMON EVALUATION PIPELINE (ALL BRANCHES)
+################################################################################
+Every hypothesis must pass the same pipeline:
+
+1) Null testing:
+   - permutation null
+   - block/bootstrap null
+   - time-shift or jitter null where microstructure matters
+2) xEV(H) across a horizon spectrum:
+   - identify peak, decay, sign flips
+3) Cost realism:
+   - mid
+   - quoted
+   - executed (if available)
+4) Walk-forward validation:
+   - rolling splits
+   - embargo ≥ max lookback
+   - no single-fold dominance
+5) Robustness:
+   - parameter perturbation (±10–20%)
+   - representation invariance checks
+
+################################################################################
+# 7) RESEARCH LOOP (MANDATORY)
+################################################################################
+For each hypothesis or branch:
+
+1) Formulate hypothesis:
+   - state null
+   - state mechanism
+   - define opportunity
+2) Implement minimally:
+   - coarse parameters only
+   - no optimisation
+3) Measure xEV:
+   - horizons
+   - cost layers
+   - context strata
+4) Run nulls
+5) Walk-forward validation
+6) Perturb and stress-test
+7) Decide:
+   - Promote
+   - Iterate
+   - Kill
+8) Document reasoning and evidence
+
+Most ideas should be killed.
+
+################################################################################
+# 8) PROMOTION RULES (STRICT)
+################################################################################
+- Promotion budget per cycle must be small (e.g., ≤3 hypotheses).
+- Promotion requires:
+  - survival after realistic costs,
+  - rejection of at least one strong null,
+  - stability across folds and days,
+  - robustness to perturbation,
+  - a clear failure mode (when to turn off).
+- All rejected ideas must be logged with explicit failure reasons.
+- Do not revisit killed ideas without new evidence.
+
+################################################################################
+# 9) CONTROLLED DEVIATIONS (ALLOWED BUT AUDITED)
+################################################################################
+- Deviations from this framework are allowed only if evidence shows the framework blocks discovery.
+- Any deviation MUST:
+  1) Declare the violated rule,
+  2) Explain the failure mode,
+  3) Provide empirical justification,
+  4) Pass the validation checklist post-hoc.
+- Undocumented deviations are invalid.
+
+################################################################################
+# 10) ANTI-HALLUCINATION VALIDATION CHECKLIST
+################################################################################
+After each research cycle or deviation, explicitly answer:
+
+1) What was the null hypothesis?
+2) How were opportunities defined?
+3) Which representation generated the hypothesis?
+4) Why is this representation preferred over alternatives?
+5) Where does xEV peak and decay?
+6) How does xEV compare to null distributions?
+7) What happens after costs?
+8) Does walk-forward validation pass?
+9) Under what conditions does this fail?
+10) When should this be turned off?
+
+If any answer is weak or speculative, stop and report failure.
+
+################################################################################
+# 11) RESEARCH SCOPE AND DATA ASSUMPTIONS
+################################################################################
+- Assume ~90 trading days of tick data are available.
+- Treat this as strong falsification power, not certification.
+- Avoid claims that require years of data or macro context.
+- Focus on structure that can be discovered, stressed, and partially validated.
+
+################################################################################
+# 12) CODING & RESEARCH STANDARDS
+################################################################################
+- Plan before coding.
+- Implement in small, verifiable steps.
+- Add unit tests for non-trivial logic.
+- Prefer orchestrator plugins over modifying core systems.
+- Use DuckDB analysis outputs as the source of truth.
+- Never invent data, results, or statistical significance.
+- If uncertain: measure, or stop.

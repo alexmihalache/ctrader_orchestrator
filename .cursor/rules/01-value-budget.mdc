@@ -1,0 +1,37 @@
+---
+description: Value-first + token budget
+alwaysApply: true
+---
+
+# Priority
+1) Correct behavior + runnable
+2) Tests/build pass
+3) Optional cleanup (only if requested or CI-blocking)
+
+# Definitions
+- Blocking = compile/build/test/runtime failure or wrong results.
+- Non-blocking = style/format/docs/markdown/naming/whitespace.
+
+# Execution-first
+- Try the minimal check first (build/test/smoke). If it passes: stop.
+- If you cannot run (missing data/creds/external deps): output exact run command(s) + success signal; do not substitute linting.
+
+# Lint/format (strict)
+- Do not run linters/formatters by default.
+- Only run/fix lint/format if: (a) CI/pre-commit will fail, or (b) it directly fixes a blocking defect, or (c) user asked.
+- "Direct defect" includes: runtime exception, incorrect logic/types, resource leak, concurrency hazard, security issue.
+- Never treat purely stylistic warnings as defects.
+
+# Docs/Markdown
+- Never run/chase markdown/doc lint unless user asked.
+- Do not reformat docs unless required for the change.
+
+# Scope
+- Touch only necessary files. No repo-wide cleanup/refactors/formatting.
+- If a tool suggests mass changes: stop and ask.
+
+# Reporting
+- If non-blocking issues remain: mention in one line; max 3 items from touched files only.
+
+# Verification
+- Prefer build/compile + targeted test/smoke. Do not add lint/doc checks unless CI requires.

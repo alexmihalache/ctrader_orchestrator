@@ -1,0 +1,20 @@
+---
+description: Python rules
+globs: ["**/*.py"]
+alwaysApply: false
+---
+
+# Python standards
+- Prefer type hints for public functions.
+- Prefer small pure functions; avoid hidden global state.
+- Use pathlib, not stringly-typed paths.
+- Log clearly; avoid print in libraries (ok in scripts).
+- If adding dependencies: update the relevant lock/config and justify why.
+
+# Verification
+- Provide a minimal runnable snippet or pytest command.
+
+# Lint severity
+- Treat lint warnings as optional unless they cause test failures or runtime issues.
+- Fix only the warnings directly related to the code you touched (no drive-by cleanup).
+

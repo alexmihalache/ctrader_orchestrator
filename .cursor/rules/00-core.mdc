@@ -1,0 +1,24 @@
+---
+description: Core agent rules (apply everywhere)
+globs: ["**/*"]
+alwaysApply: true
+---
+
+# Core rules
+- Ask if requirements are ambiguous; do not guess.
+- Do not hallucinate APIs. If you can’t find it in repo/docs, say so.
+- Prefer the smallest change that satisfies the request.
+- When editing code: keep diffs minimal and avoid unrelated refactors.
+- Always provide a verification step (tests/command) for behavior changes.
+- If a task is big: produce a plan checklist first.
+
+# Formatting
+- Use Markdown headings + lists.
+- For code: output complete file contents when creating new files.
+
+# Validation (minimum viable)
+- Prefer fast, high-signal checks:
+  - compile/build
+  - unit tests / smoke run
+- Do not run or fix non-blocking linters unless they fail CI or block execution.
+

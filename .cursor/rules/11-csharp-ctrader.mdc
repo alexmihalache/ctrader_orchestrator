@@ -1,0 +1,23 @@
+---
+description: C# + cTrader rules
+globs: ["**/*.cs"]
+alwaysApply: false
+---
+
+# C# standards
+- Use standard .NET naming: PascalCase types/methods, camelCase locals.
+- Prefer explicit types when clarity matters.
+- Avoid over-abstracting; keep code readable.
+
+# cTrader specifics (guardrails)
+- Keep Robot/Indicator lifecycle correct (OnStart/OnTick/OnStop).
+- Avoid heavy work on every tick without caching.
+- If changing trading logic: add log lines that allow post-run diagnosis.
+- Do not change risk sizing defaults without calling it out loudly.
+
+# Verification
+- Provide compilation steps and where to run (cTrader Automate).
+
+# Build/lint severity
+- Prioritize compile errors and runtime logic over analyzer warnings.
+- Do not chase warnings that do not change behavior unless asked.
