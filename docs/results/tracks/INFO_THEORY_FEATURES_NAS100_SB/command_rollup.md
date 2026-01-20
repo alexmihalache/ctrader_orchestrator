@@ -1,0 +1,122 @@
+# Command rollup
+TRK: INFO_THEORY_FEATURES_NAS100_SB
+
+- Source of truth: `tmp/agent/_hooks/commands.jsonl` (append-only)
+- This file is a durable rollup (appended by `stop_validate`)
+
+- 2026-01-19T18:10:23Z ts=1768846223 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=5d6547c7-af7d-4957-bee3-a22849f72a6a perm=allow reason=allow
+  - cmd: `date -u +"%Y-%m-%dT%H:%M:%SZ"`
+- 2026-01-19T18:12:10Z ts=1768846330 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a355c06d-75d4-4621-89b2-a794b1973ceb perm=allow reason=allow
+  - cmd: `command -v uv >/dev/null 2>&1 && echo "uv:yes" || echo "uv:no"`
+- 2026-01-19T18:12:28Z ts=1768846348 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a355c06d-75d4-4621-89b2-a794b1973ceb perm=allow reason=long_output_hint
+  - cmd: `uv run python research/methods/build_scorecard.py`
+- 2026-01-19T18:14:35Z ts=1768846475 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=allow
+  - cmd: `test -f "research/workspaces/research_1/artifacts/results.duckdb" && echo "results.duckdb:yes" || echo "results.duckdb:no"`
+- 2026-01-19T18:15:20Z ts=1768846520 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=allow
+  - cmd: `true`
+- 2026-01-19T18:16:01Z ts=1768846561 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=allow
+  - cmd: `test -f "/Applications/cTrader.app/Contents/MacOS/cTrader.Mac" && echo "ctrader_bin:yes" || echo "ctrader_bin:no"`
+- 2026-01-19T18:16:49Z ts=1768846609 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=long_output_hint
+  - cmd: `ARTIFACTS_ROOT="$PWD/research/workspaces/research_1/artifacts" && uv run python run_cli.py build-dotnet --artifacts-root "$ARTIFACTS_ROOT" --strategy-id barcapture_v1 --csproj "res…`
+- 2026-01-19T18:17:01Z ts=1768846621 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=long_output_hint
+  - cmd: `ARTIFACTS_ROOT="$PWD/research/workspaces/research_1/artifacts" && uv run python run_cli.py --artifacts-root "$ARTIFACTS_ROOT" build-dotnet --strategy-id barcapture_v1 --csproj "res…`
+- 2026-01-19T18:17:19Z ts=1768846639 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=long_output_hint
+  - cmd: `ARTIFACTS_ROOT="$PWD/research/workspaces/research_1/artifacts" && uv run python run_cli.py --artifacts-root "$ARTIFACTS_ROOT" run-job --help`
+- 2026-01-19T18:17:30Z ts=1768846650 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=allow
+  - cmd: `mkdir -p "research/workspaces/research_1/info_theory_features_nas100_sb/bars" && echo "bars_dir:ok"`
+- 2026-01-19T18:17:50Z ts=1768846670 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=long_output_hint
+  - cmd: `ARTIFACTS_ROOT="$PWD/research/workspaces/research_1/artifacts" && uv run python run_cli.py --artifacts-root "$ARTIFACTS_ROOT" params-add --strategy-id barcapture_v1 --file "researc…`
+- 2026-01-19T18:17:58Z ts=1768846678 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=allow
+  - cmd: `ARTIFACTS_ROOT="$PWD/research/workspaces/research_1/artifacts" && test -f "$ARTIFACTS_ROOT/builds/barcapture_v1/4c07c088ec44/barcapture_v1.algo" && echo "algo:yes" || echo "algo:no…`
+- 2026-01-19T18:18:00Z ts=1768846680 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=long_output_hint
+  - cmd: `ARTIFACTS_ROOT="$PWD/research/workspaces/research_1/artifacts" && uv run python run_cli.py --artifacts-root "$ARTIFACTS_ROOT" run-job --strategy-id barcapture_v1 --build-id 4c07c08…`
+- 2026-01-19T18:18:21Z ts=1768846701 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=long_output_hint
+  - cmd: `ARTIFACTS_ROOT="$PWD/research/workspaces/research_1/artifacts" && uv run python run_cli.py --artifacts-root "$ARTIFACTS_ROOT" run-job --strategy-id barcapture_v1 --build-id 4c07c08…`
+- 2026-01-19T18:20:34Z ts=1768846834 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=long_output_hint
+  - cmd: `uv run python -c "import numpy, pandas; print('ok', numpy.__version__, pandas.__version__)"`
+- 2026-01-19T18:23:09Z ts=1768846989 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=long_output_hint
+  - cmd: `uv run python research/experiments/EXP-20260119-004/run_screen.py`
+- 2026-01-19T18:23:42Z ts=1768847022 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=long_output_hint
+  - cmd: `uv run python research/experiments/EXP-20260119-004/run_screen.py`
+- 2026-01-19T18:23:59Z ts=1768847039 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=long_output_hint
+  - cmd: `uv run python -c "import pandas as pd; df=pd.read_csv('research/experiments/EXP-20260119-004/artifacts/feature_screen_rankings.csv'); print('rows',len(df),'cols',len(df.columns)); …`
+- 2026-01-19T18:24:10Z ts=1768847050 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=long_output_hint
+  - cmd: `uv run python -c "import pandas as pd; import numpy as np; from pathlib import Path; files=[('IS','research/workspaces/research_1/info_theory_features_nas100_sb/bars/NAS100_SB_bars…`
+- 2026-01-19T18:27:08Z ts=1768847228 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=long_output_hint
+  - cmd: `uv run python research/experiments/EXP-20260119-004/run_screen.py`
+- 2026-01-19T18:27:24Z ts=1768847244 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=long_output_hint
+  - cmd: `uv run python -c "import pandas as pd; df=pd.read_csv('research/experiments/EXP-20260119-004/artifacts/feature_screen_rankings.csv'); print('rows',len(df)); print(df[['feature_id',…`
+- 2026-01-19T18:27:40Z ts=1768847260 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=deny reason=naked_background
+  - cmd: `uv run python -c "import pandas as pd; from datetime import datetime; windows={'IS':('2024-01-02 00:00','2024-03-31 22:00'),'OOS1':('2024-04-01 00:00','2024-06-30 22:00'),'OOS2':('…`
+- 2026-01-19T18:28:59Z ts=1768847339 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=deny reason=naked_background
+  - cmd: `uv run python -c "import pandas as pd; windows={'IS':('2024-01-02 00:00','2024-03-31 22:00'),'OOS1':('2024-04-01 00:00','2024-06-30 22:00'),'OOS2':('2024-07-01 00:00','2024-09-30 2…`
+- 2026-01-19T18:29:57Z ts=1768847397 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=deny reason=naked_background
+  - cmd: `uv run python -c "import pandas as pd; windows={'IS':('2024-01-02 00:00','2024-03-31 22:00'),'OOS1':('2024-04-01 00:00','2024-06-30 22:00'),'OOS2':('2024-07-01 00:00','2024-09-30 2…`
+- 2026-01-19T18:30:21Z ts=1768847421 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=deny reason=naked_background
+  - cmd: `uv run python -c "import pandas as pd; windows={'IS':('2024-01-02 00:00','2024-03-31 22:00'),'OOS1':('2024-04-01 00:00','2024-06-30 22:00'),'OOS2':('2024-07-01 00:00','2024-09-30 2…`
+- 2026-01-19T18:31:48Z ts=1768847508 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=deny reason=naked_background
+  - cmd: `uv run python -c "import pandas as pd; windows={'IS':('2024-01-02 00:00','2024-03-31 22:00'),'OOS1':('2024-04-01 00:00','2024-06-30 22:00'),'OOS2':('2024-07-01 00:00','2024-09-30 2…`
+- 2026-01-19T18:31:57Z ts=1768847517 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=allow
+  - cmd: `pwd`
+- 2026-01-19T18:32:27Z ts=1768847547 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=long_output_hint
+  - cmd: `uv run python -c "print('hello')"`
+- 2026-01-19T18:32:40Z ts=1768847560 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=long_output_hint
+  - cmd: `uv run python -c "import pandas as pd; windows={'IS':('2024-01-02 00:00','2024-03-31 22:00'),'OOS1':('2024-04-01 00:00','2024-06-30 22:00'),'OOS2':('2024-07-01 00:00','2024-09-30 2…`
+- 2026-01-19T18:32:51Z ts=1768847571 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=deny reason=naked_background
+  - cmd: `uv run python -c "import pandas as pd; windows={'IS':('2024-01-02 00:00','2024-03-31 22:00'),'OOS1':('2024-04-01 00:00','2024-06-30 22:00'),'OOS2':('2024-07-01 00:00','2024-09-30 2…`
+- 2026-01-19T18:32:57Z ts=1768847577 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=long_output_hint
+  - cmd: `uv run python -c "import pandas as pd; windows={'IS':('2024-01-02 00:00','2024-03-31 22:00'),'OOS1':('2024-04-01 00:00','2024-06-30 22:00'),'OOS2':('2024-07-01 00:00','2024-09-30 2…`
+- 2026-01-19T18:33:12Z ts=1768847592 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=deny reason=naked_background
+  - cmd: `uv run python -c "import pandas as pd; df=pd.read_csv('research/workspaces/research_1/info_theory_features_nas100_sb/bars/NAS100_SB_bars__m5__EXP-20260119-004_IS.csv.gz',compressio…`
+- 2026-01-19T18:33:18Z ts=1768847598 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=deny reason=naked_background
+  - cmd: `uv run python -c "import pandas as pd; df=pd.read_csv('research/workspaces/research_1/info_theory_features_nas100_sb/bars/NAS100_SB_bars__m5__EXP-20260119-004_OOS1.csv.gz',compress…`
+- 2026-01-19T18:33:21Z ts=1768847601 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=deny reason=naked_background
+  - cmd: `uv run python -c "import pandas as pd; df=pd.read_csv('research/workspaces/research_1/info_theory_features_nas100_sb/bars/NAS100_SB_bars__m5__EXP-20260119-004_OOS2.csv.gz',compress…`
+- 2026-01-19T18:33:40Z ts=1768847620 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=long_output_hint
+  - cmd: `uv run python -c "import pandas as pd; print('pandas_ok')"`
+- 2026-01-19T18:33:45Z ts=1768847625 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=long_output_hint
+  - cmd: `uv run python -c "import pandas as pd; df=pd.read_csv('research/workspaces/research_1/info_theory_features_nas100_sb/bars/NAS100_SB_bars__m5__EXP-20260119-004_IS.csv.gz',compressio…`
+- 2026-01-19T18:33:54Z ts=1768847634 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=deny reason=naked_background
+  - cmd: `uv run python -c "import pandas as pd; df=pd.read_csv('research/workspaces/research_1/info_theory_features_nas100_sb/bars/NAS100_SB_bars__m5__EXP-20260119-004_IS.csv.gz',compressio…`
+- 2026-01-19T18:34:02Z ts=1768847642 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=deny reason=naked_background
+  - cmd: `uv run python -c "import pandas as pd; df=pd.read_csv('research/workspaces/research_1/info_theory_features_nas100_sb/bars/NAS100_SB_bars__m5__EXP-20260119-004_IS.csv.gz',compressio…`
+- 2026-01-19T18:34:16Z ts=1768847656 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=long_output_hint
+  - cmd: `uv run python -c "import pandas as pd; df=pd.read_csv('research/workspaces/research_1/info_theory_features_nas100_sb/bars/NAS100_SB_bars__m5__EXP-20260119-004_IS.csv.gz',compressio…`
+- 2026-01-19T18:34:36Z ts=1768847676 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=long_output_hint
+  - cmd: `uv run python -c "import pandas as pd; df=pd.read_csv('research/workspaces/research_1/info_theory_features_nas100_sb/bars/NAS100_SB_bars__m5__EXP-20260119-004_IS.csv.gz',compressio…`
+- 2026-01-19T18:34:41Z ts=1768847681 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=long_output_hint
+  - cmd: `uv run python -c "import pandas as pd; df=pd.read_csv('research/workspaces/research_1/info_theory_features_nas100_sb/bars/NAS100_SB_bars__m5__EXP-20260119-004_OOS1.csv.gz',compress…`
+- 2026-01-19T18:34:42Z ts=1768847682 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=long_output_hint
+  - cmd: `uv run python -c "import pandas as pd; df=pd.read_csv('research/workspaces/research_1/info_theory_features_nas100_sb/bars/NAS100_SB_bars__m5__EXP-20260119-004_OOS2.csv.gz',compress…`
+- 2026-01-19T18:35:17Z ts=1768847717 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=long_output_hint
+  - cmd: `uv run python -c "import pandas as pd; df=pd.read_csv('research/experiments/EXP-20260119-004/artifacts/feature_screen_rankings.csv');`
+- 2026-01-19T18:35:33Z ts=1768847733 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=long_output_hint
+  - cmd: `uv run python -c "import pandas as pd; df=pd.read_csv('research/experiments/EXP-20260119-004/artifacts/feature_screen_rankings.csv');`
+- 2026-01-19T18:35:39Z ts=1768847739 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=long_output_hint
+  - cmd: `uv run python -c "import pandas as pd; df=pd.read_csv('research/experiments/EXP-20260119-004/artifacts/feature_screen_rankings.csv');`
+- 2026-01-19T18:35:46Z ts=1768847746 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=long_output_hint
+  - cmd: `uv run python -c "import pandas as pd; df=pd.read_csv('research/experiments/EXP-20260119-004/artifacts/feature_screen_rankings.csv'); def fam(s):`
+- 2026-01-19T18:36:04Z ts=1768847764 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=long_output_hint
+  - cmd: `uv run python -c "import pandas as pd; df=pd.read_csv('research/experiments/EXP-20260119-004/artifacts/feature_screen_rankings.csv'); fam=df['feature_id'].map(lambda s: 'calendar' …`
+- 2026-01-19T18:37:41Z ts=1768847861 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=long_output_hint
+  - cmd: `uv run python research/experiments/EXP-20260119-004/run_leakage_tests.py`
+- 2026-01-19T18:40:45Z ts=1768848045 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=long_output_hint
+  - cmd: `ARTIFACTS_ROOT="$PWD/research/workspaces/research_1/artifacts" && uv run python run_cli.py --artifacts-root "$ARTIFACTS_ROOT" strategy-add --strategy-id info_m5_feature_gate_v1 --s…`
+- 2026-01-19T18:41:21Z ts=1768848081 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=long_output_hint
+  - cmd: `ARTIFACTS_ROOT="$PWD/research/workspaces/research_1/artifacts" && ALGO="$ARTIFACTS_ROOT/builds/info_m5_feature_gate_v1/6483ea82fdb4/info_m5_feature_gate_v1.algo" && uv run python r…`
+- 2026-01-19T18:43:57Z ts=1768848237 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=long_output_hint
+  - cmd: `uv run python -c "import json; from pathlib import Path; AR=Path('research/workspaces/research_1/artifacts'); jobs={'roll_high_50_dist_atr14':{'IS':'1d9851013b846f72','OOS1':'68c04…`
+- 2026-01-19T18:44:14Z ts=1768848254 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=long_output_hint
+  - cmd: `uv run python -c "import json; from pathlib import Path; AR=Path('research/workspaces/research_1/artifacts'); jobs={'roll_high_50_dist_atr14':{'IS':'1d9851013b846f72','OOS1':'68c04…`
+- 2026-01-19T18:44:21Z ts=1768848261 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=long_output_hint
+  - cmd: `ARTIFACTS_ROOT="$PWD/research/workspaces/research_1/artifacts" && uv run python run_cli.py --artifacts-root "$ARTIFACTS_ROOT" report-metrics --job-id 1d9851013b846f72`
+- 2026-01-19T18:44:36Z ts=1768848276 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=long_output_hint
+  - cmd: `uv run python -c "import json; from pathlib import Path; r=json.loads((Path('research/workspaces/research_1/artifacts/jobs/1d9851013b846f72/raw/report.json')).read_text()); print(s…`
+- 2026-01-19T18:44:50Z ts=1768848290 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=long_output_hint
+  - cmd: `uv run python -c "import json; from pathlib import Path; AR=Path('research/workspaces/research_1/artifacts'); jobs={'roll_high_50_dist_atr14':{'IS':'1d9851013b846f72','OOS1':'68c04…`
+- 2026-01-19T18:44:57Z ts=1768848297 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=long_output_hint
+  - cmd: `uv run python -c "import json; from pathlib import Path; AR=Path('research/workspaces/research_1/artifacts'); jobs={'roll_high_50_dist_atr14':{'IS':'1d9851013b846f72','OOS1':'68c04…`
+- 2026-01-19T18:45:59Z ts=1768848359 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=allow
+  - cmd: `date -u +"%Y-%m-%dT%H:%M:%SZ"`
+- 2026-01-19T18:46:43Z ts=1768848403 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=long_output_hint
+  - cmd: `uv run python research/methods/build_scorecard.py`

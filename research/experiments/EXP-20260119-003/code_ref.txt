@@ -1,0 +1,6 @@
+EXP-20260119-003 code references (fill as code is touched)
+
+- research/experiments/EXP-20260119-003/{plan,sanity,results,decision}.md
+- (TBD) analysis scripts for computing proxy features and diagnostics
+- (TBD) base strategy integration points for gate/sizer
+

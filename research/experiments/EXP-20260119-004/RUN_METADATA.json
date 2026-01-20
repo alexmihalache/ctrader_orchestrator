@@ -1,0 +1,25 @@
+{
+  "experiment_id": "EXP-20260119-004",
+  "command": "multiple (see research/experiments/EXP-20260119-004/results.md)",
+  "start_time_utc": "2026-01-19T18:00:00Z",
+  "end_time_utc": "2026-01-19T18:50:00Z",
+  "exit_code": 0,
+  "environment": {
+    "python": "uv run python",
+    "uv_lock_hash": null,
+    "pip_freeze_hash": null,
+    "container_digest": null
+  },
+  "repo": {
+    "git_commit": null,
+    "dirty": null
+  },
+  "datasets": [],
+  "artifacts": [
+    "research/experiments/EXP-20260119-004/artifacts/feature_screen_rankings.csv",
+    "research/experiments/EXP-20260119-004/artifacts/run_summary.json",
+    "research/experiments/EXP-20260119-004/artifacts/leakage_trap_tests.json"
+  ],
+  "notes": "Executed: bar exports via barcapture_v1 (jobs: f7f5429246b80539, 97341afe19031a21, 9f70baee1f1fd703), screening script run_screen.py, leakage tests run_leakage_tests.py, and minimal feature monetization backtests via info_m5_feature_gate_v1 (jobs: 1d9851013b846f72, 68c04cc9cc1ac70f, 0ddcdccba40fd35b, 3acdb473b2811b47, 208d1a7ed18ac59b, 0daceb2fbe351936, 042db89f88976b0b, 74cb3653ee98eae4, 716e583ad9fa70b9)."
+}
+

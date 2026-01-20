@@ -1,0 +1,27 @@
+{
+  "experiment_id": "EXP-20260119-002",
+  "command": "python3 run_cli.py (strategy-add, scenario-add, params-add, build-dotnet, run-job, report-metrics) + python3 research/methods/build_scorecard.py",
+  "start_time_utc": "2026-01-19T00:00:00Z",
+  "end_time_utc": "2026-01-19T01:15:00Z",
+  "exit_code": 0,
+  "environment": {
+    "python": "python3",
+    "uv_lock_hash": null,
+    "pip_freeze_hash": null,
+    "container_digest": null
+  },
+  "repo": {
+    "git_commit": null,
+    "dirty": null
+  },
+  "datasets": [],
+  "artifacts": [
+    "research/experiments/EXP-20260119-002/results.md",
+    "research/experiments/EXP-20260119-002/sanity.md",
+    "research/experiments/EXP-20260119-002/decision.md",
+    "tmp/agent/ALPHA_SPRINT_M5_NAS100_SB/last_cmd.log",
+    "research/methods/METHOD_SCORECARD.csv"
+  ],
+  "notes": "Backtests executed via cTrader.Mac CLI; individual run artifacts are under research/workspaces/research_1/artifacts/jobs/<job_id>/raw/ (referenced in results.md)."
+}
+

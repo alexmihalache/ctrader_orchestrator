@@ -2,8 +2,8 @@
 
 This plan implements the **greenfield minimal, agent-friendly cTrader backtest harness** described in:
 
-- `documentation/CTRADER_MINIMAL_HARNESS_ARCHITECTURE.md`
-- `documentation/GREENFIELD_TRANSFER__CTRADER_HARNESS_CONTEXT_AND_CODE.md`
+- `core/documentation/CTRADER_MINIMAL_HARNESS_ARCHITECTURE.md`
+- `core/documentation/GREENFIELD_TRANSFER__CTRADER_HARNESS_CONTEXT_AND_CODE.md`
 
 The guiding constraints from the docs:
 
@@ -25,7 +25,7 @@ The guiding constraints from the docs:
     - Report parsing (HTML with embedded JSON: `<script id="backtesting-report">`).
   - DuckDB storage with idempotent-ish upserts keyed by `job_id`.
   - Minimal CLI surface to compose: build, params add/grid, scenario add, run job/sweep, parse, analyze compare.
-  - Deterministic artifact layout under `artifacts/`.
+  - Deterministic artifact layout under the configured artifacts root (`--artifacts-root`; default `research/workspaces/research_1/artifacts/`).
 
 - **Explicitly out-of-scope (initially)**:
   - Live trading / execution against broker.

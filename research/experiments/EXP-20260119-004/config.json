@@ -1,0 +1,56 @@
+{
+  "experiment_id": "EXP-20260119-004",
+  "mode": "exploration",
+  "data_scope": {
+    "instruments": [
+      "NAS100_SB"
+    ],
+    "timeframes": [
+      "M5"
+    ],
+    "window": {
+      "IS": "2024-01-02 00:00..2024-03-31 22:00",
+      "OOS1": "2024-04-01 00:00..2024-06-30 22:00",
+      "OOS2": "2024-07-01 00:00..2024-09-30 22:00"
+    },
+    "timezone": "UTC",
+    "session_boundary": {
+      "type": "daily_time_utc",
+      "time": "22:00",
+      "flat_required": false
+    }
+  },
+  "params": {
+    "primary_target": "fwd_return_sign",
+    "target_horizons_bars": [
+      6
+    ],
+    "warmup_bars": 200,
+    "x_discretization": {
+      "type": "rolling_quantile_bins",
+      "bins": 10
+    },
+    "y_discretization": {
+      "type": "binary",
+      "threshold": 0.0
+    },
+    "null_calibration": {
+      "type": "block_permutation",
+      "block_size_bars": 48,
+      "permutations": 200
+    },
+    "time_buckets": [
+      "monthly",
+      "utc_tod_bucket",
+      "vol_tercile"
+    ],
+    "feature_family_caps": {
+      "max_per_family": 5,
+      "max_families": 20
+    }
+  },
+  "seeds": {},
+  "dataset_ids": {},
+  "notes": "Exploration only: finalize windows + targets before running screening; do not tune on OOS."
+}
+

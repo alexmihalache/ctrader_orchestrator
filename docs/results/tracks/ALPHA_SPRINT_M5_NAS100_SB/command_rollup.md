@@ -1,0 +1,66 @@
+# Command rollup
+TRK: ALPHA_SPRINT_M5_NAS100_SB
+
+- Source of truth: `tmp/agent/_hooks/commands.jsonl` (append-only)
+- This file is a durable rollup (appended by `stop_validate`)
+
+- 2026-01-19T15:09:11Z ts=1768835351 conv=d2612d71-2c59-4d03-9f71-01cd3c16cd1a gen=d3613cde-389d-4a3d-9ad6-4c79bbd79254 perm=allow reason=allow
+  - cmd: `set -o pipefail; mkdir -p tmp/agent/ALPHA_SPRINT_M5_NAS100_SB && python3 run_cli.py --help 2>&1 | tee tmp/agent/ALPHA_SPRINT_M5_NAS100_SB/last_cmd.log`
+- 2026-01-19T15:09:29Z ts=1768835369 conv=d2612d71-2c59-4d03-9f71-01cd3c16cd1a gen=d3613cde-389d-4a3d-9ad6-4c79bbd79254 perm=allow reason=allow
+  - cmd: `set -o pipefail; \`
+- 2026-01-19T15:09:42Z ts=1768835382 conv=d2612d71-2c59-4d03-9f71-01cd3c16cd1a gen=d3613cde-389d-4a3d-9ad6-4c79bbd79254 perm=allow reason=allow
+  - cmd: `set -o pipefail; \`
+- 2026-01-19T15:10:36Z ts=1768835436 conv=d2612d71-2c59-4d03-9f71-01cd3c16cd1a gen=d3613cde-389d-4a3d-9ad6-4c79bbd79254 perm=allow reason=allow
+  - cmd: `set -o pipefail; python3 run_cli.py run-job --strategy-id alpha_m5_rex_carry_v1 --build-id 4d1e675961b8 --params-id 012defecba72 --scenario-id 4b41a4140a98 --ctrader-bin "${CTRADER…`
+- 2026-01-19T15:11:56Z ts=1768835516 conv=d2612d71-2c59-4d03-9f71-01cd3c16cd1a gen=d3613cde-389d-4a3d-9ad6-4c79bbd79254 perm=allow reason=allow
+  - cmd: `set -o pipefail; for p in "/Applications/cTrader.app/Contents/MacOS/cTrader.Mac" "/Applications/cTrader.app/Contents/MacOS/cTrader" "/Applications/cTrader.app/Contents/MacOS/cTrade…`
+- 2026-01-19T15:12:04Z ts=1768835524 conv=d2612d71-2c59-4d03-9f71-01cd3c16cd1a gen=d3613cde-389d-4a3d-9ad6-4c79bbd79254 perm=allow reason=allow
+  - cmd: `set -o pipefail; python3 run_cli.py run-job --strategy-id alpha_m5_rex_carry_v1 --build-id 4d1e675961b8 --params-id 012defecba72 --scenario-id 4b41a4140a98 --ctrader-bin "/Applicat…`
+- 2026-01-19T15:13:05Z ts=1768835585 conv=d2612d71-2c59-4d03-9f71-01cd3c16cd1a gen=d3613cde-389d-4a3d-9ad6-4c79bbd79254 perm=allow reason=allow
+  - cmd: `set -o pipefail; \`
+- 2026-01-19T15:13:14Z ts=1768835594 conv=d2612d71-2c59-4d03-9f71-01cd3c16cd1a gen=d3613cde-389d-4a3d-9ad6-4c79bbd79254 perm=allow reason=allow
+  - cmd: `set -o pipefail; python3 run_cli.py run-job --strategy-id alpha_m5_rex_carry_v1 --build-id 33df8cd17b9b --params-id 012defecba72 --scenario-id 4b41a4140a98 --ctrader-bin "/Applicat…`
+- 2026-01-19T15:14:13Z ts=1768835653 conv=d2612d71-2c59-4d03-9f71-01cd3c16cd1a gen=d3613cde-389d-4a3d-9ad6-4c79bbd79254 perm=allow reason=allow
+  - cmd: `set -o pipefail; python3 run_cli.py report-metrics --job-id da4d15abfe7a0197 2>&1 | tee tmp/agent/ALPHA_SPRINT_M5_NAS100_SB/last_cmd.log`
+- 2026-01-19T15:14:36Z ts=1768835676 conv=d2612d71-2c59-4d03-9f71-01cd3c16cd1a gen=d3613cde-389d-4a3d-9ad6-4c79bbd79254 perm=allow reason=allow
+  - cmd: `set -o pipefail; python3 run_cli.py run-job --strategy-id alpha_m5_failed_breakout_mr_v1 --build-id 4e5dcf77eb07 --params-id 77210bbbf558 --scenario-id 4b41a4140a98 --ctrader-bin "…`
+- 2026-01-19T15:14:59Z ts=1768835699 conv=d2612d71-2c59-4d03-9f71-01cd3c16cd1a gen=d3613cde-389d-4a3d-9ad6-4c79bbd79254 perm=allow reason=allow
+  - cmd: `set -o pipefail; python3 run_cli.py report-metrics --job-id efd41d07956aa14a 2>&1 | tee tmp/agent/ALPHA_SPRINT_M5_NAS100_SB/last_cmd.log`
+- 2026-01-19T15:15:08Z ts=1768835708 conv=d2612d71-2c59-4d03-9f71-01cd3c16cd1a gen=d3613cde-389d-4a3d-9ad6-4c79bbd79254 perm=allow reason=allow
+  - cmd: `set -o pipefail; python3 run_cli.py run-job --strategy-id alpha_m5_tod_drift_v1 --build-id bc957679adfd --params-id 81eff69d9a5e --scenario-id 4b41a4140a98 --ctrader-bin "/Applicat…`
+- 2026-01-19T15:15:25Z ts=1768835725 conv=d2612d71-2c59-4d03-9f71-01cd3c16cd1a gen=d3613cde-389d-4a3d-9ad6-4c79bbd79254 perm=allow reason=allow
+  - cmd: `set -o pipefail; python3 run_cli.py report-metrics --job-id 9b74ea6a831357c1 2>&1 | tee tmp/agent/ALPHA_SPRINT_M5_NAS100_SB/last_cmd.log`
+- 2026-01-19T15:15:49Z ts=1768835749 conv=d2612d71-2c59-4d03-9f71-01cd3c16cd1a gen=d3613cde-389d-4a3d-9ad6-4c79bbd79254 perm=allow reason=allow
+  - cmd: `set -o pipefail; python3 run_cli.py run-job --strategy-id baseline_random_frequency_m5_v1 --build-id 1098df1b7962 --params-id 9c063c07d12a --scenario-id 4b41a4140a98 --ctrader-bin …`
+- 2026-01-19T15:16:07Z ts=1768835767 conv=d2612d71-2c59-4d03-9f71-01cd3c16cd1a gen=d3613cde-389d-4a3d-9ad6-4c79bbd79254 perm=allow reason=allow
+  - cmd: `set -o pipefail; python3 run_cli.py report-metrics --job-id fd51e2dd47fa4855 2>&1 | tee tmp/agent/ALPHA_SPRINT_M5_NAS100_SB/last_cmd.log`
+- 2026-01-19T15:16:10Z ts=1768835770 conv=d2612d71-2c59-4d03-9f71-01cd3c16cd1a gen=d3613cde-389d-4a3d-9ad6-4c79bbd79254 perm=allow reason=allow
+  - cmd: `set -o pipefail; python3 run_cli.py run-job --strategy-id baseline_naive_momentum_m5_v1 --build-id 9a71d57c0552 --params-id c770e7b07d86 --scenario-id 4b41a4140a98 --ctrader-bin "/…`
+- 2026-01-19T15:16:34Z ts=1768835794 conv=d2612d71-2c59-4d03-9f71-01cd3c16cd1a gen=d3613cde-389d-4a3d-9ad6-4c79bbd79254 perm=allow reason=allow
+  - cmd: `set -o pipefail; python3 run_cli.py report-metrics --job-id 713b6abf93a87878 2>&1 | tee tmp/agent/ALPHA_SPRINT_M5_NAS100_SB/last_cmd.log`
+- 2026-01-19T15:16:46Z ts=1768835806 conv=d2612d71-2c59-4d03-9f71-01cd3c16cd1a gen=d3613cde-389d-4a3d-9ad6-4c79bbd79254 perm=allow reason=allow
+  - cmd: `set -o pipefail; python3 run_cli.py run-job --strategy-id alpha_m5_tod_drift_v1 --build-id bc957679adfd --params-id 81eff69d9a5e --scenario-id 449927831dd9 --ctrader-bin "/Applicat…`
+- 2026-01-19T15:17:04Z ts=1768835824 conv=d2612d71-2c59-4d03-9f71-01cd3c16cd1a gen=d3613cde-389d-4a3d-9ad6-4c79bbd79254 perm=allow reason=allow
+  - cmd: `set -o pipefail; python3 run_cli.py report-metrics --job-id b2f63ad70f827808 2>&1 | tee tmp/agent/ALPHA_SPRINT_M5_NAS100_SB/last_cmd.log`
+- 2026-01-19T15:17:07Z ts=1768835827 conv=d2612d71-2c59-4d03-9f71-01cd3c16cd1a gen=d3613cde-389d-4a3d-9ad6-4c79bbd79254 perm=allow reason=allow
+  - cmd: `set -o pipefail; python3 run_cli.py run-job --strategy-id alpha_m5_tod_drift_v1 --build-id bc957679adfd --params-id 81eff69d9a5e --scenario-id 42350e074726 --ctrader-bin "/Applicat…`
+- 2026-01-19T15:17:26Z ts=1768835846 conv=d2612d71-2c59-4d03-9f71-01cd3c16cd1a gen=d3613cde-389d-4a3d-9ad6-4c79bbd79254 perm=allow reason=allow
+  - cmd: `set -o pipefail; python3 run_cli.py report-metrics --job-id b7bdf1d77a01b4ec 2>&1 | tee tmp/agent/ALPHA_SPRINT_M5_NAS100_SB/last_cmd.log`
+- 2026-01-19T15:17:34Z ts=1768835854 conv=d2612d71-2c59-4d03-9f71-01cd3c16cd1a gen=d3613cde-389d-4a3d-9ad6-4c79bbd79254 perm=allow reason=allow
+  - cmd: `set -o pipefail; python3 run_cli.py run-job --strategy-id alpha_m5_tod_drift_v1 --build-id bc957679adfd --params-id 81eff69d9a5e --scenario-id ef2b699740cb --ctrader-bin "/Applicat…`
+- 2026-01-19T15:17:56Z ts=1768835876 conv=d2612d71-2c59-4d03-9f71-01cd3c16cd1a gen=d3613cde-389d-4a3d-9ad6-4c79bbd79254 perm=allow reason=allow
+  - cmd: `set -o pipefail; python3 run_cli.py report-metrics --job-id e7913beadad6627f 2>&1 | tee tmp/agent/ALPHA_SPRINT_M5_NAS100_SB/last_cmd.log`
+- 2026-01-19T15:18:20Z ts=1768835900 conv=d2612d71-2c59-4d03-9f71-01cd3c16cd1a gen=d3613cde-389d-4a3d-9ad6-4c79bbd79254 perm=allow reason=allow
+  - cmd: `set -o pipefail; python3 run_cli.py run-job --strategy-id baseline_random_frequency_m5_v1 --build-id 1098df1b7962 --params-id 9c063c07d12a --scenario-id ef2b699740cb --ctrader-bin …`
+- 2026-01-19T15:18:38Z ts=1768835918 conv=d2612d71-2c59-4d03-9f71-01cd3c16cd1a gen=d3613cde-389d-4a3d-9ad6-4c79bbd79254 perm=allow reason=allow
+  - cmd: `set -o pipefail; python3 run_cli.py report-metrics --job-id 868cf867e344656a 2>&1 | tee tmp/agent/ALPHA_SPRINT_M5_NAS100_SB/last_cmd.log`
+- 2026-01-19T15:18:52Z ts=1768835932 conv=d2612d71-2c59-4d03-9f71-01cd3c16cd1a gen=d3613cde-389d-4a3d-9ad6-4c79bbd79254 perm=allow reason=allow
+  - cmd: `set -o pipefail; python3 run_cli.py run-job --strategy-id baseline_naive_momentum_m5_v1 --build-id 9a71d57c0552 --params-id c770e7b07d86 --scenario-id ef2b699740cb --ctrader-bin "/…`
+- 2026-01-19T15:19:17Z ts=1768835957 conv=d2612d71-2c59-4d03-9f71-01cd3c16cd1a gen=d3613cde-389d-4a3d-9ad6-4c79bbd79254 perm=allow reason=allow
+  - cmd: `set -o pipefail; python3 run_cli.py report-metrics --job-id c6483b6fd782a1a9 2>&1 | tee tmp/agent/ALPHA_SPRINT_M5_NAS100_SB/last_cmd.log`
+- 2026-01-19T15:22:16Z ts=1768836136 conv=d2612d71-2c59-4d03-9f71-01cd3c16cd1a gen=d3613cde-389d-4a3d-9ad6-4c79bbd79254 perm=allow reason=allow
+  - cmd: `set -o pipefail; python3 research/methods/build_scorecard.py 2>&1 | tee tmp/agent/ALPHA_SPRINT_M5_NAS100_SB/last_cmd.log`
+- 2026-01-19T16:02:35Z ts=1768838555 conv=14f086d6-fe4f-484a-888e-e2746c3210ed gen=e772e122-1773-4b42-9e66-2f85dc0c57d2 perm=allow reason=allow
+  - cmd: `mkdir -p "docs/context/tracks/BEHAVIORAL_SENTIMENT_PROXY_NAS100_SB/checkpoints" "docs/results/tracks/BEHAVIORAL_SENTIMENT_PROXY_NAS100_SB" "tasks/tracks/BEHAVIORAL_SENTIMENT_PROXY_…`
+- 2026-01-19T16:05:17Z ts=1768838717 conv=14f086d6-fe4f-484a-888e-e2746c3210ed gen=614128c6-b9fe-44a4-bb26-2f772df71482 perm=allow reason=allow
+  - cmd: `date -u "+%Y-%m-%d %H:%M"`

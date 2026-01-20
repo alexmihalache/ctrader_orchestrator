@@ -1,0 +1,8 @@
+EXP-20260119-004 code references (fill as code is touched)
+
+- research/experiments/EXP-20260119-004/{plan,sanity,results,decision}.md
+- research/experiments/EXP-20260119-004/run_screen.py
+- research/experiments/EXP-20260119-004/run_leakage_tests.py
+- research/shared/strategies/info_m5_feature_gate_v1/info_m5_feature_gate_v1/info_m5_feature_gate_v1.cs
+- research/shared/strategies/info_m5_feature_gate_v1/info_m5_feature_gate_v1/info_m5_feature_gate_v1.csproj
+

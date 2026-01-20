@@ -2,7 +2,13 @@
 
 ## Overview
 
-This document describes the workflow orchestration tools that chain together multiple sequential CLI commands and how they should be integrated into the main library.
+This document describes the workflow orchestration tools that chain together multiple sequential CLI commands and how they were integrated into the main library.
+
+Status:
+- Implemented as `python run_cli.py workflow-run --manifest <jobs.jsonl> ...`
+- Live monitoring implemented as `python run_cli.py monitor-workflow --manifest <jobs.jsonl> ...`
+
+Note on paths: artifact paths referenced as `artifacts/...` in legacy scripts should be interpreted relative to the configured artifacts root (default `research/workspaces/research_1/artifacts/`), or replaced with `--artifacts-root`.
 
 ## Current Workflow Scripts
 

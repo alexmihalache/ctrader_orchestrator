@@ -38,17 +38,3 @@ research/**/.ipynb_checkpoints/
 research/**/.jupyter/
 
 
-
-# Research workspaces (real trading data - do not commit)
-research/workspaces/
-
-# Cursor plans (internal planning artifacts)
-.cursor/plans/
-
-# Database files
-*.duckdb
-*.duckdb.wal
-*.db
-
-# Additional OS files
-Thumbs.db

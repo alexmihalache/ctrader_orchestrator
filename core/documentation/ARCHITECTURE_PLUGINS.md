@@ -55,24 +55,25 @@ Plugins must **not**:
 
 ---
 
-## Standard plugin interface (proposed)
+## Standard plugin interface (implemented)
 
 Each plugin is identified by `plugin_id` (string), and is optionally attached to a Strategy via registry metadata.
 
-Lifecycle hooks (all optional):
+Lifecycle hooks (all optional; see `src/ctrader_orchestrator/plugins/api.py`):
 
 - **`validate_params(params_json) -> list[str]`**
   - Return list of validation errors (empty = ok).
-- **`prepare_job(job_ctx) -> list[Artifact]`**
-  - Materialize additional artifacts before run (NOT `.cbotset`; that’s adapter-owned).
-- **`post_run_collect(job_ctx) -> list[Path]`**
-  - Find extra artifacts produced by the strategy.
+- **`prepare_params(ctx, params_json) -> dict[str, Any] | None`**
+  - Return job-specific parameter overlays (e.g. output paths/filenames).
+  - These overlays are applied at runtime and persisted per job as `resolved_params.json` in the job raw dir (no secrets).
 - **`ingest(job_ctx, store) -> None`**
   - Parse extra outputs and write plugin-specific tables.
 - **`migrations() -> list[str]`**
   - DDL statements for plugin tables (DuckDB).
 - **`inspect(job_ctx) -> dict`**
   - Provide human/agent-friendly summaries for `inspect-job`.
+- **`rank_jobs(store, job_ids) -> list[dict[str, Any]] | None`**
+  - Optional strategy-specific ranking for a set of jobs.
 
 ---
 

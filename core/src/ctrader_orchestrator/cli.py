@@ -888,9 +888,13 @@ def cmd_clean(args: argparse.Namespace) -> None:
     removed: list[str] = []
 
     if bool(args.clean_strategy_build_dirs):
-        # Remove strategies/**/(bin|obj) to reduce clutter and duplication; safe to rebuild anytime.
-        strategies_root = repo / "strategies"
-        if strategies_root.is_dir():
+        # Remove common .NET build outputs (bin/obj) to reduce clutter and duplication; safe to rebuild anytime.
+        # Supported layouts:
+        # - <repo>/strategies/**/(bin|obj)
+        # - <repo>/research/shared/strategies/**/(bin|obj)
+        for strategies_root in (repo / "strategies", repo / "research" / "shared" / "strategies"):
+            if not strategies_root.is_dir():
+                continue
             for p in strategies_root.rglob("*"):
                 if p.is_dir() and p.name in {"bin", "obj"}:
                     shutil.rmtree(p, ignore_errors=True)
@@ -1411,7 +1415,11 @@ def main(argv: Optional[list[str]] = None) -> None:
     aa.set_defaults(func=cmd_analyze_artifacts)
 
     cl = sub.add_parser("clean", help="Clean up generated artifacts safely.")
-    cl.add_argument("--clean-strategy-build-dirs", action="store_true", help="Remove strategies/**/(bin|obj).")
+    cl.add_argument(
+        "--clean-strategy-build-dirs",
+        action="store_true",
+        help="Remove common .NET build outputs under strategies/** and research/shared/strategies/** (bin/obj).",
+    )
     cl.add_argument("--prune-incomplete-jobs", action="store_true", help="Remove artifacts/jobs/* without .RUN.OK and without report.html.")
     cl.add_argument("--clean-cbot-root-mirrors", action="store_true", help="Remove legacy artifacts/cbot_root_* mirror directories.")
     cl.add_argument("--prune-orphan-job-registry", action="store_true", help="Remove registry/jobs/*.json entries with no artifacts/jobs/<job_id> dir.")

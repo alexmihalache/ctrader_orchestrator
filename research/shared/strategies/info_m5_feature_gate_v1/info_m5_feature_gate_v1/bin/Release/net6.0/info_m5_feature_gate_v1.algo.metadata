@@ -1,0 +1,155 @@
+[
+  {
+    "Flags": "Robot",
+    "Guid": "00000000-0000-0000-0000-000000000000",
+    "Group": "Custom",
+    "FriendlyName": "InfoM5FeatureGateV1",
+    "ShortName": null,
+    "TypeName": "cAlgo.Robots.InfoM5FeatureGateV1",
+    "AssemblyName": "info_m5_feature_gate_v1, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "TimeZone": "UTC",
+    "IsOverlay": false,
+    "IsPercentage": false,
+    "ScalePrecision": null,
+    "Levels": [],
+    "DefaultSymbolName": null,
+    "DefaultTimeFrame": null,
+    "Video": null,
+    "Lines": [],
+    "Clouds": [],
+    "Parameters": [
+      {
+        "DefaultValue": "mom_20",
+        "ParameterType": "String",
+        "PropertyName": "Feature",
+        "FriendlyName": "Feature",
+        "GroupName": null,
+        "IsValueVisibleInTitle": true,
+        "Description": ""
+      },
+      {
+        "MinValue": 1,
+        "MaxValue": 2147483647,
+        "Step": 1,
+        "DefaultValue": 6,
+        "ParameterType": "Integer",
+        "PropertyName": "HoldBars",
+        "FriendlyName": "Hold Bars",
+        "GroupName": null,
+        "IsValueVisibleInTitle": true,
+        "Description": ""
+      },
+      {
+        "MinValue": 1,
+        "MaxValue": 2147483647,
+        "Step": 1,
+        "DefaultValue": 1,
+        "ParameterType": "Integer",
+        "PropertyName": "VolumeInUnits",
+        "FriendlyName": "Volume In Units",
+        "GroupName": null,
+        "IsValueVisibleInTitle": true,
+        "Description": ""
+      },
+      {
+        "MinValue": -1.7976931348623157E+308,
+        "MaxValue": 1.7976931348623157E+308,
+        "Step": 0.1,
+        "DefaultValue": 0.0,
+        "ParameterType": "Double",
+        "PropertyName": "LongThreshold",
+        "FriendlyName": "Long Threshold",
+        "GroupName": null,
+        "IsValueVisibleInTitle": true,
+        "Description": ""
+      },
+      {
+        "MinValue": -1.7976931348623157E+308,
+        "MaxValue": 1.7976931348623157E+308,
+        "Step": 0.1,
+        "DefaultValue": 0.0,
+        "ParameterType": "Double",
+        "PropertyName": "ShortThreshold",
+        "FriendlyName": "Short Threshold",
+        "GroupName": null,
+        "IsValueVisibleInTitle": true,
+        "Description": ""
+      },
+      {
+        "MinValue": 0.0,
+        "MaxValue": 1.7976931348623157E+308,
+        "Step": 0.1,
+        "DefaultValue": 9999.0,
+        "ParameterType": "Double",
+        "PropertyName": "MaxSpreadPips",
+        "FriendlyName": "Max Spread (pips)",
+        "GroupName": null,
+        "IsValueVisibleInTitle": true,
+        "Description": ""
+      },
+      {
+        "MinValue": 0,
+        "MaxValue": 23,
+        "Step": 1,
+        "DefaultValue": 22,
+        "ParameterType": "Integer",
+        "PropertyName": "SessionBoundaryHourUtc",
+        "FriendlyName": "Session Boundary Hour (UTC)",
+        "GroupName": null,
+        "IsValueVisibleInTitle": true,
+        "Description": ""
+      },
+      {
+        "MinValue": 0,
+        "MaxValue": 59,
+        "Step": 1,
+        "DefaultValue": 0,
+        "ParameterType": "Integer",
+        "PropertyName": "SessionBoundaryMinuteUtc",
+        "FriendlyName": "Session Boundary Minute (UTC)",
+        "GroupName": null,
+        "IsValueVisibleInTitle": true,
+        "Description": ""
+      },
+      {
+        "MinValue": 0,
+        "MaxValue": 240,
+        "Step": 1,
+        "DefaultValue": 10,
+        "ParameterType": "Integer",
+        "PropertyName": "NoTradeMinutesBeforeBoundary",
+        "FriendlyName": "No-Trade Minutes Before Boundary",
+        "GroupName": null,
+        "IsValueVisibleInTitle": true,
+        "Description": ""
+      }
+    ],
+    "Capabilities": [],
+    "CustomAttributes": [
+      {
+        "TypeFullName": "System.Runtime.CompilerServices.NullableContextAttribute",
+        "CtorArguments": [
+          {
+            "TypeFullName": "System.Byte",
+            "Value": 1
+          }
+        ],
+        "NamedArguments": []
+      },
+      {
+        "TypeFullName": "System.Runtime.CompilerServices.NullableAttribute",
+        "CtorArguments": [
+          {
+            "TypeFullName": "System.Byte",
+            "Value": 0
+          }
+        ],
+        "NamedArguments": []
+      }
+    ],
+    "Sets": [],
+    "AddIndicatorsToChart": false,
+    "AdditionalInfoUrl": null,
+    "Bars": []
+  }
+]

@@ -1,5 +1,8 @@
 # Runbook
 
+## Artifact inventory
+If you’re unsure where a file “should” live, start with `docs/ARTIFACTS_INVENTORY.md`.
+
 ## Dynamic context discovery: long output convention
 Write long output to a file under tmp/agent/<TRK>/ and reference it by path.
 
@@ -7,10 +10,30 @@ Examples:
 - <cmd> 2>&1 | tee tmp/agent/<TRK>/last_cmd.log
 - tail -200 tmp/agent/<TRK>/last_cmd.log
 
+## Environment (uv-first)
+Default to running Python commands via `uv run ...` from repo root, so the agent uses the workspace environment and sees installed deps.
+
+Examples:
+- `uv run python run_cli.py --help`
+- `uv run python -m pytest -q core/tests`
+
+Credentials:
+- Use repo root `.env` (gitignored) for local runs.
+- Prefer profiled variables (`CTRADER_DEFAULT_CTID`, `CTRADER_DEFAULT_ACCOUNT`, `CTRADER_DEFAULT_AUTH_TOKEN`).
+  - Template: `env/examples/env_credentials_only.example`
+
 ## Resume
 1) Open docs/context/INDEX.md
 2) Open docs/context/tracks/<TRK>/CURRENT.md for the relevant track
 3) Continue from Next actions
+
+## Multi-track concurrency (avoid context bleed)
+`docs/context/INDEX.md` contains global pointers (e.g. `LastTouchedTrack`). If multiple tracks are active at the same time (multiple agents or multiple parallel efforts), those pointers may change frequently.
+
+Recommendations:
+- When starting a new thread of work, **explicitly name the track** in the prompt (TRK), or reference a task file under `tasks/tracks/<TRK>/...` so Track Router picks the right TRK.
+- Treat `LastTouchedTrack` as a convenience pointer, not a concurrency-safe lock.
+- Keep large logs per track under `tmp/agent/<TRK>/...` and only link them from `docs/results/tracks/<TRK>/...`.
 
 ## Tracks: create on demand
 Create a new track when work is unrelated to existing tracks:

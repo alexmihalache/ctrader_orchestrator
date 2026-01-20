@@ -11,5 +11,5 @@ Rules:
   - `CTRADER_<PROFILE>_AUTH_TOKEN`
 
 See:
-- `examples/env_credentials_only.example` (template)
+- `env/examples/env_credentials_only.example` (template)
 

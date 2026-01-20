@@ -22,3 +22,11 @@ alwaysApply: true
   - unit tests / smoke run
 - Do not run or fix non-blocking linters unless they fail CI or block execution.
 
+# Environment + command execution (important)
+- **Default to `uv run ...` for Python commands** to ensure the repo’s environment and dependencies are available.
+  - Prefer: `uv run python run_cli.py ...`
+  - Prefer: `uv run python -m pytest ...`
+- **Assume the repo root `.env` is the canonical local credentials source** (gitignored).
+  - The CLI loads it automatically; do not hardcode credentials into commands or files.
+- If `uv` isn’t available or the environment isn’t created yet, follow `docs/UV_WORKSPACE.md` first (create `env/.venv`, symlink `.venv`, `uv sync`).
+

@@ -9,7 +9,16 @@ The codebase contains **6 analysis and progress tracking tools** developed for r
 - Progress monitoring
 - Results comparison
 
-**Recommendation**: Integrate these tools into the main library as a new `analysis` module to provide consistent, reusable analysis capabilities.
+**Status**: The core pieces are now integrated into the main library:
+
+- `ctrader_orchestrator.analysis` (metrics, portfolio helpers, report.json loader)
+- CLI commands:
+  - `python run_cli.py report-metrics --job-id <job_id>`
+  - `python run_cli.py portfolio-curve --job-ids "<...>" --out-csv ... --out-svg ...`
+  - `python run_cli.py analyze-rank --job-ids "<...>"`
+  - the TUI/monitoring commands described in `CLI_GRAPHICAL_INTERFACES.md`
+
+The remaining content below is kept as an inventory/reference for legacy scripts and future enhancements.
 
 ## Tools Inventory
 

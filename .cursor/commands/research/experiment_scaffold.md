@@ -10,6 +10,7 @@ Procedure:
 1) Determine TRK using Track Router.
 2) Choose the next experiment id:
    - `EXP-YYYYMMDD-NNN` under `research/experiments/`
+   - If the candidate folder already exists (concurrent creation), increment NNN and retry.
 3) Create folder:
    - `research/experiments/<EXP_ID>/`
 4) Create files (copy from the example experiment if needed):

@@ -11,6 +11,22 @@ Alternatives:
 Why:
 Consequences:
 
+## 2026-01-19a-D001 [TRK: INFO_THEORY_FEATURES_NAS100_SB] MI/VOI screening is useful triage; standalone monetization fails
+Context:
+- Goal: prioritize NAS100_SB M5 feature research using MI-style screening + VOI thinking while controlling multiple testing and holdout exhaustion.
+- We screened 43 OHLCV-derived features with a null-calibrated MI proxy and ran minimal cBot monetization for the top 3 OOS1-confirming candidates.
+Decision:
+- Use MI/VOI screening as **triage only**, and **do not promote** any feature as a standalone strategy based on the minimal cBots (net-of-cost results are strongly negative).
+Alternatives:
+- Tune thresholds/policies on OOS1 to try to make standalone bots profitable (rejected: p-hacking / holdout exhaustion risk).
+- Skip monetization and keep only screening metrics (rejected: does not meet “net-of-cost” acceptance).
+- Reframe monetization as feature gating/sizing on an existing base strategy (deferred; possible next iteration).
+Why:
+- OOS discipline: avoid using OOS1 to tune thresholds/policies.
+- Empirically, the minimal standalone bots lose heavily net-of-cost across IS/OOS1/OOS2, so they fail the monetization gate.
+Consequences:
+- Next iteration (if any) must pre-register feature→action mappings, or attach features as filters/sizers on a chosen base strategy with retention-matched baselines.
+
 ## 2026-01-07 (cycle_006 outcome)
 
 - Date: 2026-01-07
@@ -178,3 +194,48 @@ Consequences:
 - Adds new “system-of-record” directories that must be kept lean; large raw outputs remain in `tmp/agent/<TRK>/...`.
 Revisit trigger:
 - If the repo-wide method registry becomes noisy or hard to maintain, consider adding lightweight governance (e.g., periodic pruning or stricter schema) or splitting by mission class.
+
+---
+
+## 2026-01-19b-D001 [TRK: ALPHA_SPRINT_M5_NAS100_SB] Promote ToD bucket drift candidate (C) to Validation
+Context:
+- Track goal: generate intraday M5 alpha ideas on `NAS100_SB`, backtest quickly with conservative costs, then promote exactly 1 into Validation.
+- Exploration results (`research/experiments/EXP-20260119-002/results.md`):
+  - A/B are clearly negative after costs on IS.
+  - C is positive on IS and remains positive across 3 commission levels, but is negative on the first quick OOS split.
+Decision:
+- Promote **C (ToD drift)** into Validation with a strict pre-declared bucket grid + OOS discipline; do not promote A or B.
+Alternatives:
+- Promote nothing (require immediate OOS profitability before any Validation work).
+- Promote A/B (despite negative IS) and hope for parameter tuning.
+Why:
+- C is the only candidate not dominated on IS and it is materially better than baseline random and naive momentum on both IS and OOS, even when OOS is negative.
+- Validation plan can falsify quickly: choose bucket+direction on IS only and require OOS \(>0\) at mid costs.
+Consequences:
+- Validation work is explicitly gated: if the best IS-chosen bucket fails OOS profitability, we kill the idea (no further tuning).
+Revisit trigger:
+- If C passes OOS profitability and survives an additional OOS period with >=3 cost levels, consider expanding to multi-bucket or session-relative buckets; otherwise terminate ToD drift line.
+
+---
+
+## 2026-01-19c-D001 [TRK: BEHAVIORAL_SENTIMENT_PROXY_NAS100_SB] Do not promote initial stress proxy gate (tickbot_composite_v1)
+
+- Date: 2026-01-19
+- Decision: Do **not** promote the initial bar-shape stress proxy as a production gate/sizer for `tickbot_composite_v1` on `NAS100_SB` yet.
+- Context:
+  - Implemented a non-leaky, price/volume-only stress proxy computed from M5 bar shapes (range expansion + rejection, tail clustering, gap-like moves, volume shock + fade, churn).
+  - Ran IS/OOS A/B on `NAS100_SB` M5 with commission=10 and logged per-trade stress metadata in `report.json`.
+  - Stress no-trade filter (blocking top-stress trades) reduced trade count and net profit without improving drawdown.
+  - “Sizing modifier” was ineffective because trade volume appears pinned to broker minimum for this symbol/strategy.
+- Options considered:
+  - Keep the proxy and iterate by rescaling + recalibrating thresholds and/or changing the base strategy
+  - Promote the proxy anyway as a conservative kill-switch
+  - Abandon this proxy direction
+- Why chosen:
+  - Evidence does not show a drawdown/tail improvement from gating; profitability degrades.
+  - Current implementation cannot demonstrate a meaningful sizing effect under broker constraints.
+- Consequences / tradeoffs:
+  - Keep proxy implementation + diagnostics as a research asset; do not deploy as a gate for this base strategy.
+  - Next iteration (if pursued) should target wider dynamic range, more trades (larger sample), and a base strategy where sizing can actually vary.
+- Revisit trigger:
+  - If a revised proxy shows consistent within-ToD and within-vol incremental separation **and** improves tail metrics net-of-cost on at least 2 OOS periods, reconsider promotion.

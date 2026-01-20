@@ -4,6 +4,7 @@ You must do all of the following in one generation:
 
 ## 1) Determine TRK + SCID
 - Determine `TRK` using Track Router rules (read `docs/context/INDEX.md` and use `LastTouchedTrack`, unless user explicitly names a track).
+  - If you suspect multiple tracks are active concurrently, ask the user to name the TRK (or reference a `tasks/tracks/<TRK>/...` file) rather than relying on `LastTouchedTrack`.
 - Ensure `docs/context/tracks/<TRK>/` exists.
 - Determine `SCID`:
   - If `docs/context/tracks/<TRK>/CURRENT.md` exists and contains `SCID: ...`, reuse it.

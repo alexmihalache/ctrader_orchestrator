@@ -8,6 +8,7 @@ Files:
 Procedure:
 1) Ensure method card exists in `research/methods/METHODS.yml`.
    - If new: add as `experimental` by default with problem signals, how-to, failure modes.
+   - Avoid reordering/reformatting unrelated method cards; append new cards with minimal diffs to reduce merge conflicts when multiple tracks are active.
 2) Append a single JSON line to `research/methods/USAGE_LOG.ndjson` with (minimum):
    - `ts` (UTC ISO string)
    - `experiment_id`

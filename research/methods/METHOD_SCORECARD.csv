@@ -1,2 +1,9 @@
 method_id,uses,invalid_rate,median_delta_metric,robustness_pass_rate,last_used_utc
-data_window_validity_gate,1,0.0,,0.0,2026-01-19T00:00:00Z
+baseline_discipline,1,0.0,,0.0,2026-01-19T00:45:00Z
+data_window_validity_gate,2,0.0,,0.0,2026-01-19T18:46:00Z
+distribution_and_tail_diagnostics,1,0.0,,1.0,2026-01-19T17:03:51Z
+just_in_time_literature_search,2,0.0,,0.0,2026-01-19T18:10:23Z
+leakage_trap_tests,1,0.0,,1.0,2026-01-19T18:46:00Z
+mutual_information_screening_time_series,1,0.0,,0.0,2026-01-19T18:46:00Z
+regime_bucket_analysis,1,0.0,,1.0,2026-01-19T17:03:51Z
+voi_feature_prioritization,1,0.0,,0.0,2026-01-19T18:46:00Z

@@ -1,5 +1,9 @@
 # Research/Usage Artifacts → Core Library Integration Plan
 
+Status (today):
+- The core integrations described here are now present in `src/ctrader_orchestrator/` and exposed via `python run_cli.py` commands (e.g. `report-metrics`, `portfolio-curve`, `workflow-run`, `monitor-*`).
+- Artifact paths written as `artifacts/...` in older notes should be interpreted relative to the configured artifacts root (default `research/workspaces/research_1/artifacts/`) or replaced with `--artifacts-root`.
+
 ## Objective
 
 Bring the **repeatedly-used** “during research” tooling into the **core `ctrader_orchestrator` library** (and CLI), while keeping:
@@ -62,7 +66,7 @@ Implication: core analysis/ranking and portfolio aggregation must **not** rely s
 These were used as “operational tooling”, not one-off narrative:
 
 - `research_log/tools/report_metrics.py`
-  - extracts comparable metrics from `artifacts/jobs/<job_id>/raw/report.json`
+  - extracts comparable metrics from `<ARTIFACTS_ROOT>/jobs/<job_id>/raw/report.json`
 - `research_log/tools/portfolio_curve.py`
   - builds a **portfolio equity curve** from multiple `report.json` equity series (CSV + SVG, no dependencies)
 - `research_log/tools/run_remaining_jobs.sh`
@@ -231,13 +235,13 @@ This manifest becomes the input to `workflow-run` and `monitor-workflow`, replac
     - preserve the exact output fields currently used in `report_metrics.py`
   - Add CLI command `report-metrics`
     - `ctrader-orchestrator report-metrics --job-id <id> [--out <path>]`
-    - uses `ArtifactPaths` to locate `artifacts/jobs/<job_id>/raw/report.json`
+    - uses `ArtifactPaths` to locate `<ARTIFACTS_ROOT>/jobs/<job_id>/raw/report.json`
   - **Files**:
     - `src/ctrader_orchestrator/analysis/report_json.py` (new)
     - `src/ctrader_orchestrator/analysis/metrics.py` (new)
     - `src/ctrader_orchestrator/analysis/__init__.py` (new)
     - `src/ctrader_orchestrator/cli.py` (add subcommand)
-    - (docs) `documentation/LIBRARY.md` (add usage)
+    - (docs) `core/documentation/LIBRARY.md` (add usage)
   - **Acceptance criteria**:
     - For any completed job directory with `report.json`, `report-metrics` outputs JSON equivalent to the existing script.
     - Works without DuckDB installed (no dependency on store).
@@ -366,7 +370,7 @@ This manifest becomes the input to `workflow-run` and `monitor-workflow`, replac
 
 ### Phase 6 — Research UX TUI suite (recommended, optional dependency)
 
-**Goal**: add the most useful “graphical CLI” components from `documentation/CLI_GRAPHICAL_INTERFACES.md`, prioritizing the ones that materially improve research execution speed.
+**Goal**: add the most useful “graphical CLI” components from `core/documentation/CLI_GRAPHICAL_INTERFACES.md`, prioritizing the ones that materially improve research execution speed.
 
 - **Scope (prioritized)**:
   - `view-sql` (formatted tables + pagination; dramatically improves day-to-day querying)
@@ -396,7 +400,7 @@ This manifest becomes the input to `workflow-run` and `monitor-workflow`, replac
 
 After Phases 1–4, update:
 
-- `documentation/LIBRARY.md`
+- `core/documentation/LIBRARY.md`
   - add:
     - `report-metrics`
     - `portfolio-curve`

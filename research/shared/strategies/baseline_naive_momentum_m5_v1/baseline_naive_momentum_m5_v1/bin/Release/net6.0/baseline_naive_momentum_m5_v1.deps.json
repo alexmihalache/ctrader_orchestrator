@@ -1,0 +1,41 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v6.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v6.0": {
+      "baseline_naive_momentum_m5_v1/1.0.0": {
+        "dependencies": {
+          "cTrader.Automate": "1.0.14"
+        },
+        "runtime": {
+          "baseline_naive_momentum_m5_v1.dll": {}
+        }
+      },
+      "cTrader.Automate/1.0.14": {
+        "runtime": {
+          "lib/net6.0/cAlgo.API.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "baseline_naive_momentum_m5_v1/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "cTrader.Automate/1.0.14": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-eNwE7WL90MGBKb5MuLAtZLdQy0vxkI5EVhLWAQ9S83EAdYkGAzdccvGFLk2oqmtSGBtD+gEpyrJUW/ej4dI4jw==",
+      "path": "ctrader.automate/1.0.14",
+      "hashPath": "ctrader.automate.1.0.14.nupkg.sha512"
+    }
+  }
+}

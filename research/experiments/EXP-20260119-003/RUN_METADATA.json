@@ -1,0 +1,21 @@
+{
+  "experiment_id": "EXP-20260119-003",
+  "command": null,
+  "start_time_utc": null,
+  "end_time_utc": null,
+  "exit_code": null,
+  "environment": {
+    "python": null,
+    "uv_lock_hash": null,
+    "pip_freeze_hash": null,
+    "container_digest": null
+  },
+  "repo": {
+    "git_commit": null,
+    "dirty": null
+  },
+  "datasets": [],
+  "artifacts": [],
+  "notes": "Not run yet; populate after first diagnostics/backtest command."
+}
+

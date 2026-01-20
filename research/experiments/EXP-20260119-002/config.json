@@ -1,0 +1,34 @@
+{
+  "experiment_id": "EXP-20260119-002",
+  "mode": "exploration",
+  "data_scope": {
+    "instruments": ["NAS100_SB"],
+    "timeframes": ["m5"],
+    "window": null,
+    "timezone": "UTC",
+    "session_boundary": {
+      "type": "daily_time_utc",
+      "time": "22:00",
+      "flat_required": true
+    }
+  },
+  "execution_assumptions": {
+    "cost_levels": [
+      { "name": "low", "commission_per_million": 0.0, "slippage_points": 0.0 },
+      { "name": "mid", "commission_per_million": 10.0, "slippage_points": 0.5 },
+      { "name": "high", "commission_per_million": 20.0, "slippage_points": 1.0 }
+    ]
+  },
+  "candidates": {
+    "A": { "name": "REx_Carry", "strategy_id": "alpha_m5_rex_carry_v1" },
+    "B": { "name": "FailedBreakout_MR", "strategy_id": "alpha_m5_failed_breakout_mr_v1" },
+    "C": { "name": "ToD_Drift", "strategy_id": "alpha_m5_tod_drift_v1" }
+  },
+  "baselines": {
+    "do_nothing": {},
+    "random_frequency": { "strategy_id": "baseline_random_frequency_m5_v1", "seed": 1, "trade_prob_per_bar": 0.05, "hold_bars": 3 },
+    "simple_heuristic": { "strategy_id": "baseline_naive_momentum_m5_v1", "hold_bars": 3, "decision_every_n_bars": 1 }
+  },
+  "notes": "Intraday-only M5 exploration; promote exactly 1 candidate to Validation after gates."
+}
+

@@ -1,0 +1,15 @@
+TRK: ALPHA_SPRINT_M5_NAS100_SB
+TASKID: ALPHA_SPRINT_M5_NAS100_SB-20260119-001-m5-intraday-alpha-nas100-sb
+EXP: EXP-20260119-002
+
+Planned code locations:
+- research/shared/strategies/alpha_m5_rex_carry_v1/
+- research/shared/strategies/alpha_m5_failed_breakout_mr_v1/
+- research/shared/strategies/alpha_m5_tod_drift_v1/
+
+Backtest harness entrypoint:
+- python3 run_cli.py (build-dotnet, scenario-add, params-add, run-job, run-sweep)
+
+Logs (large):
+- tmp/agent/ALPHA_SPRINT_M5_NAS100_SB/...
+

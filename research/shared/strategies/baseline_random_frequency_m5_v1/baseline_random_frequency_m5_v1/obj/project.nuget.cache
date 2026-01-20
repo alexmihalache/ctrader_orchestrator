@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "hMdOHG2ZxQ0=",
+  "success": true,
+  "projectFilePath": "/Users/alexmihalache/ctrader_orchestrator/research/shared/strategies/baseline_random_frequency_m5_v1/baseline_random_frequency_m5_v1/baseline_random_frequency_m5_v1.csproj",
+  "expectedPackageFiles": [
+    "/Users/alexmihalache/.nuget/packages/ctrader.automate/1.0.14/ctrader.automate.1.0.14.nupkg.sha512",
+    "/Users/alexmihalache/.nuget/packages/microsoft.netcore.app.ref/6.0.36/microsoft.netcore.app.ref.6.0.36.nupkg.sha512",
+    "/Users/alexmihalache/.nuget/packages/microsoft.aspnetcore.app.ref/6.0.36/microsoft.aspnetcore.app.ref.6.0.36.nupkg.sha512"
+  ],
+  "logs": []
+}

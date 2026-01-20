@@ -1,0 +1,12 @@
+/Users/alexmihalache/ctrader_orchestrator/research/shared/strategies/alpha_m5_rex_carry_v1/alpha_m5_rex_carry_v1/bin/Release/net6.0/alpha_m5_rex_carry_v1.deps.json
+/Users/alexmihalache/ctrader_orchestrator/research/shared/strategies/alpha_m5_rex_carry_v1/alpha_m5_rex_carry_v1/bin/Release/net6.0/alpha_m5_rex_carry_v1.dll
+/Users/alexmihalache/ctrader_orchestrator/research/shared/strategies/alpha_m5_rex_carry_v1/alpha_m5_rex_carry_v1/bin/Release/net6.0/alpha_m5_rex_carry_v1.pdb
+/Users/alexmihalache/ctrader_orchestrator/research/shared/strategies/alpha_m5_rex_carry_v1/alpha_m5_rex_carry_v1/obj/Release/net6.0/alpha_m5_rex_carry_v1.csproj.AssemblyReference.cache
+/Users/alexmihalache/ctrader_orchestrator/research/shared/strategies/alpha_m5_rex_carry_v1/alpha_m5_rex_carry_v1/obj/Release/net6.0/alpha_m5_rex_carry_v1.GeneratedMSBuildEditorConfig.editorconfig
+/Users/alexmihalache/ctrader_orchestrator/research/shared/strategies/alpha_m5_rex_carry_v1/alpha_m5_rex_carry_v1/obj/Release/net6.0/alpha_m5_rex_carry_v1.AssemblyInfoInputs.cache
+/Users/alexmihalache/ctrader_orchestrator/research/shared/strategies/alpha_m5_rex_carry_v1/alpha_m5_rex_carry_v1/obj/Release/net6.0/alpha_m5_rex_carry_v1.AssemblyInfo.cs
+/Users/alexmihalache/ctrader_orchestrator/research/shared/strategies/alpha_m5_rex_carry_v1/alpha_m5_rex_carry_v1/obj/Release/net6.0/alpha_m5_rex_carry_v1.csproj.CoreCompileInputs.cache
+/Users/alexmihalache/ctrader_orchestrator/research/shared/strategies/alpha_m5_rex_carry_v1/alpha_m5_rex_carry_v1/obj/Release/net6.0/alpha_m5_rex_carry_v1.dll
+/Users/alexmihalache/ctrader_orchestrator/research/shared/strategies/alpha_m5_rex_carry_v1/alpha_m5_rex_carry_v1/obj/Release/net6.0/refint/alpha_m5_rex_carry_v1.dll
+/Users/alexmihalache/ctrader_orchestrator/research/shared/strategies/alpha_m5_rex_carry_v1/alpha_m5_rex_carry_v1/obj/Release/net6.0/alpha_m5_rex_carry_v1.pdb
+/Users/alexmihalache/ctrader_orchestrator/research/shared/strategies/alpha_m5_rex_carry_v1/alpha_m5_rex_carry_v1/obj/Release/net6.0/ref/alpha_m5_rex_carry_v1.dll

@@ -4,8 +4,7 @@
 
 ### A backtesting framework + agent scaffolding for quantitative research
 
-![Python](https://img.shields.io/badge/python-3.10+-blue.svg)
-![License](https://img.shields.io/badge/license-MIT-green.svg)
+![Python](https://img.shields.io/badge/python-3.11+-blue.svg)
 ![Status](https://img.shields.io/badge/status-experimental-orange.svg)
 
 [📖 Full Article](documentation/ARTICLE.md) • [🚀 Quick Start](#quick-start-your-first-backtest) • [📚 Documentation](core/documentation/LIBRARY.md) • [🧪 Research Examples](research/experiments/)
@@ -22,7 +21,7 @@ This is both a **CLI-first backtesting library for cTrader** AND an **experiment
 
 **The `.cursor/` Framework** teaches AI agents (like Cursor's Claude) to operate as domain researchers, not just code generators. Rules enforce research discipline (data validity gates, leakage checks), hooks provide runtime enforcement (workflow gates), and skills enable reusable capabilities (track management, checkpoints). Experiments get complete audit trails from hypothesis → decision.
 
-**Real-world results:** 30+ experiments, 15+ strategies tested, validation gates caught ~30% of experiments with invalid data before they produced false insights.
+**In practice:** validation gates catch a lot of “looks fine but is wrong” failures early (e.g. empty/shifted data windows that would otherwise produce phantom signals).
 
 This isn't just about running backtests—it's about building institutional memory, enforcing research discipline, and scaling workflows across conversations and time.
 
@@ -70,7 +69,7 @@ See [documentation/ARTICLE.md](documentation/ARTICLE.md) for the full story of h
 ### System Requirements
 
 - **macOS** (cTrader requirement - may work on Windows but untested)
-- **Python 3.10+**
+- **Python 3.11+** (repo pins **3.13** in `.python-version`)
 - **.NET SDK 6.0+** (for building cBots) - [Download](https://dotnet.microsoft.com/download)
 - **cTrader installed** (`/Applications/cTrader.app` on macOS) - [Download](https://ctrader.com/download/)
 
@@ -92,11 +91,44 @@ See [documentation/ARTICLE.md](documentation/ARTICLE.md) for the full story of h
 ### Step 1: Clone the repo
 
 ```bash
-git clone https://github.com/alexmihalache/ctrader-orchestrator.git
+git clone <your-repo-url>
 cd ctrader-orchestrator
 ```
 
-### Step 2: Install Python dependencies
+### Step 2: Install Python dependencies (recommended: `uv`)
+
+This repo is a **uv workspace** (root `pyproject.toml` + `uv.lock`, with the installable package in `core/`).
+
+From repo root:
+
+```bash
+uv venv env/.venv --clear
+# Make uv happy from any subdirectory: uv expects a project env at `.venv/`.
+ln -sfn env/.venv .venv
+uv sync
+```
+
+Run the CLI (no activation required):
+
+```bash
+uv run python run_cli.py --help
+```
+
+**Tip (Cursor agent usage):** When running Python commands in this repo, prefer `uv run ...` so the agent uses the already-synced workspace environment (and avoids “missing module” errors).
+
+Optional extras:
+
+```bash
+# tests
+uv sync --extra dev
+
+# richer terminal UI (Rich)
+uv sync --extra tui
+```
+
+Details: `docs/UV_WORKSPACE.md`.
+
+### Step 2 (alternative): Install with venv + pip
 
 ```bash
 python3 -m venv .venv
@@ -116,13 +148,18 @@ CTRADER_DEFAULT_AUTH_TOKEN=your_auth_token_here
 
 **Security note:** Never commit `.env` to git. It's already in `.gitignore`.
 
+Notes:
+- The CLI loads `.env` automatically (see `core/src/ctrader_orchestrator/core/env.py`).
+- Credentials are **profiled**: scenarios default to `profile=DEFAULT` (see `scenario-add` and `Scenario.profile`).
+- Template: `env/examples/env_credentials_only.example` (non-secret).
+
 ### Step 4: Verify installation
 
 ```bash
 python run_cli.py --help
 ```
 
-You should see the CLI help output. If you get an error, check that Python 3.10+ and .NET SDK are installed.
+You should see the CLI help output. If you get an error, check that Python 3.11+ and .NET SDK are installed.
 
 ---
 
@@ -130,10 +167,25 @@ You should see the CLI help output. If you get an error, check that Python 3.10+
 
 Let's run a complete backtest using the included SMA crossover example. **Time: ~5 minutes**
 
+### Where outputs go (artifacts root)
+
+By default, this CLI writes all generated outputs under:
+
+- `research/workspaces/research_1/artifacts/`
+
+You can override the location per command with `--artifacts-root <path>`.
+
+For repeatable runs, set an explicit artifacts root once:
+
+```bash
+ARTIFACTS_ROOT="$PWD/research/workspaces/research_1/artifacts"
+```
+
 ### Step 1: Register a strategy
 
 ```bash
 python run_cli.py strategy-add \
+  --artifacts-root "$ARTIFACTS_ROOT" \
   --strategy-id sma_crossover_v1 \
   --source-dir research/shared/strategies/sma_crossover_v1/sma_crossover_v1 \
   --plugin-id sma_crossover
@@ -145,6 +197,7 @@ This registers the strategy and links it to the `sma_crossover` plugin for custo
 
 ```bash
 python run_cli.py build-dotnet \
+  --artifacts-root "$ARTIFACTS_ROOT" \
   --strategy-id sma_crossover_v1 \
   --csproj research/shared/strategies/sma_crossover_v1/sma_crossover_v1/sma_crossover_v1.csproj \
   --configuration Release \
@@ -154,7 +207,9 @@ python run_cli.py build-dotnet \
 
 **Output:** You'll see a `build_id` like `build-20260119-abc123`. **Save this for the next step.**
 
-The `.algo` file is now in `artifacts/builds/sma_crossover_v1/<build_id>/`.
+The `.algo` file is now under the artifacts root at:
+
+- `research/workspaces/research_1/artifacts/builds/sma_crossover_v1/<build_id>/`
 
 ### Step 3: Add parameters and scenario
 
@@ -162,6 +217,7 @@ The `.algo` file is now in `artifacts/builds/sma_crossover_v1/<build_id>/`.
 
 ```bash
 python run_cli.py params-add \
+  --artifacts-root "$ARTIFACTS_ROOT" \
   --strategy-id sma_crossover_v1 \
   --file research/shared/examples/sma_crossover_params_v1.json
 ```
@@ -172,6 +228,7 @@ python run_cli.py params-add \
 
 ```bash
 python run_cli.py scenario-add \
+  --artifacts-root "$ARTIFACTS_ROOT" \
   --file research/shared/examples/sma_crossover_scenario_v1.json
 ```
 
@@ -185,6 +242,7 @@ python run_cli.py scenario-add \
 
 ```bash
 python run_cli.py run-job \
+  --artifacts-root "$ARTIFACTS_ROOT" \
   --strategy-id sma_crossover_v1 \
   --build-id <build_id_from_step_2> \
   --params-id <params_id_from_step_3> \
@@ -201,13 +259,17 @@ The backtest is now running. Depending on data size, this takes 30 seconds to a 
 **View run summary:**
 
 ```bash
-python run_cli.py sql --query "SELECT * FROM runs WHERE job_id='<job_id>'"
+python run_cli.py sql \
+  --artifacts-root "$ARTIFACTS_ROOT" \
+  --query "SELECT * FROM runs WHERE job_id='<job_id>'"
 ```
 
 **View all trades:**
 
 ```bash
-python run_cli.py sql --query "
+python run_cli.py sql \
+  --artifacts-root "$ARTIFACTS_ROOT" \
+  --query "
   SELECT 
     open_time, 
     close_time, 
@@ -224,7 +286,9 @@ python run_cli.py sql --query "
 **Aggregate metrics:**
 
 ```bash
-python run_cli.py sql --query "
+python run_cli.py sql \
+  --artifacts-root "$ARTIFACTS_ROOT" \
+  --query "
   SELECT 
     COUNT(*) as n_trades, 
     SUM(pnl) as total_pnl, 
@@ -248,7 +312,7 @@ This shows a formatted summary including:
 - Trade count and PnL breakdown
 - Plugin-specific analysis (if available)
 
-**Congratulations!** 🎉 You've run your first backtest and queried the results.
+**Congratulations!** You've run your first backtest and queried the results.
 
 ---
 
@@ -270,6 +334,7 @@ Create `my_sweep.jsonl` (one JSON object per line):
 
 ```bash
 python run_cli.py run-sweep \
+  --artifacts-root "$ARTIFACTS_ROOT" \
   --strategy-id sma_crossover_v1 \
   --build-id <build_id> \
   --scenario-id <scenario_id> \
@@ -288,7 +353,9 @@ Options explained:
 ### Compare results
 
 ```bash
-python run_cli.py sql --query "
+python run_cli.py sql \
+  --artifacts-root "$ARTIFACTS_ROOT" \
+  --query "
   SELECT 
     r.job_id,
     r.params_json->>'FastPeriod' as fast_period,
@@ -360,6 +427,17 @@ The agent will:
 - Create an experiment folder with plan.md, results.md, decision.md
 - Update the methods registry with usage logs
 
+### Workspaces vs experiments (important)
+
+- **`research/workspaces/<workspace>/...`**: execution/work areas for large outputs and tool/phase-specific research artifacts (often messy and big).
+- **`research/experiments/EXP-.../`**: repo-wide **system-of-record** experiment folders (plan/sanity/results/decision + `RUN_METADATA.json`) that *link* to workspace outputs and `tmp/agent/<TRK>/...` logs.
+
+Rule of thumb: do heavy work in a workspace, and create an `EXP-*` folder whenever a run matters (decisions, comparisons, reproducibility).
+
+Docs:
+- `documentation/quant_research_loop_workflow.md`
+- `documentation/cursor_agent_setup.md`
+
 See [documentation/ARTICLE.md](documentation/ARTICLE.md) for the complete story of how this framework enables agents to run research loops autonomously.
 
 ---
@@ -368,6 +446,7 @@ See [documentation/ARTICLE.md](documentation/ARTICLE.md) for the complete story 
 
 ```
 ctrader-orchestrator/
+├── .cursor/                        # Cursor agent framework (rules/hooks/skills/commands)
 ├── core/                           # Core Python library
 │   ├── src/ctrader_orchestrator/  # CLI + adapters + plugins
 │   │   ├── cli.py                 # Main CLI commands
@@ -377,9 +456,14 @@ ctrader-orchestrator/
 │   └── documentation/              # Library docs, architecture
 │       ├── LIBRARY.md             # Main library guide
 │       └── ARCHITECTURE_PLUGINS.md
+├── docs/                           # Track system (context/results/decisions/runbook)
+│   ├── context/                    # Track registry + per-track state + checkpoints
+│   └── results/                    # Per-track result summaries + command rollups
 ├── research/                       # Research artifacts
 │   ├── experiments/                # Experiment folders
 │   │   └── EXP-20260119-001/      # Example: plan, sanity, results, decision
+│   ├── duckdb_ui/                  # Local web UI for browsing DuckDB files
+│   ├── catalog/                    # Workspace discovery index (rebuildable)
 │   ├── methods/                    # Methods registry
 │   │   ├── METHODS.yml            # Method catalog
 │   │   ├── USAGE_LOG.ndjson       # Append-only usage log
@@ -387,26 +471,47 @@ ctrader-orchestrator/
 │   └── shared/                     # Shared strategies and examples
 │       ├── strategies/            # C# cBot source code
 │       └── examples/              # Example params and scenarios
-├── .cursor/                        # Agent framework
-│   ├── rules/                      # Domain rules
-│   │   ├── quant_research_loop.mdc
-│   │   └── 01-value-budget.mdc
-│   ├── hooks/                      # Workflow enforcement
-│   │   ├── gate_shell.py
-│   │   └── gate_readfile.py
-│   ├── skills/                     # Reusable agent capabilities
-│   └── commands/                   # Agent-invokable workflows
 ├── documentation/                  # Project-level docs
 │   ├── ARTICLE.md                  # The full story
 │   └── quant_research_agent_loop_spec.md
-├── docs/                           # Track system (context/results)
-│   └── context/tracks/            # Per-track state and checkpoints
-├── artifacts/                      # Generated by CLI (gitignored)
-│   ├── builds/                    # Built .algo files
-│   ├── jobs/                      # Job execution artifacts
-│   └── registry/                  # Strategy/params/scenario registry
+├── research/workspaces/            # Execution workspaces (legacy + current)
+│   └── research_1/artifacts/       # Default artifacts root (generated, gitignored)
+│       ├── builds/                # Built .algo files
+│       ├── jobs/                  # Job execution artifacts
+│       └── registry/              # Strategy/params/scenario/job registry
+├── env/                            # Non-secret templates/conventions (no real creds)
 └── run_cli.py                      # Convenience CLI entry point
 ```
+
+### What each top-level directory is for (practical)
+
+- **`.cursor/`**: Cursor IDE agent scaffolding.
+  - **rules** (`.cursor/rules/*.mdc`): discipline (value-budget, quant gates, task envelope).
+  - **hooks** (`.cursor/hooks/*.py` + `.cursor/hooks.json`): runtime gating + audit trails.
+  - **skills** (`.cursor/skills/*/SKILL.md`): repeatable “procedures” (track-router, checkpoints, debug-last, etc.).
+  - **commands** (`.cursor/commands/**/*.md`): slash-command playbooks the agent can invoke.
+  - Note: `.cursor/project/` contains historical/legacy copies of the track system; the canonical one is under `docs/`.
+
+- **`core/`**: installable library + CLI (`ctrader-orchestrator`).
+  - Entry points: `python run_cli.py ...` (shim) or `ctrader-orchestrator ...` (after install).
+  - Docs: `core/documentation/`.
+
+- **`docs/`**: durable **track system** (context + checkpoints + results + decision log).
+  - Start here for how this repo runs long agent work: `docs/RUNBOOK.md`.
+  - Track registry: `docs/context/INDEX.md`.
+
+- **`research/`**: research “world”, including both legacy workspaces and the new system-of-record layers:
+  - **`research/workspaces/`**: execution work areas (often large/messy outputs and legacy artifacts).
+    - Default artifacts root used by the CLI: `research/workspaces/research_1/artifacts/`
+  - **`research/experiments/`**: repo-wide system-of-record experiment folders (plan/sanity/results/decision + `RUN_METADATA.json`).
+  - **`research/methods/`**: repo-wide methods registry (method catalog + usage log + scorecard generator).
+  - **`research/shared/`**: shared C# strategies and JSON scenario/params examples used by the CLI.
+  - **`research/catalog/`**: discovery index for `research/workspaces/*` (see `research/catalog/README.md`).
+  - **`research/duckdb_ui/`**: optional local web UI for browsing/querying DuckDB files (see its README).
+
+- **`documentation/`**: project-level narrative/spec docs (including public-facing writeups and the quant loop spec).
+
+- **`env/`**: non-secret templates and conventions for environment variables (see `env/README.md`).
 
 ---
 
@@ -429,7 +534,7 @@ ctrader-orchestrator/
 ### Examples
 
 - **[Experiment: EXP-20260119-001](research/experiments/EXP-20260119-001/)** - Example experiment structure
-- **[Shared Strategies](research/shared/strategies/)** - Example cBots (SMA crossover, tick capture)
+- **[Shared Strategies](research/shared/strategies/README.md)** - Strategy registry + how to run/create cBots
 - **[Example Parameters](research/shared/examples/)** - Ready-to-use params and scenarios
 
 ---
@@ -499,12 +604,6 @@ See [Cautions & Warnings](documentation/ARTICLE.md#part-6-cautions-warnings--kno
 
 ---
 
-## License
-
-**[MIT License](LICENSE)** - Use, modify, and distribute freely.
-
----
-
 ## Credits
 
 **Built with:**
@@ -527,7 +626,7 @@ See [Cautions & Warnings](documentation/ARTICLE.md#part-6-cautions-warnings--kno
 - **Discussions**: Questions and community support
 - **Full Article**: [documentation/ARTICLE.md](documentation/ARTICLE.md) - The complete story
 
-**Author**: Alexandru Mihalache ([@alexmihalache](https://github.com/alexmihalache))
+**Author**: [Your Name / GitHub Profile]
 
 ---
 

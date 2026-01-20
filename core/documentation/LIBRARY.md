@@ -6,8 +6,8 @@ This is the main “how to use it” document for the repo:
 - **API reference** (Python modules + CLI)
 
 Related architecture docs:
-- `documentation/CTRADER_ORCHESTRATOR_LIBRARY_GUIDE.md` (terminology, boundaries, folder structure)
-- `documentation/ARTIFACTS_AND_DATAFLOW.md` (artifact layout, canonical paths, cleanup)
+- `core/documentation/CTRADER_ORCHESTRATOR_LIBRARY_GUIDE.md` (terminology, boundaries, folder structure)
+- `core/documentation/ARTIFACTS_AND_DATAFLOW.md` (artifact layout, canonical paths, cleanup)
 - `ARCHITECTURE_PLUGINS.md` (plugin model and boundaries)
 
 ---
@@ -16,31 +16,43 @@ Related architecture docs:
 
 These recipes minimize manual ID-copying and show the “happy path” end-to-end.
 
+### Artifacts root (important)
+
+All generated outputs live under an **artifacts root** directory.
+
+- **Default**: `research/workspaces/research_1/artifacts/`
+- **Override**: pass `--artifacts-root <path>` to `run_cli.py` commands
+
+For shell workflows, it helps to set:
+
+```bash
+ARTIFACTS_ROOT="<repo_root>/research/workspaces/research_1/artifacts"
+```
+
 ### Find the latest build_id for a strategy
 
 This prints all build ids known to the registry (you can pick the newest by timestamp in the JSON):
 
 ```bash
-ls -1 artifacts/registry/builds
+ls -1 "$ARTIFACTS_ROOT/registry/builds"
 ```
 
 If you want a quick “most recent by file mtime”:
 
 ```bash
-ls -1t artifacts/registry/builds | head -n 5
+ls -1t "$ARTIFACTS_ROOT/registry/builds" | head -n 5
 ```
 
 ### Find params_id / scenario_id quickly
 
 ```bash
-ls -1t artifacts/registry/params | head -n 10
-ls -1t artifacts/registry/scenarios | head -n 10
+ls -1t "$ARTIFACTS_ROOT/registry/params" | head -n 10
+ls -1t "$ARTIFACTS_ROOT/registry/scenarios" | head -n 10
 ```
 
 ### Run a job using known IDs
 
 ```bash
-ARTIFACTS_ROOT="<repo_root>/research/workspaces/<workspace>/artifacts"
 python run_cli.py run-job \
   --artifacts-root "$ARTIFACTS_ROOT" \
   --strategy-id <strategy_id> \
@@ -85,7 +97,7 @@ python run_cli.py report-metrics --job-id <job_id> --out /tmp/<job_id>.metrics.j
 
 ### Build a portfolio equity curve from multiple jobs (core)
 
-This aggregates `artifacts/jobs/<job_id>/raw/report.json` equity points across job ids, using a
+This aggregates `<ARTIFACTS_ROOT>/jobs/<job_id>/raw/report.json` equity points across job ids, using a
 forward-filled step function between report points (important when runs end with open positions).
 
 ```bash
@@ -258,16 +270,16 @@ Plugins declare their DDL in `migrations()`. The runner:
 If a strategy produces additional outputs beyond the engine reports (logs, CSVs, tick files, etc.),
 plugins should write them under:
 
-- `artifacts/plugins/<plugin_id>/...`
+- `<ARTIFACTS_ROOT>/plugins/<plugin_id>/...`
 
 For tickcapture, the harness uses:
-- `artifacts/plugins/tickcapture/outputs/<strategy_id>/...`
+- `<ARTIFACTS_ROOT>/plugins/tickcapture/outputs/<strategy_id>/...`
 
 ### `prepare_params` (job-specific params overlays)
 
 Plugins can provide job-specific param overrides at runtime:
 - this **does not** create a new `params_id`
-- it is persisted per-job to `artifacts/jobs/<job_id>/raw/resolved_params.json`
+- it is persisted per-job to `<ARTIFACTS_ROOT>/jobs/<job_id>/raw/resolved_params.json`
 - ingestion/inspection should prefer `resolved_params.json` so artifacts are correctly linked to a job
 
 ## Get started
@@ -293,9 +305,15 @@ pip install -e core
 Create a `.env` file in the repo root with:
 
 ```env
-CTRADER_AUTH_TOKEN=...
-CTRADER_ACCOUNT=...
-CTRADER_CTID=...
+# Profiled (recommended; scenario.json defaults to profile=DEFAULT):
+CTRADER_DEFAULT_AUTH_TOKEN=...
+CTRADER_DEFAULT_ACCOUNT=...
+CTRADER_DEFAULT_CTID=...
+
+# Legacy/unprofiled fallback also supported:
+# CTRADER_AUTH_TOKEN=...
+# CTRADER_ACCOUNT=...
+# CTRADER_CTID=...
 ```
 
 No strategy/run-specific fields belong in `.env`.
@@ -473,7 +491,7 @@ This is a concise reference to the library surface. Anything not listed here is 
   - `Strategy`, `Build`, `ParameterSet`, `Scenario`, `Job`
 
 - `ctrader_orchestrator.core.registry`
-  - `JsonFileRegistry` for registry persistence in `artifacts/registry/*`
+- `JsonFileRegistry` for registry persistence in `<ARTIFACTS_ROOT>/registry/*`
 
 - `ctrader_orchestrator.core.env`
   - `load_env_file(path, override=False)`

@@ -8,7 +8,7 @@ This document explains:
 
 See also:
 
-- `documentation/ARTIFACTS_AND_DATAFLOW.md` for the artifact directory audit and how IDs map to paths.
+- `core/documentation/ARTIFACTS_AND_DATAFLOW.md` for the artifact directory audit and how IDs map to paths.
 
 ---
 
@@ -21,7 +21,7 @@ Core harness = the generic orchestration layer that knows nothing about *any spe
 Core responsibilities:
 
 - IDs (`strategy_id/build_id/params_id/scenario_id/job_id`)
-- artifact layout (`artifacts/...`)
+- artifact layout (under the configured artifacts root; default `research/workspaces/research_1/artifacts/`)
 - registry (store/retrieve Strategy/Build/Params/Scenario/Job metadata)
 - CLI and scheduling
 - generic DuckDB schema (`runs`, `daily_metrics`, `trades`)
@@ -75,7 +75,7 @@ They are used *by plugins* for strategy-specific inspection summaries, and are n
   - `ids.py`: deterministic hashing for IDs
   - `models.py`: Strategy/Build/ParameterSet/Scenario/Job dataclasses
   - `artifacts.py`: deterministic artifact paths
-  - `registry.py`: JSON-file registry under `artifacts/registry/*`
+  - `registry.py`: JSON-file registry under `<ARTIFACTS_ROOT>/registry/*`
   - `env.py`: `.env` loader (legacy harness compatible)
 
 ### cTrader adapter
@@ -107,7 +107,7 @@ They are used *by plugins* for strategy-specific inspection summaries, and are n
 
 ### Plugin-owned artifacts (runtime outputs)
 
-- `artifacts/plugins/<plugin_id>/...`
+- `<ARTIFACTS_ROOT>/plugins/<plugin_id>/...`
   - strategy-specific outputs beyond engine reports (optional)
 
 ### Inspectors (output-specific helpers used by plugins)

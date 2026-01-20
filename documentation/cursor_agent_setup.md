@@ -100,6 +100,24 @@ These implement the outcomes of `documentation/quant_research_agent_loop_spec.md
 
 - **Assumptions log**: `research/ASSUMPTIONS.md` (append-only)
 
+### 2.2.1 Workspaces vs experiments
+
+This repo intentionally has **both**:
+
+- **Workspaces**: `research/workspaces/<workspace>/...`
+  - Working areas for execution and large outputs (often tool/phase-specific).
+  - Expected to contain large artifacts under `artifacts/`, intermediate analysis files, and legacy outputs.
+  - Optimized for **doing work**.
+
+- **Experiments**: `research/experiments/EXP-YYYYMMDD-NNN/`
+  - Repo-wide, uniform “experiment notebook entries”.
+  - Contains: plan/sanity/results/decision + `RUN_METADATA.json`.
+  - Optimized for **remembering and comparing work** across missions/tracks/workspaces.
+
+They are meant to work together:
+- Do heavy runs in a workspace.
+- Record and link them in an `EXP-*` folder when you want durability, comparison, and decision logging.
+
 ### 2.3 Raw outputs (not a system of record)
 
 - **Raw logs / large outputs**: `tmp/agent/<TRK>/...`
@@ -207,6 +225,10 @@ Under `.cursor/commands/research/**`:
 
 - `/research/methods_log` → `.cursor/commands/research/methods_log.md`
   - Append usage record to `research/methods/USAGE_LOG.ndjson`, update `METHODS.yml` evidence, regenerate scorecard
+
+- `/research/method_discovery` → `.cursor/commands/research/method_discovery.md`
+  - When stuck or missing a suitable method card: propose candidate methods + search queries
+  - External web research is **user-approved only**; after approval, ingest new methods as `experimental` and log usage
 
 - `/research/cycle_spec` → `.cursor/commands/research/cycle_spec.md`
   - Draft a tight, testable “Cycle_XXX” research plan (objective, hypothesis, nulls, metrics, acceptance)

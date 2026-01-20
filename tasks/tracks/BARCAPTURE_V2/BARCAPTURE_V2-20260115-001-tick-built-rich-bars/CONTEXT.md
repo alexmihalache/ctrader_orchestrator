@@ -16,7 +16,7 @@ Plan `barcapture_v2` (bars built from ticks + rich per-bar insight + frequent fl
 - Files:
   - `research/shared/strategies/barcapture_v1/barcapture_v1/barcapture_v1.cs`
   - `research/shared/strategies/tickcapture_v1/tickcapture_v1/tickcapture_v1.cs`
-  - `<cAlgo_path>/Sources/Robots/tickcapture_v1/tickcapture_v1/tickcapture_v1.cs`
+  - `<your_path>/cAlgo/Sources/Robots/tickcapture_v1/tickcapture_v1/tickcapture_v1.cs`
 - Assumptions:
   - We can rely on `OnTick()` and `Server.Time` for tick time in cTrader Automate.
   - Tick payload includes at least `Symbol.Bid` and `Symbol.Ask` (and `Symbol.Spread`).
@@ -60,7 +60,7 @@ Plan `barcapture_v2` (bars built from ticks + rich per-bar insight + frequent fl
 - Files:
   - `research/shared/strategies/barcapture_v1/barcapture_v1/barcapture_v1.cs`
   - `research/shared/strategies/tickcapture_v1/tickcapture_v1/tickcapture_v1.cs`
-  - `<cAlgo_path>/Sources/Robots/tickcapture_v1/tickcapture_v1/tickcapture_v1.cs`
+  - `<your_path>/cAlgo/Sources/Robots/tickcapture_v1/tickcapture_v1/tickcapture_v1.cs`
 - Assumptions:
   - We can rely on `OnTick()` and `Server.Time` for tick time in cTrader Automate.
   - Tick payload includes at least `Symbol.Bid` and `Symbol.Ask` (and `Symbol.Spread`).

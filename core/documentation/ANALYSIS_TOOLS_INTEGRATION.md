@@ -4,6 +4,10 @@
 
 This document reviews the analysis and progress tracking tools developed for research use cases and proposes how to integrate them into the main `ctrader_orchestrator` library.
 
+Status (today):
+- The core integrations exist in `src/ctrader_orchestrator/analysis/`, `src/ctrader_orchestrator/workflow/`, and `src/ctrader_orchestrator/tui/`, and are exposed via `python run_cli.py ...`.
+- Artifact paths written as `artifacts/...` in older notes should be interpreted relative to the configured artifacts root (default `research/workspaces/research_1/artifacts/`) or replaced with `--artifacts-root`.
+
 ## Current Tools Analysis
 
 ### 1. Root Directory Analysis Scripts

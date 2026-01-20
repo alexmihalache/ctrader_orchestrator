@@ -41,12 +41,46 @@ Each experiment is:
   - `code_ref.txt`
   - `artifacts/` (optional; small durable outputs only)
 
+### Workspaces vs experiments (how they fit together)
+
+- **`research/workspaces/<workspace>/...`**
+  - A *working area* for running code, generating large artifacts, and storing phase/tool-specific outputs (often large and messy).
+  - Optimized for **doing work** (execution, iteration, heavy outputs like DuckDB files and large logs).
+
+- **`research/experiments/EXP-.../`**
+  - The *repo-wide system-of-record* for experiments.
+  - Optimized for **remembering/comparing work** (plan/sanity/results/decision + `RUN_METADATA.json`), and linking to heavy outputs elsewhere.
+
+**Intended relationship**
+- Workspaces produce the heavy outputs.
+- Experiments record the intent, gates, results, decisions, and reproducibility metadata, and **link** to workspace outputs (and/or `tmp/agent/<TRK>/...` logs) by path.
+
+**Rule of thumb**
+- If it ends in a decision (kill/iterate/paper/go-live/scale) or you’ll want to compare it later: create an `EXP-*` folder.
+- If it’s ad-hoc exploration or produces large intermediate artifacts: run it in a workspace, and link it from an `EXP-*` folder once it becomes “real”.
+
 ### Methods (self-updating playbook)
 
 - `research/methods/METHODS.yml`
 - `research/methods/USAGE_LOG.ndjson` (append-only)
 - `research/methods/METHOD_SCORECARD.csv` (generated)
 - Generator: `python3 research/methods/build_scorecard.py`
+
+### Method discovery (cross-domain, user-approved)
+
+The repo-wide catalog is intentionally extensible. When the agent hits a “method gap”, it should propose new methods and (optionally) ingest them into the registry.
+
+- **Triggers**:
+  - unknown pattern (no suitable method card exists yet)
+  - stalled progress (multiple iterations with no new falsifier / no improved gate status)
+  - promising-but-fragile (edge collapses under small perturbations)
+  - high multiple-testing risk (“something worked” without a clean story)
+
+- **Policy**: external web research is **user-approved only**.
+  - The agent proposes 1–3 candidate methods + queries/keywords first.
+  - After approval, it adds new method cards as `experimental` and logs usage.
+
+- **Slash command**: `/research/method_discovery` (`.cursor/commands/research/method_discovery.md`)
 
 ### Assumptions (append-only)
 

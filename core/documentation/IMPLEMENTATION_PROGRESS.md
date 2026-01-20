@@ -16,9 +16,9 @@ This file tracks what has actually been implemented from `IMPLEMENTATION_PLAN.md
 - **Core models**: `src/ctrader_orchestrator/core/models.py`
   - `Strategy/Build/ParameterSet/Scenario/Job`
 - **Artifact paths**: `src/ctrader_orchestrator/core/artifacts.py`
-  - deterministic `artifacts/builds`, `artifacts/materialized_cbotsets`, `artifacts/jobs`
+  - deterministic `<ARTIFACTS_ROOT>/builds`, `<ARTIFACTS_ROOT>/materialized_cbotsets`, `<ARTIFACTS_ROOT>/jobs`
 - **Registry**: `src/ctrader_orchestrator/core/registry.py`
-  - JSON-file registry under `artifacts/registry/*` for strategies/builds/params/scenarios/jobs
+  - JSON-file registry under `<ARTIFACTS_ROOT>/registry/*` for strategies/builds/params/scenarios/jobs
 
 ## Checkpoint C — DuckDB store (implemented)
 
@@ -48,7 +48,7 @@ Implemented in `src/ctrader_orchestrator/cli.py`:
   - `params-add`
   - `scenario-add`
 - **Build**:
-  - `build-dotnet` (thin build adapter: `dotnet build` then copy artifact into `artifacts/builds/...`)
+- `build-dotnet` (thin build adapter: `dotnet build` then copy artifact into `<ARTIFACTS_ROOT>/builds/...`)
 - **Run + ingest**:
   - `run-job` (materialize `.cbotset` → run → ingest)
   - `run-sweep` (many params from jsonl → parallel run → ingest)
@@ -64,7 +64,7 @@ Credential resolution:
 
 ## Checkpoint F — New strategy: `tsmom_v1` (implemented)
 
-- Added **time-series momentum** cBot strategy under `strategies/tsmom_v1/`:
+- Added **time-series momentum** cBot strategy under `research/shared/strategies/tsmom_v1/`:
   - ATR-based stop sizing + risk-per-trade position sizing
   - spread filter + optional trailing stop
   - parameter surface designed for per-market tuning (max 5 iterations, documented in `research_log/`)
@@ -72,7 +72,6 @@ Credential resolution:
 ## Not implemented yet (next)
 
 - **Orchestrator**: richer scheduling (explicit queued/running states), timeouts across sweeps, and multi-scenario experiments.
-- **Analysis**: compare/rank jobs.
-- **Lockfile**: a committed lock (e.g. `uv.lock`) with exact latest versions.
+- **Analysis**: broader comparative tooling beyond `analyze-rank` / `compare-jobs` (e.g. standardized scorecards and cross-run summaries).
 
 

@@ -1,0 +1,27 @@
+{
+  "experiment_id": "EXP-20260119-003",
+  "mode": "exploration",
+  "data_scope": {
+    "instruments": [
+      "NAS100_SB"
+    ],
+    "timeframes": [],
+    "window": null,
+    "timezone": "UTC",
+    "session_boundary": null
+  },
+  "params": {
+    "proxy_features": [
+      "RExRev",
+      "TailCluster",
+      "GapLike",
+      "VolShockFade",
+      "Churn"
+    ],
+    "warmup_bars": 200
+  },
+  "seeds": {},
+  "dataset_ids": {},
+  "notes": "Exploration only: definitions + gates first; run config filled after selecting scenarios/timeframes."
+}
+

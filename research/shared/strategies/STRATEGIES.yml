@@ -1,0 +1,140 @@
+version: 1
+updated_at_utc: "2026-01-19"
+
+# Strategy registry (durable, repo-wide)
+#
+# Purpose:
+# - Give humans + agents a reliable inventory of what strategies exist and how to use them.
+# - Avoid relying on workspace artifact registries (`research/workspaces/**/artifacts/registry/**`) as documentation.
+#
+# Conventions:
+# - `strategy_id` must match the folder name under `research/shared/strategies/<strategy_id>/`.
+# - Prefer minimal diffs. Append new entries; avoid re-ordering unrelated strategies to reduce conflicts.
+
+strategies:
+  - strategy_id: sma_crossover_v1
+    kind: example
+    horizon: intraday
+    description: "Simple SMA crossover example; useful for smoke tests and end-to-end harness validation."
+    source_dir: research/shared/strategies/sma_crossover_v1/sma_crossover_v1
+    csproj: research/shared/strategies/sma_crossover_v1/sma_crossover_v1/sma_crossover_v1.csproj
+    plugin_id: sma_crossover
+    docs: research/shared/strategies/sma_crossover_v1/README.md
+
+  - strategy_id: tsmom_v1
+    kind: alpha
+    horizon: intraday
+    description: "Time-series momentum robot with ATR-based sizing/stops; intended for research and portfolio experiments."
+    source_dir: research/shared/strategies/tsmom_v1/tsmom_v1
+    csproj: research/shared/strategies/tsmom_v1/tsmom_v1/tsmom_v1.csproj
+    plugin_id: null
+    docs: research/shared/strategies/tsmom_v1/README.md
+
+  - strategy_id: tickbot_composite_v1
+    kind: alpha
+    horizon: intraday
+    description: "Tick-driven multi-horizon composite momentum/trend bot with ATR-aware risk and intraday guards."
+    source_dir: research/shared/strategies/tickbot_composite_v1/tickbot_composite_v1
+    csproj: research/shared/strategies/tickbot_composite_v1/tickbot_composite_v1/tickbot_composite_v1.csproj
+    plugin_id: null
+    docs: research/shared/strategies/tickbot_composite_v1/README.md
+
+  - strategy_id: alpha_m5_tod_drift_v1
+    kind: alpha
+    horizon: intraday
+    description: "Time-of-day drift micro-alpha (single UTC minute bucket; buy/sell; flat outside bucket)."
+    source_dir: research/shared/strategies/alpha_m5_tod_drift_v1/alpha_m5_tod_drift_v1
+    csproj: research/shared/strategies/alpha_m5_tod_drift_v1/alpha_m5_tod_drift_v1/alpha_m5_tod_drift_v1.csproj
+    plugin_id: null
+    docs: research/shared/strategies/alpha_m5_tod_drift_v1/README.md
+
+  - strategy_id: alpha_m5_rex_carry_v1
+    kind: alpha
+    horizon: intraday
+    description: "M5 alpha candidate (range-expansion/carry style)."
+    source_dir: research/shared/strategies/alpha_m5_rex_carry_v1/alpha_m5_rex_carry_v1
+    csproj: research/shared/strategies/alpha_m5_rex_carry_v1/alpha_m5_rex_carry_v1/alpha_m5_rex_carry_v1.csproj
+    plugin_id: null
+    docs: research/shared/strategies/alpha_m5_rex_carry_v1/README.md
+
+  - strategy_id: alpha_m5_failed_breakout_mr_v1
+    kind: alpha
+    horizon: intraday
+    description: "M5 alpha candidate (failed-breakout mean reversion)."
+    source_dir: research/shared/strategies/alpha_m5_failed_breakout_mr_v1/alpha_m5_failed_breakout_mr_v1
+    csproj: research/shared/strategies/alpha_m5_failed_breakout_mr_v1/alpha_m5_failed_breakout_mr_v1/alpha_m5_failed_breakout_mr_v1.csproj
+    plugin_id: null
+    docs: research/shared/strategies/alpha_m5_failed_breakout_mr_v1/README.md
+
+  - strategy_id: baseline_random_frequency_m5_v1
+    kind: baseline
+    horizon: intraday
+    description: "Baseline: random entry with controlled frequency; used to sanity-check alpha claims."
+    source_dir: research/shared/strategies/baseline_random_frequency_m5_v1/baseline_random_frequency_m5_v1
+    csproj: research/shared/strategies/baseline_random_frequency_m5_v1/baseline_random_frequency_m5_v1/baseline_random_frequency_m5_v1.csproj
+    plugin_id: null
+    docs: research/shared/strategies/baseline_random_frequency_m5_v1/README.md
+
+  - strategy_id: baseline_naive_momentum_m5_v1
+    kind: baseline
+    horizon: intraday
+    description: "Baseline: naive momentum on M5; used for baseline discipline comparisons."
+    source_dir: research/shared/strategies/baseline_naive_momentum_m5_v1/baseline_naive_momentum_m5_v1
+    csproj: research/shared/strategies/baseline_naive_momentum_m5_v1/baseline_naive_momentum_m5_v1/baseline_naive_momentum_m5_v1.csproj
+    plugin_id: null
+    docs: research/shared/strategies/baseline_naive_momentum_m5_v1/README.md
+
+  - strategy_id: tickcapture_v0
+    kind: utility
+    horizon: intraday
+    description: "Legacy tick logger (txt lines). Kept mainly for historical reference."
+    source_dir: research/shared/strategies/tickcapture_v0/tickcapture_v0
+    csproj: research/shared/strategies/tickcapture_v0/tickcapture_v0/tickcapture_v0.csproj
+    plugin_id: null
+    docs: research/shared/strategies/tickcapture_v0/README.md
+
+  - strategy_id: tickcapture_v1
+    kind: utility
+    horizon: intraday
+    description: "Tick capture v1: gzip CSV output; faster ingestion (DuckDB read_csv)."
+    source_dir: research/shared/strategies/tickcapture_v1/tickcapture_v1
+    csproj: research/shared/strategies/tickcapture_v1/tickcapture_v1/tickcapture_v1.csproj
+    plugin_id: tickcapture
+    docs: research/shared/strategies/tickcapture_v1/README.md
+
+  - strategy_id: barcapture_v1
+    kind: utility
+    horizon: intraday
+    description: "Bar capture v1: emits OHLCV bars at configurable resolution(s), gzip CSV."
+    source_dir: research/shared/strategies/barcapture_v1/barcapture_v1
+    csproj: research/shared/strategies/barcapture_v1/barcapture_v1/barcapture_v1.csproj
+    plugin_id: null
+    docs: research/shared/strategies/barcapture_v1/README.md
+
+  - strategy_id: barcapture_v2
+    kind: utility
+    horizon: intraday
+    description: "Bar capture v2: richer bar microstructure features from ticks (spec/plan)."
+    source_dir: research/shared/strategies/barcapture_v2/barcapture_v2
+    csproj: research/shared/strategies/barcapture_v2/barcapture_v2/barcapture_v2.csproj
+    plugin_id: null
+    docs: research/shared/strategies/barcapture_v2/README.md
+
+  - strategy_id: xev_probe_v1
+    kind: utility
+    horizon: intraday
+    description: "Execution probe: measure execution-layer outcomes; not an alpha-optimized strategy."
+    source_dir: research/shared/strategies/xev_probe_v1/xev_probe_v1
+    csproj: research/shared/strategies/xev_probe_v1/xev_probe_v1/xev_probe_v1.csproj
+    plugin_id: null
+    docs: research/shared/strategies/xev_probe_v1/README.md
+
+  - strategy_id: info_m5_feature_gate_v1
+    kind: utility
+    horizon: intraday
+    description: "Minimal feature monetization cBot: trades based on a selected OHLCV-derived feature crossing thresholds (for net-of-cost validation)."
+    source_dir: research/shared/strategies/info_m5_feature_gate_v1/info_m5_feature_gate_v1
+    csproj: research/shared/strategies/info_m5_feature_gate_v1/info_m5_feature_gate_v1/info_m5_feature_gate_v1.csproj
+    plugin_id: null
+    docs: research/shared/strategies/info_m5_feature_gate_v1/README.md
+

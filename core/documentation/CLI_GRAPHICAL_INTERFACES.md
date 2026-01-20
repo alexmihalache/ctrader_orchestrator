@@ -1,8 +1,19 @@
-# CLI Graphical Interfaces Proposal
+# CLI Graphical Interfaces (status + remaining ideas)
 
 ## Overview
 
-This document proposes CLI graphical interfaces (similar to `monitor_sweep.py`) that would provide visual, real-time feedback for various operations in the cTrader Orchestrator library.
+This document started as a proposal (inspired by `monitor_sweep.py`). The core of it is now implemented in the CLI (ANSI by default, optional Rich UI):
+
+- `python run_cli.py monitor-job --job-id <job_id> --ui auto`
+- `python run_cli.py monitor-workflow --manifest <jobs.jsonl> --ui auto`
+- `python run_cli.py monitor-sweep --build-id <build_id> --scenario-id <scenario_id> --params-jsonl <path> --ui auto`
+- `python run_cli.py view-sql --query "<sql>" --ui auto`
+- `python run_cli.py dashboard --since-hours 24 --ui auto`
+- `python run_cli.py compare-jobs --job-ids "<job1>,<job2>" --ui auto`
+- `python run_cli.py explore-sweep --build-id <build_id> --scenario-id <scenario_id> --ui auto`
+- `python run_cli.py analyze-artifacts --ui auto`
+
+The remaining content below is still useful as a design reference for future UI enhancements.
 
 ## Design Principles
 

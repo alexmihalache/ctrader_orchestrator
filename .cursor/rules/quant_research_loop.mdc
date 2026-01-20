@@ -47,6 +47,23 @@ When a method is used:
 - Append a usage record to `research/methods/USAGE_LOG.ndjson`.
 - Regenerate scorecard: `python3 research/methods/build_scorecard.py`.
 
+## Just-in-time method discovery (required when stuck)
+This repo keeps a methods catalog, but it’s allowed (and sometimes required) to introduce new methods.
+
+### Triggers (any one is sufficient)
+- **Unknown pattern**: you cannot name an appropriate method in the current catalog for the problem at hand.
+- **Stalled progress**: ≥2 iterations without meaningful information gain (no new falsifier, no improved gate status, no improved delta vs baseline).
+- **Promising-but-fragile**: looks good on a narrow slice, then collapses with small perturbations (cost level, split, parameter, regime).
+- **High multiple-testing risk**: many hypotheses tried; “something worked” without a clean story.
+
+### Required behavior
+1) **Consult the local catalog first**: search `research/methods/METHODS.yml` by tags + `canonical_keywords`.
+2) If no suitable method exists, run **user-approved** discovery via `/research/method_discovery`:
+   - propose 1–3 candidate methods (quant or cross-domain analogs) + 2–5 search queries/keywords
+   - wait for explicit user approval before any web research
+   - ingest results as new `experimental` method cards (include source note + failure modes + minimal next validation test)
+3) Log `just_in_time_literature_search` (and any new method) via the normal method logging flow.
+
 ## Reproducibility metadata (mandatory)
 Each experiment must include `RUN_METADATA.json` with:
 - command executed + timestamps + exit_code
