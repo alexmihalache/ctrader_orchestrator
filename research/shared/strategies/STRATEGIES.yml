@@ -30,7 +30,6 @@ strategies:
     plugin_id: null
     docs: research/shared/strategies/tsmom_v1/README.md
 
-  - strategy_id: tickbot_composite_v1
     kind: alpha
     horizon: intraday
     description: "Tick-driven multi-horizon composite momentum/trend bot with ATR-aware risk and intraday guards."
@@ -120,7 +119,6 @@ strategies:
     plugin_id: null
     docs: research/shared/strategies/barcapture_v2/README.md
 
-  - strategy_id: xev_probe_v1
     kind: utility
     horizon: intraday
     description: "Execution probe: measure execution-layer outcomes; not an alpha-optimized strategy."
