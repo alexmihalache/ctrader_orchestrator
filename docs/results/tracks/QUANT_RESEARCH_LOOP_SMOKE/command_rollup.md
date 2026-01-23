@@ -49,11 +49,11 @@ TRK: QUANT_RESEARCH_LOOP_SMOKE
 - 2026-01-19T12:45:51Z ts=1768826751 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=long_output_hint
   - cmd: `cat > <repo_root>/CONTRIBUTING.md << 'EOF'`
 - 2026-01-19T12:45:57Z ts=1768826757 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `cd <repo_root> && grep -n '\[your-username\]\|\[Your Name\]\|\[Your contact\]\|\[To be determined\]' README.md documentation/ARTICLE.md 2>/dev/…`
+  - cmd: `cd <repo_root> && grep -n '\[your-username\]\|\[Your Name\]\|\[Your contact\]\|\[To be determined\]' README.md documentation/ARTICLE_v2.md 2>/dev/…`
 - 2026-01-19T12:46:01Z ts=1768826761 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
   - cmd: `cd <repo_root> && grep -n 'your-username\|Your Name\|Your contact\|To be determined' README.md`
 - 2026-01-19T12:46:01Z ts=1768826761 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `cd <repo_root> && grep -n 'your-username\|Your Name\|Your contact\|To be determined' documentation/ARTICLE.md`
+  - cmd: `cd <repo_root> && grep -n 'your-username\|Your Name\|Your contact\|To be determined' documentation/ARTICLE_v2.md`
 - 2026-01-19T12:46:08Z ts=1768826768 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
   - cmd: `cd <repo_root> && sed -i '' 's|github.com/your-username/ctrader-orchestrator|github.com/alexmihalache/ctrader-orchestrator|g' README.md`
 - 2026-01-19T12:46:09Z ts=1768826769 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow

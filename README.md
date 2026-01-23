@@ -7,7 +7,7 @@
 ![Python](https://img.shields.io/badge/python-3.11+-blue.svg)
 ![Status](https://img.shields.io/badge/status-experimental-orange.svg)
 
-[📖 Full Article](documentation/ARTICLE.md) • [🚀 Quick Start](#quick-start-your-first-backtest) • [📚 Documentation](core/documentation/LIBRARY.md) • [🧪 Research Examples](research/experiments/)
+[📖 Full Article](documentation/ARTICLE_v2.md) • [🚀 Quick Start](#quick-start-your-first-backtest) • [📚 Documentation](core/documentation/LIBRARY.md) • [🧪 Research Examples](research/experiments/)
 
 </div>
 
@@ -60,7 +60,7 @@ This isn't just about running backtests—it's about building institutional memo
 
 The Data Window Validity Gate alone has caught more silent failures than anything else—wrong timezones leading to empty data windows, features all zeros, models learning nonsense. Without this gate, you waste days chasing phantom signals.
 
-See [documentation/ARTICLE.md](documentation/ARTICLE.md) for the full story of how this enables agents to run research loops autonomously.
+See [documentation/ARTICLE_v2.md](documentation/ARTICLE_v2.md) for the full story of how this enables agents to run research loops autonomously.
 
 ---
 
@@ -438,7 +438,7 @@ Docs:
 - `documentation/quant_research_loop_workflow.md`
 - `documentation/cursor_agent_setup.md`
 
-See [documentation/ARTICLE.md](documentation/ARTICLE.md) for the complete story of how this framework enables agents to run research loops autonomously.
+See [documentation/ARTICLE_v2.md](documentation/ARTICLE_v2.md) for the complete story of how this framework enables agents to run research loops autonomously.
 
 ---
 
@@ -472,7 +472,7 @@ ctrader-orchestrator/
 │       ├── strategies/            # C# cBot source code
 │       └── examples/              # Example params and scenarios
 ├── documentation/                  # Project-level docs
-│   ├── ARTICLE.md                  # The full story
+│   ├── ARTICLE_v2.md               # The full story
 │   └── quant_research_agent_loop_spec.md
 ├── research/workspaces/            # Execution workspaces (legacy + current)
 │   └── research_1/artifacts/       # Default artifacts root (generated, gitignored)
@@ -526,7 +526,7 @@ ctrader-orchestrator/
 
 ### Agent Framework
 
-- **[The Full Story](documentation/ARTICLE.md)** - Why and how this was built (4500 words)
+- **[The Full Story](documentation/ARTICLE_v2.md)** - Why and how this was built (4500 words)
 - **[Research Loop Spec](documentation/quant_research_agent_loop_spec.md)** - The discipline behind experiments
 - **[Methods Registry](research/methods/README.md)** - How the playbook works
 - **[Quant Research Loop Rule](.cursor/rules/quant_research_loop.mdc)** - Hard gates and workflow enforcement
@@ -600,7 +600,7 @@ See [CLAUDE.md](CLAUDE.md) for the project's AI agent contract and development p
 - If you lack domain expertise to validate outputs
 - When speed matters more than reproducibility
 
-See [Cautions & Warnings](documentation/ARTICLE.md#part-6-cautions-warnings--known-limitations) in the article for full details.
+See [Cautions & Warnings](documentation/ARTICLE_v2.md) in the article for full details.
 
 ---
 
@@ -624,7 +624,7 @@ See [Cautions & Warnings](documentation/ARTICLE.md#part-6-cautions-warnings--kno
 
 - **GitHub Issues**: Bug reports and feature requests
 - **Discussions**: Questions and community support
-- **Full Article**: [documentation/ARTICLE.md](documentation/ARTICLE.md) - The complete story
+- **Full Article**: [documentation/ARTICLE_v2.md](documentation/ARTICLE_v2.md) - The complete story
 
 **Author**: [Your Name / GitHub Profile]
 

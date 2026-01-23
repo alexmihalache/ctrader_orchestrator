@@ -137,7 +137,7 @@ TRK: INFO_THEORY_FEATURES_NAS100_SB
 - 2026-01-20T08:04:00Z ts=1768896240 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=42ac3374-6c0c-4092-9967-d9131891cd9d perm=allow reason=allow
   - cmd: `cd <repo_root> && git status --short | wc -l`
 - 2026-01-20T08:04:08Z ts=1768896248 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=42ac3374-6c0c-4092-9967-d9131891cd9d perm=allow reason=allow
-  - cmd: `cd <repo_root> && grep "<your_path>" documentation/ARTICLE.md documentation/README.md documentation/LINKEDIN_POST.md documentation/TWI…`
+  - cmd: `cd <repo_root> && grep "<your_path>" documentation/ARTICLE_v2.md documentation/README.md documentation/TWI…`
 - 2026-01-20T08:04:08Z ts=1768896248 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=42ac3374-6c0c-4092-9967-d9131891cd9d perm=allow reason=allow
   - cmd: `cd <repo_root> && git diff --stat`
 - 2026-01-20T08:04:20Z ts=1768896260 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=42ac3374-6c0c-4092-9967-d9131891cd9d perm=allow reason=allow
