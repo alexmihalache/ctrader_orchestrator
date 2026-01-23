@@ -38,3 +38,9 @@ research/**/.ipynb_checkpoints/
 research/**/.jupyter/
 
 
+
+# Local-only sync workflow/docs/scripts (do not commit)
+SYNC_WORKFLOW.md
+SYNC_QUICK_REFERENCE.md
+sync_to_public.sh
+sync_exclusions.txt

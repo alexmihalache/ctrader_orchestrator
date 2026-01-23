@@ -7,7 +7,7 @@ namespace cAlgo.Robots
     [Robot(TimeZone = TimeZones.UTC, AccessRights = AccessRights.FullAccess)]
     public class TickDataLogger : Robot
     {
-        [Parameter("File Path", DefaultValue = "/Users/alexmihalache/Downloads/")]
+        [Parameter("File Path", DefaultValue = "<your_path>/Downloads/")]
         public string FilePath { get; set; }
 
         [Parameter("File Name Suffix", DefaultValue = "v0_tweaked")]

@@ -80,19 +80,19 @@
     ]
   },
   "packageFolders": {
-    "/Users/alexmihalache/.nuget/packages/": {}
+    "<your_path>/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/alexmihalache/ctrader_orchestrator/research/shared/strategies/baseline_naive_momentum_m5_v1/baseline_naive_momentum_m5_v1/baseline_naive_momentum_m5_v1.csproj",
+      "projectUniqueName": "<repo_root>/research/shared/strategies/baseline_naive_momentum_m5_v1/baseline_naive_momentum_m5_v1/baseline_naive_momentum_m5_v1.csproj",
       "projectName": "baseline_naive_momentum_m5_v1",
-      "projectPath": "/Users/alexmihalache/ctrader_orchestrator/research/shared/strategies/baseline_naive_momentum_m5_v1/baseline_naive_momentum_m5_v1/baseline_naive_momentum_m5_v1.csproj",
-      "packagesPath": "/Users/alexmihalache/.nuget/packages/",
-      "outputPath": "/Users/alexmihalache/ctrader_orchestrator/research/shared/strategies/baseline_naive_momentum_m5_v1/baseline_naive_momentum_m5_v1/obj/",
+      "projectPath": "<repo_root>/research/shared/strategies/baseline_naive_momentum_m5_v1/baseline_naive_momentum_m5_v1/baseline_naive_momentum_m5_v1.csproj",
+      "packagesPath": "<your_path>/.nuget/packages/",
+      "outputPath": "<repo_root>/research/shared/strategies/baseline_naive_momentum_m5_v1/baseline_naive_momentum_m5_v1/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "/Users/alexmihalache/.nuget/NuGet/NuGet.Config"
+        "<your_path>/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net6.0"

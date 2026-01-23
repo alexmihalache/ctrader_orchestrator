@@ -7,7 +7,7 @@ This repo is structured as a `uv` workspace:
 ### Create / sync the environment (one venv under `env/`)
 
 ```bash
-cd <your_path>/ctrader_orchestrator
+cd <repo_root>
 uv venv env/.venv --clear
 # Make uv happy from any subdirectory: uv expects a project env at `.venv/`.
 ln -sfn env/.venv .venv
@@ -17,7 +17,7 @@ uv sync
 ### Run the CLI without installing globally
 
 ```bash
-cd <your_path>/ctrader_orchestrator
+cd <repo_root>
 uv run python run_cli.py --help
 ```
 
@@ -32,7 +32,7 @@ pip install -e core
 ### Run tests (dev extras)
 
 ```bash
-cd <your_path>/ctrader_orchestrator
+cd <repo_root>
 uv sync --extra dev
 uv run python -m pytest -q core/tests
 ```
@@ -40,7 +40,7 @@ uv run python -m pytest -q core/tests
 ### Notebook usage (core as a library)
 
 ```bash
-cd <your_path>/ctrader_orchestrator
+cd <repo_root>
 uv run python -c "import ctrader_orchestrator; print(ctrader_orchestrator.__file__)"
 ```
 
@@ -49,7 +49,7 @@ uv run python -c "import ctrader_orchestrator; print(ctrader_orchestrator.__file
 If you're in e.g. `research/workspaces/research_1/simons_approach/`:
 
 ```bash
-cd <your_path>/ctrader_orchestrator/research/workspaces/research_1/simons_approach
+cd <repo_root>/research/workspaces/research_1/simons_approach
 uv run python run_cycle_008.py
 ```
 

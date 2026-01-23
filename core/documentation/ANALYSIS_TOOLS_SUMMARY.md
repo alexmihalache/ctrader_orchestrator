@@ -124,7 +124,7 @@ The remaining content below is kept as an inventory/reference for legacy scripts
 
 ## Current Limitations
 
-1. **Strategy-Specific**: Hardcoded for `tickbot_composite_v1` parameters
+1. **Strategy-Specific**: Hardcoded for `<removed_strategy>_composite_v1` parameters
 2. **File-Based**: Reads from JSON files instead of database
 3. **Standalone**: Not integrated with main library
 4. **Inconsistent**: Different data access patterns

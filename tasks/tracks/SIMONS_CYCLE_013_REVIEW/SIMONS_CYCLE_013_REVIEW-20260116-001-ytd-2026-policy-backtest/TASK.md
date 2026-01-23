@@ -14,12 +14,12 @@ Design (and then execute) a live-like YTD-2026 backtest testbed (2026-01-01 → 
 - `run_cli.py` / `core/src/ctrader_orchestrator/` (scenario execution)
 - YTD 2026 bar capture artifacts under `research/.../out/...` (new)
 - cTrader scenario JSON(s) under `research/.../out/...` (new)
-- `tickbot_composite_v1` strategy source (locate + minimal tweak; path TBD)
+- `<removed_strategy>_composite_v1` strategy source (locate + minimal tweak; path TBD)
 
 # Acceptance criteria
 - YTD 2026 bar data captured for the required timeframes covering `2026-01-01`..`2026-01-16`.
 - A small, explicit set of cTrader backtest scenarios is defined for YTD 2026, reflecting the session-level policy findings (ShortBias regime choice).
-- If needed, `tickbot_composite_v1` supports “no trades before <boundary>” to mimic real usage (decision after first N minutes).
+- If needed, `<removed_strategy>_composite_v1` supports “no trades before <boundary>” to mimic real usage (decision after first N minutes).
 - Backtests run and produce artifacts suitable for comparing scenario performance over the YTD window.
 
 # Verification commands

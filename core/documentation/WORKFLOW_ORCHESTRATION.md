@@ -287,7 +287,7 @@ def cmd_workflow_sweep(args: argparse.Namespace) -> None:
 ```bash
 # Run workflow
 ctrader-orchestrator workflow run \
-  --strategy-id tickbot_composite_v1 \
+  --strategy-id <removed_strategy>_composite_v1 \
   --build-id abc123 \
   --params-jsonl params.jsonl \
   --scenarios-jsonl scenarios.jsonl \
@@ -298,7 +298,7 @@ ctrader-orchestrator workflow run \
 
 # Run sweep
 ctrader-orchestrator workflow sweep \
-  --strategy-id tickbot_composite_v1 \
+  --strategy-id <removed_strategy>_composite_v1 \
   --build-id abc123 \
   --params-jsonl params.jsonl \
   --scenario-dir scenarios/ \

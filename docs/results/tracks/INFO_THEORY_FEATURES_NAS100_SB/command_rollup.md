@@ -120,3 +120,363 @@ TRK: INFO_THEORY_FEATURES_NAS100_SB
   - cmd: `date -u +"%Y-%m-%dT%H:%M:%SZ"`
 - 2026-01-19T18:46:43Z ts=1768848403 conv=d0c768d6-ac33-47de-8d0b-750e588f8708 gen=a6731308-adda-43fe-aae8-0204cb6d97b2 perm=allow reason=long_output_hint
   - cmd: `uv run python research/methods/build_scorecard.py`
+- 2026-01-20T08:02:59Z ts=1768896179 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=42ac3374-6c0c-4092-9967-d9131891cd9d perm=allow reason=allow
+  - cmd: `cd <your_path> && rsync -av --exclude='.env' --exclude='.env.*' --exclude='tmp/agent/' --exclude='.cursor/project/tmp/' --exclude='artifacts/' --exclude='research/workspac…`
+- 2026-01-20T08:03:14Z ts=1768896194 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=42ac3374-6c0c-4092-9967-d9131891cd9d perm=allow reason=allow
+  - cmd: `cd <repo_root> && find . -type f -name "*.md" -not -path "./.git/*" -exec sed -i '' 's|<your_path>|<your_path>|g' {} +`
+- 2026-01-20T08:03:14Z ts=1768896194 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=42ac3374-6c0c-4092-9967-d9131891cd9d perm=allow reason=allow
+  - cmd: `cd <repo_root> && find . -type f -name "*.md" -not -path "./.git/*" -exec sed -i '' 's|<cAlgo_path>|<cAlgo_path>|g' {} +`
+- 2026-01-20T08:03:14Z ts=1768896194 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=42ac3374-6c0c-4092-9967-d9131891cd9d perm=allow reason=allow
+  - cmd: `cd <repo_root> && find . -type f -name "*.md" -not -path "./.git/*" -exec sed -i '' 's|<repo_root>|<repo_root>|g'…`
+- 2026-01-20T08:03:39Z ts=1768896219 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=42ac3374-6c0c-4092-9967-d9131891cd9d perm=allow reason=allow
+  - cmd: `cd <repo_root> && grep -r "<your_path>" --include="*.md" --exclude-dir=.git | wc -l`
+- 2026-01-20T08:03:40Z ts=1768896220 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=42ac3374-6c0c-4092-9967-d9131891cd9d perm=allow reason=allow
+  - cmd: `cd <repo_root> && git status --short | head -30`
+- 2026-01-20T08:04:00Z ts=1768896240 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=42ac3374-6c0c-4092-9967-d9131891cd9d perm=allow reason=allow
+  - cmd: `cd <repo_root> && grep -r "<your_path>" --include="*.md" --exclude-dir=.git | head -20`
+- 2026-01-20T08:04:00Z ts=1768896240 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=42ac3374-6c0c-4092-9967-d9131891cd9d perm=allow reason=allow
+  - cmd: `cd <repo_root> && git status --short | wc -l`
+- 2026-01-20T08:04:08Z ts=1768896248 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=42ac3374-6c0c-4092-9967-d9131891cd9d perm=allow reason=allow
+  - cmd: `cd <repo_root> && grep "<your_path>" documentation/ARTICLE.md documentation/README.md documentation/LINKEDIN_POST.md documentation/TWI…`
+- 2026-01-20T08:04:08Z ts=1768896248 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=42ac3374-6c0c-4092-9967-d9131891cd9d perm=allow reason=allow
+  - cmd: `cd <repo_root> && git diff --stat`
+- 2026-01-20T08:04:20Z ts=1768896260 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=42ac3374-6c0c-4092-9967-d9131891cd9d perm=allow reason=allow
+  - cmd: `cd <repo_root> && git add -A`
+- 2026-01-20T08:04:20Z ts=1768896260 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=42ac3374-6c0c-4092-9967-d9131891cd9d perm=allow reason=allow
+  - cmd: `cd <repo_root> && git status --short | wc -l`
+- 2026-01-20T08:04:30Z ts=1768896270 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=42ac3374-6c0c-4092-9967-d9131891cd9d perm=allow reason=allow
+  - cmd: `cd <repo_root> && git commit -m "$(cat <<'EOF'`
+- 2026-01-20T08:04:37Z ts=1768896277 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=42ac3374-6c0c-4092-9967-d9131891cd9d perm=allow reason=allow
+  - cmd: `cd <repo_root> && git log --oneline -3`
+- 2026-01-20T08:04:38Z ts=1768896278 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=42ac3374-6c0c-4092-9967-d9131891cd9d perm=allow reason=allow
+  - cmd: `cd <repo_root> && git status`
+- 2026-01-20T08:04:39Z ts=1768896279 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=42ac3374-6c0c-4092-9967-d9131891cd9d perm=allow reason=allow
+  - cmd: `cd <repo_root> && du -sh .`
+- 2026-01-20T08:09:08Z ts=1768896548 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=84edbafc-5172-436e-9f98-6f657d1fde4c perm=allow reason=allow
+  - cmd: `cd <repo_root>/research/shared/strategies && ls -la | grep -E "xev_probe|<removed_strategy>_composite"`
+- 2026-01-20T08:09:09Z ts=1768896549 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=84edbafc-5172-436e-9f98-6f657d1fde4c perm=allow reason=allow
+  - cmd: `cd <repo_root>/research/shared/strategies && rm -rf xev_probe_v1 <removed_strategy>_composite_v1`
+- 2026-01-20T08:09:10Z ts=1768896550 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=84edbafc-5172-436e-9f98-6f657d1fde4c perm=allow reason=allow
+  - cmd: `cd <repo_root>/research/shared/strategies && ls -d */ | sort`
+- 2026-01-20T08:09:16Z ts=1768896556 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=84edbafc-5172-436e-9f98-6f657d1fde4c perm=allow reason=allow
+  - cmd: `cat <repo_root>/research/shared/strategies/README.md`
+- 2026-01-20T08:09:16Z ts=1768896556 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=84edbafc-5172-436e-9f98-6f657d1fde4c perm=allow reason=allow
+  - cmd: `cat <repo_root>/research/shared/strategies/STRATEGIES.yml`
+- 2026-01-20T08:09:23Z ts=1768896563 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=84edbafc-5172-436e-9f98-6f657d1fde4c perm=allow reason=allow
+  - cmd: `cd <repo_root>/research/shared/strategies && grep -n "strategy_id: <removed_strategy>_composite_v1\|strategy_id: xev_probe_v1" STRATEGIES.yml`
+- 2026-01-20T08:09:25Z ts=1768896565 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=84edbafc-5172-436e-9f98-6f657d1fde4c perm=allow reason=allow
+  - cmd: `cd <repo_root>/research/shared/strategies && awk '`
+- 2026-01-20T08:09:31Z ts=1768896571 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=84edbafc-5172-436e-9f98-6f657d1fde4c perm=allow reason=allow
+  - cmd: `cd <repo_root>/research/shared/strategies && grep "strategy_id: <removed_strategy>_composite_v1\|strategy_id: xev_probe_v1" STRATEGIES.yml`
+- 2026-01-20T08:09:32Z ts=1768896572 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=84edbafc-5172-436e-9f98-6f657d1fde4c perm=allow reason=allow
+  - cmd: `cd <repo_root>/research/shared/strategies && wc -l STRATEGIES.yml`
+- 2026-01-20T08:09:38Z ts=1768896578 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=84edbafc-5172-436e-9f98-6f657d1fde4c perm=allow reason=allow
+  - cmd: `cd <repo_root>/research/shared/strategies && grep "strategy_id:" STRATEGIES.yml | wc -l`
+- 2026-01-20T08:09:38Z ts=1768896578 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=84edbafc-5172-436e-9f98-6f657d1fde4c perm=allow reason=allow
+  - cmd: `cd <repo_root>/research/shared/strategies && grep "strategy_id:" STRATEGIES.yml`
+- 2026-01-20T08:09:39Z ts=1768896579 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=84edbafc-5172-436e-9f98-6f657d1fde4c perm=allow reason=allow
+  - cmd: `cd <repo_root> && git status --short`
+- 2026-01-20T08:09:46Z ts=1768896586 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=84edbafc-5172-436e-9f98-6f657d1fde4c perm=allow reason=allow
+  - cmd: `cd <repo_root> && git add -A`
+- 2026-01-20T08:09:47Z ts=1768896587 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=84edbafc-5172-436e-9f98-6f657d1fde4c perm=allow reason=allow
+  - cmd: `cd <repo_root> && git status --short | wc -l`
+- 2026-01-20T08:09:49Z ts=1768896589 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=84edbafc-5172-436e-9f98-6f657d1fde4c perm=allow reason=allow
+  - cmd: `cd <repo_root> && git commit -m "Remove strategies: xev_probe_v1 and <removed_strategy>_composite_v1`
+- 2026-01-20T08:09:49Z ts=1768896589 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=84edbafc-5172-436e-9f98-6f657d1fde4c perm=allow reason=allow
+  - cmd: `cd <repo_root> && git log --oneline -3`
+- 2026-01-20T08:09:50Z ts=1768896590 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=84edbafc-5172-436e-9f98-6f657d1fde4c perm=allow reason=allow
+  - cmd: `cd <repo_root> && du -sh .`
+- 2026-01-20T08:09:55Z ts=1768896595 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=84edbafc-5172-436e-9f98-6f657d1fde4c perm=allow reason=allow
+  - cmd: `cd <repo_root> && git status`
+- 2026-01-20T08:09:56Z ts=1768896596 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=84edbafc-5172-436e-9f98-6f657d1fde4c perm=allow reason=allow
+  - cmd: `cd <repo_root>/research/shared/strategies && ls -d */ | wc -l`
+- 2026-01-20T08:10:21Z ts=1768896621 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=84edbafc-5172-436e-9f98-6f657d1fde4c perm=allow reason=allow
+  - cmd: `cd <repo_root>/research/shared/examples && ls -la`
+- 2026-01-20T08:10:22Z ts=1768896622 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=84edbafc-5172-436e-9f98-6f657d1fde4c perm=allow reason=allow
+  - cmd: `cd <repo_root>/research/shared/examples && ls -la | grep -E "<removed_strategy>_composite|xev_probe"`
+- 2026-01-20T08:10:27Z ts=1768896627 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=84edbafc-5172-436e-9f98-6f657d1fde4c perm=allow reason=allow
+  - cmd: `cd <repo_root>/research/shared/examples && rm -rf <removed_strategy>_composite_v1_*`
+- 2026-01-20T08:10:28Z ts=1768896628 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=84edbafc-5172-436e-9f98-6f657d1fde4c perm=allow reason=allow
+  - cmd: `cd <repo_root>/research/shared/examples && ls -la | grep -E "<removed_strategy>_composite|xev_probe"`
+- 2026-01-20T08:10:29Z ts=1768896629 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=84edbafc-5172-436e-9f98-6f657d1fde4c perm=allow reason=allow
+  - cmd: `cd <repo_root>/research/shared/examples && ls -la`
+- 2026-01-20T08:10:33Z ts=1768896633 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=84edbafc-5172-436e-9f98-6f657d1fde4c perm=allow reason=allow
+  - cmd: `cd <repo_root> && git status --short`
+- 2026-01-20T08:10:35Z ts=1768896635 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=84edbafc-5172-436e-9f98-6f657d1fde4c perm=allow reason=allow
+  - cmd: `cd <repo_root> && git add -A && git commit -m "Remove example files for deleted strategies`
+- 2026-01-20T08:10:36Z ts=1768896636 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=84edbafc-5172-436e-9f98-6f657d1fde4c perm=allow reason=allow
+  - cmd: `cd <repo_root> && git log --oneline -4`
+- 2026-01-20T08:10:37Z ts=1768896637 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=84edbafc-5172-436e-9f98-6f657d1fde4c perm=allow reason=allow
+  - cmd: `cd <repo_root> && du -sh .`
+- 2026-01-20T08:10:43Z ts=1768896643 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=84edbafc-5172-436e-9f98-6f657d1fde4c perm=allow reason=allow
+  - cmd: `cd <repo_root> && git status`
+- 2026-01-20T08:14:10Z ts=1768896850 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=bbad9e36-3bc3-40ef-afe3-4686d5bab292 perm=allow reason=allow
+  - cmd: `cd <repo_root>/research && find catalog -type f -name "*.md" -o -name "*.jsonl" -o -name "*.json" 2>/dev/null | head -20`
+- 2026-01-20T08:14:10Z ts=1768896850 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=bbad9e36-3bc3-40ef-afe3-4686d5bab292 perm=allow reason=allow
+  - cmd: `cd <repo_root>/research && ls -la`
+- 2026-01-20T08:14:10Z ts=1768896850 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=bbad9e36-3bc3-40ef-afe3-4686d5bab292 perm=allow reason=allow
+  - cmd: `cd <repo_root>/research/catalog && ls -la`
+- 2026-01-20T08:14:16Z ts=1768896856 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=bbad9e36-3bc3-40ef-afe3-4686d5bab292 perm=allow reason=allow
+  - cmd: `cd <repo_root>/research/catalog && grep -i "<removed_strategy>_composite\|xev_probe" INDEX.jsonl exports/*.json 2>/dev/null`
+- 2026-01-20T08:14:16Z ts=1768896856 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=bbad9e36-3bc3-40ef-afe3-4686d5bab292 perm=allow reason=allow
+  - cmd: `cd <repo_root>/research && ls -la workspaces/ 2>/dev/null || echo "No workspaces directory"`
+- 2026-01-20T08:14:22Z ts=1768896862 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=bbad9e36-3bc3-40ef-afe3-4686d5bab292 perm=allow reason=allow
+  - cmd: `cat <repo_root>/research/catalog/README.md`
+- 2026-01-20T08:14:23Z ts=1768896863 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=bbad9e36-3bc3-40ef-afe3-4686d5bab292 perm=allow reason=allow
+  - cmd: `mkdir -p <repo_root>/research/workspaces/research_1/{artifacts,research_log}`
+- 2026-01-20T08:14:30Z ts=1768896870 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=bbad9e36-3bc3-40ef-afe3-4686d5bab292 perm=allow reason=long_output_hint
+  - cmd: `cat > <repo_root>/research/workspaces/research_1/README.md << 'EOF'`
+- 2026-01-20T08:14:31Z ts=1768896871 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=bbad9e36-3bc3-40ef-afe3-4686d5bab292 perm=allow reason=allow
+  - cmd: `touch <repo_root>/research/workspaces/research_1/research_log/.gitkeep`
+- 2026-01-20T08:14:35Z ts=1768896875 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=bbad9e36-3bc3-40ef-afe3-4686d5bab292 perm=allow reason=allow
+  - cmd: `cd <repo_root>/research/catalog && rm -f INDEX.jsonl exports/*.json`
+- 2026-01-20T08:14:36Z ts=1768896876 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=bbad9e36-3bc3-40ef-afe3-4686d5bab292 perm=allow reason=allow
+  - cmd: `cd <repo_root>/research/catalog && ls -la`
+- 2026-01-20T08:14:37Z ts=1768896877 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=bbad9e36-3bc3-40ef-afe3-4686d5bab292 perm=allow reason=allow
+  - cmd: `cd <repo_root>/research/workspaces && ls -la`
+- 2026-01-20T08:14:38Z ts=1768896878 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=bbad9e36-3bc3-40ef-afe3-4686d5bab292 perm=allow reason=allow
+  - cmd: `cd <repo_root>/research/workspaces/research_1 && ls -la`
+- 2026-01-20T08:14:42Z ts=1768896882 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=bbad9e36-3bc3-40ef-afe3-4686d5bab292 perm=allow reason=allow
+  - cmd: `touch <repo_root>/research/workspaces/research_1/artifacts/.gitkeep`
+- 2026-01-20T08:14:43Z ts=1768896883 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=bbad9e36-3bc3-40ef-afe3-4686d5bab292 perm=allow reason=allow
+  - cmd: `touch <repo_root>/research/catalog/exports/.gitkeep`
+- 2026-01-20T08:14:44Z ts=1768896884 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=bbad9e36-3bc3-40ef-afe3-4686d5bab292 perm=allow reason=allow
+  - cmd: `cd <repo_root> && git status --short`
+- 2026-01-20T08:14:51Z ts=1768896891 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=bbad9e36-3bc3-40ef-afe3-4686d5bab292 perm=allow reason=allow
+  - cmd: `cd <repo_root> && git status`
+- 2026-01-20T08:14:52Z ts=1768896892 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=bbad9e36-3bc3-40ef-afe3-4686d5bab292 perm=allow reason=allow
+  - cmd: `cd <repo_root> && git add research/workspaces/ && git status --short`
+- 2026-01-20T08:15:03Z ts=1768896903 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=bbad9e36-3bc3-40ef-afe3-4686d5bab292 perm=allow reason=allow
+  - cmd: `cd <repo_root> && git commit -m "Add clean default workspace structure`
+- 2026-01-20T08:15:06Z ts=1768896906 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=bbad9e36-3bc3-40ef-afe3-4686d5bab292 perm=allow reason=allow
+  - cmd: `cd <repo_root> && git status`
+- 2026-01-20T08:15:06Z ts=1768896906 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=bbad9e36-3bc3-40ef-afe3-4686d5bab292 perm=allow reason=allow
+  - cmd: `cd <repo_root> && git log --oneline -5`
+- 2026-01-20T08:15:07Z ts=1768896907 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=bbad9e36-3bc3-40ef-afe3-4686d5bab292 perm=allow reason=allow
+  - cmd: `cd <repo_root> && du -sh .`
+- 2026-01-20T08:18:28Z ts=1768897108 conv=d0a8a6ff-9c18-40de-ba8e-d4995aca2131 gen=712195bb-6d1b-4614-b6a2-41a2f078da58 perm=allow reason=allow
+  - cmd: `python3 -c "from pathlib import Path; p=Path('research/workspaces/research_1/legacy_root_scripts'); print('\n'.join(sorted([x.name for x in p.glob('*.py')])))"`
+- 2026-01-20T08:18:47Z ts=1768897127 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=8afae7f7-ba0c-4ae3-874e-20f1b8791d45 perm=allow reason=allow
+  - cmd: `cd <repo_root>/research/catalog && python3 rebuild_catalog.py`
+- 2026-01-20T08:18:53Z ts=1768897133 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=8afae7f7-ba0c-4ae3-874e-20f1b8791d45 perm=allow reason=allow
+  - cmd: `cd <repo_root>/research/methods && python3 build_scorecard.py`
+- 2026-01-20T08:18:57Z ts=1768897137 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=8afae7f7-ba0c-4ae3-874e-20f1b8791d45 perm=allow reason=allow
+  - cmd: `cd <repo_root> && git status --short`
+- 2026-01-20T08:18:58Z ts=1768897138 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=8afae7f7-ba0c-4ae3-874e-20f1b8791d45 perm=allow reason=allow
+  - cmd: `cd <repo_root>/research/catalog && ls -la`
+- 2026-01-20T08:18:59Z ts=1768897139 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=8afae7f7-ba0c-4ae3-874e-20f1b8791d45 perm=allow reason=allow
+  - cmd: `cat <repo_root>/research/catalog/INDEX.jsonl`
+- 2026-01-20T08:18:59Z ts=1768897139 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=8afae7f7-ba0c-4ae3-874e-20f1b8791d45 perm=allow reason=allow
+  - cmd: `head -20 <repo_root>/research/methods/METHOD_SCORECARD.csv`
+- 2026-01-20T08:19:06Z ts=1768897146 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=8afae7f7-ba0c-4ae3-874e-20f1b8791d45 perm=allow reason=allow
+  - cmd: `cd <repo_root> && grep -E "INDEX.jsonl|METHOD_SCORECARD|exports/" .gitignore`
+- 2026-01-20T08:19:07Z ts=1768897147 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=8afae7f7-ba0c-4ae3-874e-20f1b8791d45 perm=allow reason=allow
+  - cmd: `cd <repo_root> && git status`
+- 2026-01-20T08:19:08Z ts=1768897148 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=8afae7f7-ba0c-4ae3-874e-20f1b8791d45 perm=allow reason=allow
+  - cmd: `cd <repo_root>/research/methods && wc -l METHOD_SCORECARD.csv USAGE_LOG.ndjson`
+- 2026-01-20T08:20:30Z ts=1768897230 conv=d0a8a6ff-9c18-40de-ba8e-d4995aca2131 gen=712195bb-6d1b-4614-b6a2-41a2f078da58 perm=allow reason=allow
+  - cmd: `ls -1 research/shared/strategies/info_m5_feature_gate_v1 2>/dev/null || echo 'missing folder'`
+- 2026-01-20T08:20:30Z ts=1768897230 conv=d0a8a6ff-9c18-40de-ba8e-d4995aca2131 gen=712195bb-6d1b-4614-b6a2-41a2f078da58 perm=allow reason=allow
+  - cmd: `test -f research/shared/strategies/info_m5_feature_gate_v1/README.md && echo 'README ok' || echo 'README missing'`
+- 2026-01-20T08:20:31Z ts=1768897231 conv=d0a8a6ff-9c18-40de-ba8e-d4995aca2131 gen=712195bb-6d1b-4614-b6a2-41a2f078da58 perm=allow reason=allow
+  - cmd: `test -f research/shared/strategies/info_m5_feature_gate_v1/info_m5_feature_gate_v1/info_m5_feature_gate_v1.csproj && echo 'csproj ok' || echo 'csproj missing'`
+- 2026-01-20T08:20:33Z ts=1768897233 conv=d0a8a6ff-9c18-40de-ba8e-d4995aca2131 gen=712195bb-6d1b-4614-b6a2-41a2f078da58 perm=allow reason=allow
+  - cmd: `python3 - <<'PY'`
+- 2026-01-20T08:21:21Z ts=1768897281 conv=d0a8a6ff-9c18-40de-ba8e-d4995aca2131 gen=712195bb-6d1b-4614-b6a2-41a2f078da58 perm=allow reason=allow
+  - cmd: `python3 - <<'PY'`
+- 2026-01-20T08:22:49Z ts=1768897369 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=d1525c82-2718-48d0-85e1-4add8a07ffff perm=allow reason=allow
+  - cmd: `cat > <repo_root>/SYNC_WORKFLOW.md << 'ENDOFFILE'`
+- 2026-01-20T08:23:24Z ts=1768897404 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=d1525c82-2718-48d0-85e1-4add8a07ffff perm=allow reason=allow
+  - cmd: `cat > <your_path>/sync_to_public.sh << 'ENDOFSCRIPT'`
+- 2026-01-20T08:23:24Z ts=1768897404 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=d1525c82-2718-48d0-85e1-4add8a07ffff perm=allow reason=allow
+  - cmd: `chmod +x <your_path>/sync_to_public.sh`
+- 2026-01-20T08:23:32Z ts=1768897412 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=d1525c82-2718-48d0-85e1-4add8a07ffff perm=allow reason=allow
+  - cmd: `cd <repo_root> && git status --short`
+- 2026-01-20T08:23:33Z ts=1768897413 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=d1525c82-2718-48d0-85e1-4add8a07ffff perm=allow reason=allow
+  - cmd: `cd <repo_root> && git add SYNC_WORKFLOW.md && git status --short`
+- 2026-01-20T08:23:36Z ts=1768897416 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=d1525c82-2718-48d0-85e1-4add8a07ffff perm=allow reason=allow
+  - cmd: `cd <repo_root> && git commit -m "Add repeatable sync workflow documentation`
+- 2026-01-20T08:23:37Z ts=1768897417 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=d1525c82-2718-48d0-85e1-4add8a07ffff perm=allow reason=allow
+  - cmd: `cd <repo_root> && git log --oneline -6`
+- 2026-01-20T08:23:39Z ts=1768897419 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=d1525c82-2718-48d0-85e1-4add8a07ffff perm=allow reason=allow
+  - cmd: `ls -lh <your_path>/sync_to_public.sh`
+- 2026-01-20T08:24:03Z ts=1768897443 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=d1525c82-2718-48d0-85e1-4add8a07ffff perm=allow reason=allow
+  - cmd: `cat > <repo_root>/SYNC_QUICK_REFERENCE.md << 'EOF'`
+- 2026-01-20T08:24:05Z ts=1768897445 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=d1525c82-2718-48d0-85e1-4add8a07ffff perm=allow reason=allow
+  - cmd: `cd <repo_root> && git add SYNC_QUICK_REFERENCE.md && git commit -m "Add sync quick reference card`
+- 2026-01-20T08:24:06Z ts=1768897446 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=d1525c82-2718-48d0-85e1-4add8a07ffff perm=allow reason=allow
+  - cmd: `cd <repo_root> && git log --oneline -7`
+- 2026-01-20T08:24:06Z ts=1768897446 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=d1525c82-2718-48d0-85e1-4add8a07ffff perm=allow reason=allow
+  - cmd: `cd <repo_root> && git status && du -sh .`
+- 2026-01-20T08:24:11Z ts=1768897451 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=d1525c82-2718-48d0-85e1-4add8a07ffff perm=allow reason=allow
+  - cmd: `cd <repo_root> && ls -lh SYNC*.md <your_path>/sync_to_public.sh`
+- 2026-01-20T08:24:12Z ts=1768897452 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=d1525c82-2718-48d0-85e1-4add8a07ffff perm=allow reason=allow
+  - cmd: `cat <repo_root>/SYNC_QUICK_REFERENCE.md | head -30`
+- 2026-01-20T18:09:13Z ts=1768932553 conv=d0a8a6ff-9c18-40de-ba8e-d4995aca2131 gen=adadc343-ab66-4aca-bf4c-2bd12af6ddcc perm=allow reason=allow
+  - cmd: `python3 - <<'PY'`
+- 2026-01-20T18:09:13Z ts=1768932553 conv=d0a8a6ff-9c18-40de-ba8e-d4995aca2131 gen=adadc343-ab66-4aca-bf4c-2bd12af6ddcc perm=allow reason=allow
+  - cmd: `python3 - <<'PY'`
+- 2026-01-20T18:10:30Z ts=1768932630 conv=d0a8a6ff-9c18-40de-ba8e-d4995aca2131 gen=adadc343-ab66-4aca-bf4c-2bd12af6ddcc perm=allow reason=allow
+  - cmd: `python3 - <<'PY'`
+- 2026-01-20T18:12:29Z ts=1768932749 conv=d0a8a6ff-9c18-40de-ba8e-d4995aca2131 gen=adadc343-ab66-4aca-bf4c-2bd12af6ddcc perm=allow reason=allow
+  - cmd: `python3 - <<'PY'`
+- 2026-01-23T15:03:28Z ts=1769180608 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=03dfca57-47db-48ef-9564-527f1c5f419c perm=allow reason=allow
+  - cmd: `bash -n <your_path>/sync_to_public.sh`
+- 2026-01-23T15:04:01Z ts=1769180641 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=03dfca57-47db-48ef-9564-527f1c5f419c perm=allow reason=allow
+  - cmd: `bash -n <your_path>/sync_to_public.sh`
+- 2026-01-23T15:04:04Z ts=1769180644 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=03dfca57-47db-48ef-9564-527f1c5f419c perm=allow reason=allow
+  - cmd: `<your_path>/sync_to_public.sh`
+- 2026-01-23T15:06:47Z ts=1769180807 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=03dfca57-47db-48ef-9564-527f1c5f419c perm=allow reason=allow
+  - cmd: `python3 - <<'PY'`
+- 2026-01-23T15:07:09Z ts=1769180829 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=03dfca57-47db-48ef-9564-527f1c5f419c perm=allow reason=allow
+  - cmd: `python3 - <<'PY'`
+- 2026-01-23T15:07:25Z ts=1769180845 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=03dfca57-47db-48ef-9564-527f1c5f419c perm=allow reason=allow
+  - cmd: `python3 - <<'PY'`
+- 2026-01-23T15:07:33Z ts=1769180853 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=03dfca57-47db-48ef-9564-527f1c5f419c perm=allow reason=allow
+  - cmd: `python3 - <<'PY'`
+- 2026-01-23T15:07:41Z ts=1769180861 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=03dfca57-47db-48ef-9564-527f1c5f419c perm=allow reason=allow
+  - cmd: `python3 - <<'PY'`
+- 2026-01-23T15:07:51Z ts=1769180871 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=03dfca57-47db-48ef-9564-527f1c5f419c perm=allow reason=allow
+  - cmd: `python3 - <<'PY'`
+- 2026-01-23T15:08:26Z ts=1769180906 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=03dfca57-47db-48ef-9564-527f1c5f419c perm=allow reason=allow
+  - cmd: `bash -n <your_path>/sync_to_public.sh`
+- 2026-01-23T15:08:26Z ts=1769180906 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=03dfca57-47db-48ef-9564-527f1c5f419c perm=allow reason=allow
+  - cmd: `<your_path>/sync_to_public.sh`
+- 2026-01-23T15:09:26Z ts=1769180966 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=03dfca57-47db-48ef-9564-527f1c5f419c perm=allow reason=allow
+  - cmd: `df -h <your_path> | tail -n 2`
+- 2026-01-23T15:09:26Z ts=1769180966 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=03dfca57-47db-48ef-9564-527f1c5f419c perm=allow reason=allow
+  - cmd: `du -sh <repo_root> | cat`
+- 2026-01-23T15:09:27Z ts=1769180967 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=03dfca57-47db-48ef-9564-527f1c5f419c perm=allow reason=allow
+  - cmd: `du -sh <repo_root>/research/workspaces/research_1 2>/dev/null | cat`
+- 2026-01-23T15:09:34Z ts=1769180974 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=03dfca57-47db-48ef-9564-527f1c5f419c perm=allow reason=allow
+  - cmd: `du -sh <repo_root>/research/workspaces/research_1/simons_approach/* 2>/dev/null | sort -h | tail -n 20`
+- 2026-01-23T15:10:12Z ts=1769181012 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=03dfca57-47db-48ef-9564-527f1c5f419c perm=allow reason=allow
+  - cmd: `rm -rf "<repo_root>/research/workspaces/research_1" && mkdir -p "<repo_root>/research/workspaces/research_…`
+- 2026-01-23T15:10:27Z ts=1769181027 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=03dfca57-47db-48ef-9564-527f1c5f419c perm=allow reason=allow
+  - cmd: `df -h <your_path> | tail -n 2 && du -sh <repo_root>`
+- 2026-01-23T15:11:41Z ts=1769181101 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=03dfca57-47db-48ef-9564-527f1c5f419c perm=allow reason=allow
+  - cmd: `bash -n <your_path>/sync_to_public.sh`
+- 2026-01-23T15:11:41Z ts=1769181101 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=03dfca57-47db-48ef-9564-527f1c5f419c perm=allow reason=allow
+  - cmd: `<your_path>/sync_to_public.sh`
+- 2026-01-23T15:12:56Z ts=1769181176 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `python3 - <<'PY'`
+- 2026-01-23T15:12:56Z ts=1769181176 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `cd <repo_root> && rg -n "<removed_strategy>" . | head -50 || true`
+- 2026-01-23T15:12:57Z ts=1769181177 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `cd <repo_root> && git diff --stat | head -50`
+- 2026-01-23T15:13:08Z ts=1769181188 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `python3 - <<'PY'`
+- 2026-01-23T15:13:41Z ts=1769181221 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `bash -n <your_path>/sync_to_public.sh`
+- 2026-01-23T15:13:41Z ts=1769181221 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `<your_path>/sync_to_public.sh`
+- 2026-01-23T15:13:51Z ts=1769181231 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `python3 - <<'PY'`
+- 2026-01-23T15:14:36Z ts=1769181276 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `bash -n <your_path>/sync_to_public.sh`
+- 2026-01-23T15:14:37Z ts=1769181277 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `<your_path>/sync_to_public.sh`
+- 2026-01-23T15:14:52Z ts=1769181292 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `python3 - <<'PY'`
+- 2026-01-23T15:15:05Z ts=1769181305 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `ls -la <repo_root>/research/workspaces/research_1 | head -50 && du -sh <repo_root>/research/workspaces/res…`
+- 2026-01-23T15:15:27Z ts=1769181327 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `bash -n <your_path>/sync_to_public.sh`
+- 2026-01-23T15:15:29Z ts=1769181329 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `<your_path>/sync_to_public.sh`
+- 2026-01-23T15:15:42Z ts=1769181342 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `python3 - <<'PY'`
+- 2026-01-23T15:16:00Z ts=1769181360 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `test -d <repo_root>/research/shared/strategies/<removed_strategy>_composite_v1 && echo "ERROR: dir exists" || echo "OK: <removed_strategy>_composite_v1 dir not prese…`
+- 2026-01-23T15:16:00Z ts=1769181360 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `python3 - <<'PY'`
+- 2026-01-23T15:16:01Z ts=1769181361 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `cd <repo_root> && git status --short | head -40`
+- 2026-01-23T15:16:25Z ts=1769181385 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `python3 - <<'PY'`
+- 2026-01-23T15:16:26Z ts=1769181386 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `python3 - <<'PY'`
+- 2026-01-23T15:16:57Z ts=1769181417 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `python3 - <<'PY'`
+- 2026-01-23T15:17:01Z ts=1769181421 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `python3 - <<'PY'`
+- 2026-01-23T15:18:24Z ts=1769181504 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `du -sh <repo_root>/research/workspaces/research_1/artifacts 2>/dev/null | cat`
+- 2026-01-23T15:18:25Z ts=1769181505 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `ls -la <repo_root>/research/workspaces/research_1/artifacts | head -80`
+- 2026-01-23T15:18:26Z ts=1769181506 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `du -sh <repo_root>/research/workspaces/research_1/artifacts/* 2>/dev/null | sort -h | tail -n 30`
+- 2026-01-23T15:18:34Z ts=1769181514 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `python3 - <<'PY'`
+- 2026-01-23T15:18:36Z ts=1769181516 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `python3 - <<'PY'`
+- 2026-01-23T15:21:53Z ts=1769181713 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `ls -ლა <repo_root>/research/workspaces/research_1/artifacts/jobs | head -50 && ls -la <repo_root>/research/workspaces/re…`
+- 2026-01-23T15:22:02Z ts=1769181722 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `python3 - <<'PY'`
+- 2026-01-23T15:22:09Z ts=1769181729 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `python3 - <<'PY'`
+- 2026-01-23T15:23:36Z ts=1769181816 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `bash -n <your_path>/sync_to_public.sh`
+- 2026-01-23T15:23:38Z ts=1769181818 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `<your_path>/sync_to_public.sh`
+- 2026-01-23T15:23:42Z ts=1769181822 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `python3 - <<'PY'`
+- 2026-01-23T15:24:23Z ts=1769181863 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `python3 - <<'PY'`
+- 2026-01-23T15:24:34Z ts=1769181874 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `python3 - <<'PY'`
+- 2026-01-23T15:25:30Z ts=1769181930 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `bash -n <your_path>/sync_to_public.sh`
+- 2026-01-23T15:25:31Z ts=1769181931 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `<your_path>/sync_to_public.sh`
+- 2026-01-23T15:27:51Z ts=1769182071 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `test -d <repo_root>/research/workspaces/research_1/artifacts/builds/<removed_strategy>_composite_v1 && echo "ERROR: build dir exists" || echo "OK: build d…`
+- 2026-01-23T15:27:53Z ts=1769182073 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `ls -1 <repo_root>/research/workspaces/research_1/artifacts/jobs 2>/dev/null | wc -l | tr -d ' ' && du -sh <your_path>/ctrader_orchestr…`
+- 2026-01-23T15:28:00Z ts=1769182080 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `python3 - <<'PY'`
+- 2026-01-23T15:29:37Z ts=1769182177 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `<your_path>/sync_to_public.sh`
+- 2026-01-23T15:29:39Z ts=1769182179 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `python3 - <<'PY'`
+- 2026-01-23T15:32:05Z ts=1769182325 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `ls -la <repo_root>/research/workspaces/research_1/artifacts/registry/builds/c15ef0f36fab.json && wc -l <your_path>/ctrader_orchestrato…`
+- 2026-01-23T15:32:13Z ts=1769182333 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `python3 - <<'PY'`
+- 2026-01-23T15:33:07Z ts=1769182387 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `python3 - <<'PY'`
+- 2026-01-23T15:33:09Z ts=1769182389 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `python3 - <<'PY'`
+- 2026-01-23T15:34:08Z ts=1769182448 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `bash -n <your_path>/sync_to_public.sh`
+- 2026-01-23T15:34:09Z ts=1769182449 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `<your_path>/sync_to_public.sh`
+- 2026-01-23T15:34:14Z ts=1769182454 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `python3 - <<'PY'`
+- 2026-01-23T15:37:27Z ts=1769182647 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `python3 - <<'PY'`
+- 2026-01-23T15:38:03Z ts=1769182683 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `bash -n <your_path>/sync_to_public.sh`
+- 2026-01-23T15:38:03Z ts=1769182683 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `<your_path>/sync_to_public.sh`
+- 2026-01-23T15:38:07Z ts=1769182687 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `python3 - <<'PY'`
+- 2026-01-23T15:41:28Z ts=1769182888 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `python3 - <<'PY'`
+- 2026-01-23T15:41:29Z ts=1769182889 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `test -d <repo_root>/research/shared/strategies/<removed_strategy>_composite_v1 && echo YES || echo NO`
+- 2026-01-23T15:41:29Z ts=1769182889 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `python3 - <<'PY'`
+- 2026-01-23T15:41:46Z ts=1769182906 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `python3 - <<'PY'`
+- 2026-01-23T15:42:12Z ts=1769182932 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `python3 - <<'PY'`
+- 2026-01-23T15:42:18Z ts=1769182938 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `cd <repo_root> && git diff --stat <your_path>/sync_to_public.sh SYNC_WORKFLOW.md SYNC_QUICK_REFERENCE.md | cat`
+- 2026-01-23T15:42:25Z ts=1769182945 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `python3 - <<'PY'`
+- 2026-01-23T15:42:29Z ts=1769182949 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=79be36ac-e620-4c4f-8359-635aa687cb11 perm=allow reason=allow
+  - cmd: `cd <repo_root> && git diff --stat SYNC_WORKFLOW.md SYNC_QUICK_REFERENCE.md | cat`
+- 2026-01-23T15:58:05Z ts=1769183885 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=2caa0030-737e-41cc-9aac-415a56c528f8 perm=allow reason=allow
+  - cmd: `cd <repo_root> && git status --short | head -50`

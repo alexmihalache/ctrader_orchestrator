@@ -2,7 +2,7 @@
 
 ## Executive summary
 - What was tested:
-  - Implemented a price/volume-only stress proxy inside `tickbot_composite_v1` (computed from M5 bar shapes; past-only).
+  - Implemented a price/volume-only stress proxy inside `<removed_strategy>_composite_v1` (computed from M5 bar shapes; past-only).
   - Logged stress metadata per trade via `report.json` trade comments.
   - A/B on `NAS100_SB` M5, IS vs OOS:
     - IS scenario: `4b41a4140a98` (2024-01-02 → 2024-03-31, commission=10)

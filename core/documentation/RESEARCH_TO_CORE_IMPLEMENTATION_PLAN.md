@@ -82,7 +82,7 @@ These were used as “operational tooling”, not one-off narrative:
 
 These are either strategy-specific or tied to a specific experiment layout:
 
-- `analyze_*` scripts and `monitor_sweep.py` (`tickbot_composite_v1` oriented)
+- `analyze_*` scripts and `monitor_sweep.py` (`<removed_strategy>_composite_v1` oriented)
 - `run_full_sweep_2024.py`, `run_sweep_sequential.py` (pre-date the current CLI, use subprocess, duplicate `run-sweep`)
 
 If we want their capabilities, we should port them as **generic library modules** or **plugin-provided analysis**, not as “core = hardcoded strategy parameters”.

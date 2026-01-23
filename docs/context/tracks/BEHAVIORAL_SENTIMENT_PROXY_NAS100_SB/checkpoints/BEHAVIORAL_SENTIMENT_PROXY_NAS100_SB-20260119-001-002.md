@@ -4,17 +4,17 @@ SCID: 20260119-001
 When: 2026-01-19 17:05
 
 # What changed
-- Implemented a price/volume-only stress proxy inside `tickbot_composite_v1` (M5 bar-shape features; past-only).
+- Implemented a price/volume-only stress proxy inside `<removed_strategy>_composite_v1` (M5 bar-shape features; past-only).
 - Added stress metadata into per-trade `report.json` comments for offline diagnostics.
 - Ran IS/OOS A/B on `NAS100_SB` and wrote initial diagnostics + confound checks.
 - Logged method usage and appended a track decision (do not promote yet).
 
 # Files changed
-- research/shared/strategies/tickbot_composite_v1/tickbot_composite_v1/tickbot_composite_v1.cs
+- research/shared/strategies/<removed_strategy>_composite_v1/<removed_strategy>_composite_v1/<removed_strategy>_composite_v1.cs
 - research/experiments/EXP-20260119-003/results.md
 - research/experiments/EXP-20260119-003/sanity.md
 - research/experiments/EXP-20260119-003/decision.md
-- research/experiments/EXP-20260119-003/artifacts/analyze_tickbot_stress.py
+- research/experiments/EXP-20260119-003/artifacts/analyze_<removed_strategy>_stress.py
 - research/experiments/EXP-20260119-003/artifacts/stress_proxy_diagnostics.json
 - research/methods/METHODS.yml
 - research/methods/USAGE_LOG.ndjson
@@ -27,7 +27,7 @@ Commands run:
 - `uv run python run_cli.py --artifacts-root research/workspaces/research_1/artifacts run-job ...` → key jobs:
   - base-log IS: `024febbd2468ba8f`; OOS: `ceb5ef3dce048845`
   - block(th=0.25) IS: `3b11a6097108141b`; OOS: `7ef4655475e231f2`
-- `uv run python research/experiments/EXP-20260119-003/artifacts/analyze_tickbot_stress.py` → wrote `research/experiments/EXP-20260119-003/artifacts/stress_proxy_diagnostics.json`
+- `uv run python research/experiments/EXP-20260119-003/artifacts/analyze_<removed_strategy>_stress.py` → wrote `research/experiments/EXP-20260119-003/artifacts/stress_proxy_diagnostics.json`
 Logs/artifacts:
 - tmp/agent/BEHAVIORAL_SENTIMENT_PROXY_NAS100_SB/stress_proxy_diagnostics_th025_final.log
 - research/experiments/EXP-20260119-003/artifacts/stress_proxy_diagnostics.json

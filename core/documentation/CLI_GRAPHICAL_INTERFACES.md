@@ -39,7 +39,7 @@ All interfaces should follow the pattern established by `monitor_sweep.py`:
 ╚══════════════════════════════════════════════════════════════════════════════╝
 
 Job ID: abc123def456
-Strategy: tickbot_composite_v1
+Strategy: <removed_strategy>_composite_v1
 Build: 44a47eb5be36
 Scenario: NAS100_SB (2024-01-01 to 2024-12-31)
 
@@ -133,10 +133,10 @@ def cmd_view_sql(args: argparse.Namespace) -> None:
 View: [Strategies] Builds  Params  Scenarios  Jobs
 
 Strategies (3 total):
-  [1] tickbot_composite_v1
+  [1] <removed_strategy>_composite_v1
       Engine: ctrader | Language: csharp
-      Source: strategies/tickbot_composite_v1
-      Plugin: tickbot_composite_v1
+      Source: strategies/<removed_strategy>_composite_v1
+      Plugin: <removed_strategy>_composite_v1
       Builds: 5 | Jobs: 120
 
   [2] sma_crossover_v1
@@ -187,7 +187,7 @@ Comparing 3 jobs:
 ┌──────────────────────┬──────────────────────┬──────────────────────┐
 │ Job: abc123          │ Job: def456          │ Job: ghi789          │
 ├──────────────────────┼──────────────────────┼──────────────────────┤
-│ Strategy: tickbot    │ Strategy: tickbot    │ Strategy: tickbot    │
+│ Strategy: <removed_strategy>    │ Strategy: <removed_strategy>    │ Strategy: <removed_strategy>    │
 │ Scenario: NAS100_SB  │ Scenario: EURUSD_SB  │ Scenario: XAUUSD_SB  │
 │ Build: 44a47eb5be36  │ Build: 44a47eb5be36  │ Build: 44a47eb5be36  │
 ├──────────────────────┼──────────────────────┼──────────────────────┤
@@ -232,7 +232,7 @@ def cmd_compare_jobs(args: argparse.Namespace) -> None:
 ║ PARAMETER SWEEP EXPLORER                                                     ║
 ╚══════════════════════════════════════════════════════════════════════════════╝
 
-Sweep: tickbot_composite_v1 × scenario_jan_01_2024
+Sweep: <removed_strategy>_composite_v1 × scenario_jan_01_2024
 Total Jobs: 480 | Completed: 450 | Failed: 5 | Running: 25
 
 Filters: [BaseTicks: ALL] [HorizonWeights: ALL] [EntryThreshold: ALL]
@@ -283,7 +283,7 @@ def cmd_explore_sweep(args: argparse.Namespace) -> None:
 ║ BUILD STATUS MONITOR                                                         ║
 ╚══════════════════════════════════════════════════════════════════════════════╝
 
-Strategy: tickbot_composite_v1
+Strategy: <removed_strategy>_composite_v1
 Build: 44a47eb5be36 (in progress...)
 
 Build Steps:
@@ -294,7 +294,7 @@ Build Steps:
   [ ] Registry update
 
 Compiler Output:
-  Building tickbot_composite_v1.csproj...
+  Building <removed_strategy>_composite_v1.csproj...
   Compiling 24 source files...
   Linking...
 
@@ -341,14 +341,14 @@ Breakdown by Type:
   Other:       0.09 GB ██                                         3.7%
 
 Breakdown by Strategy:
-  tickbot_composite_v1:  1.20 GB ████████████████████████ 49.0%
+  <removed_strategy>_composite_v1:  1.20 GB ████████████████████████ 49.0%
   sma_crossover_v1:      0.65 GB ████████████             26.5%
   tsmom_v1:              0.40 GB ████████                  16.3%
   tickcapture_v0:        0.20 GB ████                       8.2%
 
 Top 10 Largest Jobs:
-  1. abc123... (125 MB) - tickbot_composite_v1
-  2. def456... (98 MB)  - tickbot_composite_v1
+  1. abc123... (125 MB) - <removed_strategy>_composite_v1
+  2. def456... (98 MB)  - <removed_strategy>_composite_v1
   3. ghi789... (87 MB)  - sma_crossover_v1
   ...
 
@@ -394,16 +394,16 @@ Performance by Strategy:
 ┌──────────────────────┬──────────┬──────────┬──────────┬──────────┐
 │ Strategy             │ Avg ROI  │ Jobs     │ Success  │ Best ROI │
 ├──────────────────────┼──────────┼──────────┼──────────┼──────────┤
-│ tickbot_composite_v1 │ 12.5%    │ 250      │ 95.2%    │ 22.1%    │
+│ <removed_strategy>_composite_v1 │ 12.5%    │ 250      │ 95.2%    │ 22.1%    │
 │ sma_crossover_v1      │ 8.3%     │ 120      │ 91.7%    │ 15.6%    │
 │ tsmom_v1             │ 15.2%    │ 80       │ 97.5%    │ 28.4%    │
 └──────────────────────┴──────────┴──────────┴──────────┴──────────┘
 
 Recent Activity (Last 5 jobs):
-  [14:23:40] ✓ abc123 - tickbot_composite_v1 - ROI: 15.2%
+  [14:23:40] ✓ abc123 - <removed_strategy>_composite_v1 - ROI: 15.2%
   [14:22:15] ✓ def456 - sma_crossover_v1 - ROI: 8.5%
   [14:20:30] ✗ ghi789 - tsmom_v1 - Failed: Timeout
-  [14:18:45] ✓ jkl012 - tickbot_composite_v1 - ROI: 12.3%
+  [14:18:45] ✓ jkl012 - <removed_strategy>_composite_v1 - ROI: 12.3%
   [14:17:20] ✓ mno345 - sma_crossover_v1 - ROI: 9.1%
 
 Press [r]efresh, [f]ilter, [q]uit
@@ -438,7 +438,7 @@ def cmd_dashboard(args: argparse.Namespace) -> None:
 ║ TRADE FLOW VIEWER - Job: abc123def456                                        ║
 ╚══════════════════════════════════════════════════════════════════════════════╝
 
-Job: tickbot_composite_v1 × NAS100_SB
+Job: <removed_strategy>_composite_v1 × NAS100_SB
 Total Trades: 150 | Profit: 1,250.50 | Loss: -320.25 | Net: 930.25
 
 Timeline View:
@@ -490,7 +490,7 @@ def cmd_view_trades(args: argparse.Namespace) -> None:
 ║ EQUITY CURVE VIEWER - Job: abc123def456                                      ║
 ╚══════════════════════════════════════════════════════════════════════════════╝
 
-Job: tickbot_composite_v1 × NAS100_SB
+Job: <removed_strategy>_composite_v1 × NAS100_SB
 Starting Capital: 10,000.00
 Ending Equity: 11,250.50
 ROI: 12.5%

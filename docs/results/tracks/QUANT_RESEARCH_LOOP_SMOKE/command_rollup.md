@@ -5,7 +5,7 @@ TRK: QUANT_RESEARCH_LOOP_SMOKE
 - This file is a durable rollup (appended by `stop_validate`)
 
 - 2026-01-19T11:50:03Z ts=1768823403 conv=d0a8a6ff-9c18-40de-ba8e-d4995aca2131 gen=1ccc767e-bf78-4319-96aa-a9537af934d9 perm=deny reason=naked_background
-  - cmd: `cd "/Users/alexmihalache/ctrader_orchestrator" && python3 research/methods/build_scorecard.py 2>&1 | tee "tmp/agent/QUANT_RESEARCH_LOOP_SMOKE/last_cmd.log"`
+  - cmd: `cd "<repo_root>" && python3 research/methods/build_scorecard.py 2>&1 | tee "tmp/agent/QUANT_RESEARCH_LOOP_SMOKE/last_cmd.log"`
 - 2026-01-19T11:51:23Z ts=1768823483 conv=d0a8a6ff-9c18-40de-ba8e-d4995aca2131 gen=1ccc767e-bf78-4319-96aa-a9537af934d9 perm=allow reason=allow
   - cmd: `pwd`
 - 2026-01-19T11:51:40Z ts=1768823500 conv=d0a8a6ff-9c18-40de-ba8e-d4995aca2131 gen=1ccc767e-bf78-4319-96aa-a9537af934d9 perm=allow reason=allow
@@ -13,115 +13,115 @@ TRK: QUANT_RESEARCH_LOOP_SMOKE
 - 2026-01-19T11:52:04Z ts=1768823524 conv=d0a8a6ff-9c18-40de-ba8e-d4995aca2131 gen=1ccc767e-bf78-4319-96aa-a9537af934d9 perm=allow reason=allow
   - cmd: `python3 -c "print('x')"`
 - 2026-01-19T11:58:29Z ts=1768823909 conv=d0a8a6ff-9c18-40de-ba8e-d4995aca2131 gen=5e52046a-276b-4e30-993c-d7b67474ec22 perm=allow reason=allow
-  - cmd: `cd "/Users/alexmihalache/ctrader_orchestrator" && python3 research/methods/build_scorecard.py | tee "tmp/agent/QUANT_RESEARCH_LOOP_SMOKE/last_cmd.log"`
+  - cmd: `cd "<repo_root>" && python3 research/methods/build_scorecard.py | tee "tmp/agent/QUANT_RESEARCH_LOOP_SMOKE/last_cmd.log"`
 - 2026-01-19T12:28:43Z ts=1768825723 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=fc4654ed-686b-47c1-9488-f397c931d816 perm=allow reason=allow
-  - cmd: `cd /Users/alexmihalache/ctrader_orchestrator && find . -name "*.env" -o -name ".env*" -o -name "*credentials*" -o -name "*secret*" 2>/dev/null | head -20`
+  - cmd: `cd <repo_root> && find . -name "*.env" -o -name ".env*" -o -name "*credentials*" -o -name "*secret*" 2>/dev/null | head -20`
 - 2026-01-19T12:28:44Z ts=1768825724 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=fc4654ed-686b-47c1-9488-f397c931d816 perm=allow reason=allow
-  - cmd: `cd /Users/alexmihalache/ctrader_orchestrator && git status 2>/dev/null | head -50`
+  - cmd: `cd <repo_root> && git status 2>/dev/null | head -50`
 - 2026-01-19T12:29:17Z ts=1768825757 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=fc4654ed-686b-47c1-9488-f397c931d816 perm=allow reason=allow
-  - cmd: `cd /Users/alexmihalache/ctrader_orchestrator && du -sh research/workspaces 2>/dev/null`
+  - cmd: `cd <repo_root> && du -sh research/workspaces 2>/dev/null`
 - 2026-01-19T12:44:15Z ts=1768826655 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `mkdir -p /Users/alexmihalache/ctrader_orchestrator_public`
+  - cmd: `mkdir -p <repo_root>`
 - 2026-01-19T12:44:32Z ts=1768826672 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
   - cmd: `pwd`
 - 2026-01-19T12:44:33Z ts=1768826673 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `ls -la /Users/alexmihalache/ | grep ctrader`
+  - cmd: `ls -la <your_path>/ | grep ctrader`
 - 2026-01-19T12:44:39Z ts=1768826679 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `cd /Users/alexmihalache && rsync -av --exclude=.env --exclude=.env.* --exclude=tmp/agent/ --exclude=.cursor/project/tmp/ --exclude=artifacts/ --exclude=research/workspaces/ --exclu…`
+  - cmd: `cd <your_path> && rsync -av --exclude=.env --exclude=.env.* --exclude=tmp/agent/ --exclude=.cursor/project/tmp/ --exclude=artifacts/ --exclude=research/workspaces/ --exclu…`
 - 2026-01-19T12:44:43Z ts=1768826683 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `cd /Users/alexmihalache && rsync -av --exclude='.env' --exclude='.env.*' --exclude='tmp/agent/' --exclude='.cursor/project/tmp/' --exclude='artifacts/' --exclude='research/workspac…`
+  - cmd: `cd <your_path> && rsync -av --exclude='.env' --exclude='.env.*' --exclude='tmp/agent/' --exclude='.cursor/project/tmp/' --exclude='artifacts/' --exclude='research/workspac…`
 - 2026-01-19T12:44:49Z ts=1768826689 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `du -sh /Users/alexmihalache/ctrader_orchestrator_public`
+  - cmd: `du -sh <repo_root>`
 - 2026-01-19T12:44:49Z ts=1768826689 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `cd /Users/alexmihalache/ctrader_orchestrator_public && ls -la`
+  - cmd: `cd <repo_root> && ls -la`
 - 2026-01-19T12:44:50Z ts=1768826690 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `cd /Users/alexmihalache/ctrader_orchestrator_public && test -f .env && echo "ERROR: .env exists" || echo "OK: .env not found"`
+  - cmd: `cd <repo_root> && test -f .env && echo "ERROR: .env exists" || echo "OK: .env not found"`
 - 2026-01-19T12:44:51Z ts=1768826691 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `cd /Users/alexmihalache/ctrader_orchestrator_public && test -d tmp/agent && echo "ERROR: tmp/agent exists" || echo "OK: tmp/agent not found"`
+  - cmd: `cd <repo_root> && test -d tmp/agent && echo "ERROR: tmp/agent exists" || echo "OK: tmp/agent not found"`
 - 2026-01-19T12:44:52Z ts=1768826692 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `cd /Users/alexmihalache/ctrader_orchestrator_public && test -d research/workspaces && echo "ERROR: research/workspaces exists" || echo "OK: research/workspaces not found"`
+  - cmd: `cd <repo_root> && test -d research/workspaces && echo "ERROR: research/workspaces exists" || echo "OK: research/workspaces not found"`
 - 2026-01-19T12:45:03Z ts=1768826703 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `cat /Users/alexmihalache/ctrader_orchestrator_public/.gitignore`
+  - cmd: `cat <repo_root>/.gitignore`
 - 2026-01-19T12:45:09Z ts=1768826709 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `cat >> /Users/alexmihalache/ctrader_orchestrator_public/.gitignore << 'EOF'`
+  - cmd: `cat >> <repo_root>/.gitignore << 'EOF'`
 - 2026-01-19T12:45:26Z ts=1768826726 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `cat > /Users/alexmihalache/ctrader_orchestrator_public/LICENSE << 'EOF'`
+  - cmd: `cat > <repo_root>/LICENSE << 'EOF'`
 - 2026-01-19T12:45:51Z ts=1768826751 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=long_output_hint
-  - cmd: `cat > /Users/alexmihalache/ctrader_orchestrator_public/CONTRIBUTING.md << 'EOF'`
+  - cmd: `cat > <repo_root>/CONTRIBUTING.md << 'EOF'`
 - 2026-01-19T12:45:57Z ts=1768826757 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `cd /Users/alexmihalache/ctrader_orchestrator_public && grep -n '\[your-username\]\|\[Your Name\]\|\[Your contact\]\|\[To be determined\]' README.md documentation/ARTICLE.md 2>/dev/…`
+  - cmd: `cd <repo_root> && grep -n '\[your-username\]\|\[Your Name\]\|\[Your contact\]\|\[To be determined\]' README.md documentation/ARTICLE.md 2>/dev/…`
 - 2026-01-19T12:46:01Z ts=1768826761 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `cd /Users/alexmihalache/ctrader_orchestrator_public && grep -n 'your-username\|Your Name\|Your contact\|To be determined' README.md`
+  - cmd: `cd <repo_root> && grep -n 'your-username\|Your Name\|Your contact\|To be determined' README.md`
 - 2026-01-19T12:46:01Z ts=1768826761 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `cd /Users/alexmihalache/ctrader_orchestrator_public && grep -n 'your-username\|Your Name\|Your contact\|To be determined' documentation/ARTICLE.md`
+  - cmd: `cd <repo_root> && grep -n 'your-username\|Your Name\|Your contact\|To be determined' documentation/ARTICLE.md`
 - 2026-01-19T12:46:08Z ts=1768826768 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `cd /Users/alexmihalache/ctrader_orchestrator_public && sed -i '' 's|github.com/your-username/ctrader-orchestrator|github.com/alexmihalache/ctrader-orchestrator|g' README.md`
+  - cmd: `cd <repo_root> && sed -i '' 's|github.com/your-username/ctrader-orchestrator|github.com/alexmihalache/ctrader-orchestrator|g' README.md`
 - 2026-01-19T12:46:09Z ts=1768826769 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `cd /Users/alexmihalache/ctrader_orchestrator_public && sed -i '' 's|\*\*Author\*\*: \[Your Name / GitHub Profile\]|**Author**: Alexandru Mihalache ([@alexmihalache](https://github.…`
+  - cmd: `cd <repo_root> && sed -i '' 's|\*\*Author\*\*: \[Your Name / GitHub Profile\]|**Author**: Alexandru Mihalache ([@alexmihalache](https://github.…`
 - 2026-01-19T12:46:10Z ts=1768826770 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `cd /Users/alexmihalache/ctrader_orchestrator_public && sed -i '' 's|\*\*License\*\*: \[To be determined - likely MIT or Apache 2.0 for maximum reuse\]|**License**: MIT (see [LICENS…`
+  - cmd: `cd <repo_root> && sed -i '' 's|\*\*License\*\*: \[To be determined - likely MIT or Apache 2.0 for maximum reuse\]|**License**: MIT (see [LICENS…`
 - 2026-01-19T12:46:12Z ts=1768826772 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `cd /Users/alexmihalache/ctrader_orchestrator_public && sed -i '' 's|\*\*Contact\*\*: \[Your contact info / GitHub profile\]|**Contact**: X: [@1alexmihalache](https://x.com/1alexmih…`
+  - cmd: `cd <repo_root> && sed -i '' 's|\*\*Contact\*\*: \[Your contact info / GitHub profile\]|**Contact**: X: [@1alexmihalache](https://x.com/1alexmih…`
 - 2026-01-19T12:46:18Z ts=1768826778 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `cd /Users/alexmihalache/ctrader_orchestrator_public && grep -r "/Users/alexmihalache" --include="*.md" --exclude-dir=.git | head -30`
+  - cmd: `cd <repo_root> && grep -r "<your_path>" --include="*.md" --exclude-dir=.git | head -30`
 - 2026-01-19T12:46:32Z ts=1768826792 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `cd /Users/alexmihalache/ctrader_orchestrator_public && find . -type f -name "*.md" -not -path "./.git/*" -exec sed -i '' 's|/Users/alexmihalache/ctrader_orchestrator|<repo_root>|g'…`
+  - cmd: `cd <repo_root> && find . -type f -name "*.md" -not -path "./.git/*" -exec sed -i '' 's|<repo_root>|<repo_root>|g'…`
 - 2026-01-19T12:46:33Z ts=1768826793 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `cd /Users/alexmihalache/ctrader_orchestrator_public && find . -type f -name "*.md" -not -path "./.git/*" -exec sed -i '' 's|<cAlgo_path>|<cAlgo_path>|g' {} +`
+  - cmd: `cd <repo_root> && find . -type f -name "*.md" -not -path "./.git/*" -exec sed -i '' 's|<cAlgo_path>|<cAlgo_path>|g' {} +`
 - 2026-01-19T12:46:34Z ts=1768826794 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `cd /Users/alexmihalache/ctrader_orchestrator_public && find . -type f -name "*.md" -not -path "./.git/*" -exec sed -i '' 's|/Users/alexmihalache|<your_path>|g' {} +`
+  - cmd: `cd <repo_root> && find . -type f -name "*.md" -not -path "./.git/*" -exec sed -i '' 's|<your_path>|<your_path>|g' {} +`
 - 2026-01-19T12:46:35Z ts=1768826795 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `cd /Users/alexmihalache/ctrader_orchestrator_public && grep -r "/Users/alexmihalache" --include="*.md" --exclude-dir=.git | wc -l`
+  - cmd: `cd <repo_root> && grep -r "<your_path>" --include="*.md" --exclude-dir=.git | wc -l`
 - 2026-01-19T12:46:43Z ts=1768826803 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `cd /Users/alexmihalache/ctrader_orchestrator_public && grep -rE "(CTID|AUTH_TOKEN|api.?key|password|secret)" --include="*.{py,md,json,yml}" --exclude-dir=.git | grep -v "example" |…`
+  - cmd: `cd <repo_root> && grep -rE "(CTID|AUTH_TOKEN|api.?key|password|secret)" --include="*.{py,md,json,yml}" --exclude-dir=.git | grep -v "example" |…`
 - 2026-01-19T12:46:48Z ts=1768826808 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `cd /Users/alexmihalache/ctrader_orchestrator_public && test -d .cursor/plans && echo "Found .cursor/plans" || echo ".cursor/plans not present"`
+  - cmd: `cd <repo_root> && test -d .cursor/plans && echo "Found .cursor/plans" || echo ".cursor/plans not present"`
 - 2026-01-19T12:46:50Z ts=1768826810 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `cd /Users/alexmihalache/ctrader_orchestrator_public && ls -la .cursor/`
+  - cmd: `cd <repo_root> && ls -la .cursor/`
 - 2026-01-19T12:46:55Z ts=1768826815 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `cd /Users/alexmihalache/ctrader_orchestrator_public && ls -la docs/context/tracks/`
+  - cmd: `cd <repo_root> && ls -la docs/context/tracks/`
 - 2026-01-19T12:46:56Z ts=1768826816 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `cd /Users/alexmihalache/ctrader_orchestrator_public && du -sh docs/context/tracks/*`
+  - cmd: `cd <repo_root> && du -sh docs/context/tracks/*`
 - 2026-01-19T12:47:03Z ts=1768826823 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `cd /Users/alexmihalache/ctrader_orchestrator_public/docs/context/tracks && rm -rf DUCKDB_UI QUANT_RESEARCH_LOOP_SMOKE SIMONS_CYCLE_013_REVIEW`
+  - cmd: `cd <repo_root>/docs/context/tracks && rm -rf DUCKDB_UI QUANT_RESEARCH_LOOP_SMOKE SIMONS_CYCLE_013_REVIEW`
 - 2026-01-19T12:47:03Z ts=1768826823 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `cd /Users/alexmihalache/ctrader_orchestrator_public && ls -la tasks/tracks/ 2>/dev/null | head -20`
+  - cmd: `cd <repo_root> && ls -la tasks/tracks/ 2>/dev/null | head -20`
 - 2026-01-19T12:47:08Z ts=1768826828 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `cd /Users/alexmihalache/ctrader_orchestrator_public/tasks/tracks && rm -rf DUCKDB_UI QUANT_RESEARCH_LOOP_SMOKE SIMONS_CYCLE_013_REVIEW`
+  - cmd: `cd <repo_root>/tasks/tracks && rm -rf DUCKDB_UI QUANT_RESEARCH_LOOP_SMOKE SIMONS_CYCLE_013_REVIEW`
 - 2026-01-19T12:47:10Z ts=1768826830 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `cd /Users/alexmihalache/ctrader_orchestrator_public && git init`
+  - cmd: `cd <repo_root> && git init`
 - 2026-01-19T12:47:16Z ts=1768826836 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `cd /Users/alexmihalache/ctrader_orchestrator_public && git add -A && git status --short | head -50`
+  - cmd: `cd <repo_root> && git add -A && git status --short | head -50`
 - 2026-01-19T12:47:17Z ts=1768826837 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `cd /Users/alexmihalache/ctrader_orchestrator_public && git status | grep "On branch\|Changes to be committed"`
+  - cmd: `cd <repo_root> && git status | grep "On branch\|Changes to be committed"`
 - 2026-01-19T12:47:18Z ts=1768826838 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `cd /Users/alexmihalache/ctrader_orchestrator_public && find . -type f -size +10M -not -path "./.git/*" 2>/dev/null`
+  - cmd: `cd <repo_root> && find . -type f -size +10M -not -path "./.git/*" 2>/dev/null`
 - 2026-01-19T12:47:37Z ts=1768826857 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `mkdir -p /Users/alexmihalache/ctrader_orchestrator_public/.github/ISSUE_TEMPLATE`
+  - cmd: `mkdir -p <repo_root>/.github/ISSUE_TEMPLATE`
 - 2026-01-19T12:47:42Z ts=1768826862 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `cat > /Users/alexmihalache/ctrader_orchestrator_public/.github/ISSUE_TEMPLATE/bug_report.md << 'EOF'`
+  - cmd: `cat > <repo_root>/.github/ISSUE_TEMPLATE/bug_report.md << 'EOF'`
 - 2026-01-19T12:47:45Z ts=1768826865 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `cat > /Users/alexmihalache/ctrader_orchestrator_public/.github/ISSUE_TEMPLATE/feature_request.md << 'EOF'`
+  - cmd: `cat > <repo_root>/.github/ISSUE_TEMPLATE/feature_request.md << 'EOF'`
 - 2026-01-19T12:47:51Z ts=1768826871 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=long_output_hint
-  - cmd: `cat > /Users/alexmihalache/ctrader_orchestrator_public/.github/PULL_REQUEST_TEMPLATE.md << 'EOF'`
+  - cmd: `cat > <repo_root>/.github/PULL_REQUEST_TEMPLATE.md << 'EOF'`
 - 2026-01-19T12:47:56Z ts=1768826876 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `cd /Users/alexmihalache/ctrader_orchestrator_public && git add .github/ && git status --short | grep .github`
+  - cmd: `cd <repo_root> && git add .github/ && git status --short | grep .github`
 - 2026-01-19T12:48:05Z ts=1768826885 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `cd /Users/alexmihalache/ctrader_orchestrator_public && git commit -m "$(cat <<'EOF'`
+  - cmd: `cd <repo_root> && git commit -m "$(cat <<'EOF'`
 - 2026-01-19T12:48:12Z ts=1768826892 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `cd /Users/alexmihalache/ctrader_orchestrator_public && git log --oneline -1`
+  - cmd: `cd <repo_root> && git log --oneline -1`
 - 2026-01-19T12:48:12Z ts=1768826892 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `cd /Users/alexmihalache/ctrader_orchestrator_public && git status`
+  - cmd: `cd <repo_root> && git status`
 - 2026-01-19T12:48:13Z ts=1768826893 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `cd /Users/alexmihalache/ctrader_orchestrator && test -f .env && echo "✓ Original: .env still exists" || echo "✗ Original: .env missing"`
+  - cmd: `cd <repo_root> && test -f .env && echo "✓ Original: .env still exists" || echo "✗ Original: .env missing"`
 - 2026-01-19T12:48:14Z ts=1768826894 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `cd /Users/alexmihalache/ctrader_orchestrator && test -d tmp/agent && echo "✓ Original: tmp/agent still exists" || echo "✗ Original: tmp/agent missing"`
+  - cmd: `cd <repo_root> && test -d tmp/agent && echo "✓ Original: tmp/agent still exists" || echo "✗ Original: tmp/agent missing"`
 - 2026-01-19T12:48:15Z ts=1768826895 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=b74775ba-27d0-454f-9522-f484a2db3fcf perm=allow reason=allow
-  - cmd: `cd /Users/alexmihalache/ctrader_orchestrator && du -sh research/workspaces 2>/dev/null || echo "Directory doesn't exist"`
+  - cmd: `cd <repo_root> && du -sh research/workspaces 2>/dev/null || echo "Directory doesn't exist"`
 - 2026-01-19T13:43:50Z ts=1768830230 conv=d0a8a6ff-9c18-40de-ba8e-d4995aca2131 gen=313e7d12-340a-4bb9-9c2e-3075bb7e9973 perm=allow reason=allow
-  - cmd: `cd "/Users/alexmihalache/ctrader_orchestrator" && python3 -c "import sys; import yaml; import pathlib; p=pathlib.Path('research/methods/METHODS.yml'); obj=yaml.safe_load(p.read_tex…`
+  - cmd: `cd "<repo_root>" && python3 -c "import sys; import yaml; import pathlib; p=pathlib.Path('research/methods/METHODS.yml'); obj=yaml.safe_load(p.read_tex…`
 - 2026-01-19T13:46:31Z ts=1768830391 conv=d0a8a6ff-9c18-40de-ba8e-d4995aca2131 gen=313e7d12-340a-4bb9-9c2e-3075bb7e9973 perm=allow reason=allow
-  - cmd: `cd "/Users/alexmihalache/ctrader_orchestrator" && python3 - <<'PY'`
+  - cmd: `cd "<repo_root>" && python3 - <<'PY'`
 - 2026-01-19T14:06:14Z ts=1768831574 conv=d0a8a6ff-9c18-40de-ba8e-d4995aca2131 gen=6b27a25f-3853-4f61-9635-1cce304dbb29 perm=allow reason=workflow_gate_soft_missing_docs
   - cmd: `python3 -m compileall core/src/ctrader_orchestrator >/dev/null`
 - 2026-01-19T14:28:34Z ts=1768832914 conv=d0a8a6ff-9c18-40de-ba8e-d4995aca2131 gen=ad6e6365-42f6-48b5-9e17-0ddd16657745 perm=allow reason=allow

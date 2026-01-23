@@ -77,10 +77,10 @@ Consequences:
 - Next step:
   - Choose a default production gate (**abs** for higher retention; **rolling** for more aggressive tail-risk reduction) and implement it as a reusable module for downstream strategies (ALLOW / COOLDOWN / SIZE_DOWN).
 
-## 2026-01-09 (cycle_009 plan + implementation: executed-layer gate validation on tickbot_composite_v1) [TRK: GATE_EXEC]
+## 2026-01-09 (cycle_009 plan + implementation: executed-layer gate validation on <removed_strategy>_composite_v1) [TRK: GATE_EXEC]
 
 - Date: 2026-01-09
-- Decision: Validate the cycle_008 tradability gates on **executed-layer** backtests by integrating a past-only gate into `tickbot_composite_v1` and running a cycle_009 A/B test (no-gate vs abs vs rolling).
+- Decision: Validate the cycle_008 tradability gates on **executed-layer** backtests by integrating a past-only gate into `<removed_strategy>_composite_v1` and running a cycle_009 A/B test (no-gate vs abs vs rolling).
 - Context:
   - cycle_008 demonstrates robust, past-only, entry-time gating improvements on quoted-layer avoided-loss framing.
   - shipping requires confirming that gating improves **executed** outcomes (PnL, drawdown, tail) for real strategy execution dynamics.

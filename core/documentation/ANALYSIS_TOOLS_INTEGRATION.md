@@ -435,13 +435,13 @@ ctrader-orchestrator analyze portfolio \
 
 # Analyze parameter sweep results
 ctrader-orchestrator analyze sweep \
-  --strategy-id tickbot_composite_v1 \
+  --strategy-id <removed_strategy>_composite_v1 \
   --scenario-id scenario_jan_01_2024 \
   --output-format json
 
 # Monitor sweep progress
 ctrader-orchestrator monitor sweep \
-  --strategy-id tickbot_composite_v1 \
+  --strategy-id <removed_strategy>_composite_v1 \
   --scenario-id scenario_jan_01_2024
 
 # Compare two result sets
@@ -451,7 +451,7 @@ ctrader-orchestrator analyze compare \
 
 # Run workflow (sequential jobs with resume support)
 ctrader-orchestrator workflow run \
-  --strategy-id tickbot_composite_v1 \
+  --strategy-id <removed_strategy>_composite_v1 \
   --build-id abc123 \
   --params-jsonl params.jsonl \
   --scenarios-jsonl scenarios.jsonl \
@@ -461,7 +461,7 @@ ctrader-orchestrator workflow run \
 
 # Run multi-scenario sweep
 ctrader-orchestrator workflow sweep \
-  --strategy-id tickbot_composite_v1 \
+  --strategy-id <removed_strategy>_composite_v1 \
   --build-id abc123 \
   --params-jsonl params.jsonl \
   --scenario-dir scenarios/ \

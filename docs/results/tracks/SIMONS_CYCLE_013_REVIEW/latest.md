@@ -21,7 +21,7 @@ Related checkpoint:
 ## Executive comparison (what actually differs)
 
 - **cycle_013 evaluation window**: **2022-01-01 → 2022-12-31** (full year) on `NAS100_SB`, starting balance **10000** (`scenario_cycle_013_2022_full.json`).
-- **manual optimisation window**: **2022-06-01 → 2022-12-31** (starts mid-year), starting capital **1000** (`tickbot_composite_v1 - 14.01 1849.optres`).
+- **manual optimisation window**: **2022-06-01 → 2022-12-31** (starts mid-year), starting capital **1000** (`<removed_strategy>_composite_v1 - 14.01 1849.optres`).
 - **cycle_013** is an *evaluation* of **8 fixed variants** chosen from `cycle_012 atr_gate_opt` winners (strongly influenced by 2024 performance).
 - **manual_opt_run** is an *optimization* (Genetic, criterion **NetProfit**) that explores a **much broader parameter space**.
 

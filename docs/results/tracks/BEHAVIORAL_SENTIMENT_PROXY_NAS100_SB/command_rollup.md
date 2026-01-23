@@ -7,49 +7,49 @@ TRK: BEHAVIORAL_SENTIMENT_PROXY_NAS100_SB
 - 2026-01-19T16:38:44Z ts=1768840724 conv=14f086d6-fe4f-484a-888e-e2746c3210ed gen=c807e500-c04a-4e47-9bc6-29076c386f25 perm=allow reason=allow
   - cmd: `mkdir -p "tmp/agent/BEHAVIORAL_SENTIMENT_PROXY_NAS100_SB" && python3 research/methods/build_scorecard.py 2>&1 | tee "tmp/agent/BEHAVIORAL_SENTIMENT_PROXY_NAS100_SB/last_cmd.log"`
 - 2026-01-19T16:47:31Z ts=1768841251 conv=14f086d6-fe4f-484a-888e-e2746c3210ed gen=f6f4a84c-25f5-4a20-ab55-0d28a0f5d3fb perm=allow reason=workflow_gate_soft_missing_docs
-  - cmd: `uv run python run_cli.py build-dotnet --strategy-id tickbot_composite_v1 --csproj "research/shared/strategies/tickbot_composite_v1/tickbot_composite_v1/tickbot_composite_v1.csproj"…`
+  - cmd: `uv run python run_cli.py build-dotnet --strategy-id <removed_strategy>_composite_v1 --csproj "research/shared/strategies/<removed_strategy>_composite_v1/<removed_strategy>_composite_v1/<removed_strategy>_composite_v1.csproj"…`
 - 2026-01-19T16:47:45Z ts=1768841265 conv=14f086d6-fe4f-484a-888e-e2746c3210ed gen=f6f4a84c-25f5-4a20-ab55-0d28a0f5d3fb perm=allow reason=workflow_gate_soft_missing_docs
-  - cmd: `uv run python run_cli.py --artifacts-root "research/workspaces/research_1/artifacts" build-dotnet --strategy-id tickbot_composite_v1 --csproj "research/shared/strategies/tickbot_co…`
+  - cmd: `uv run python run_cli.py --artifacts-root "research/workspaces/research_1/artifacts" build-dotnet --strategy-id <removed_strategy>_composite_v1 --csproj "research/shared/strategies/<removed_strategy>_co…`
 - 2026-01-19T16:49:16Z ts=1768841356 conv=14f086d6-fe4f-484a-888e-e2746c3210ed gen=f6f4a84c-25f5-4a20-ab55-0d28a0f5d3fb perm=allow reason=workflow_gate_soft_missing_docs
-  - cmd: `uv run python run_cli.py --artifacts-root "research/workspaces/research_1/artifacts" params-add --strategy-id tickbot_composite_v1 --file "research/experiments/EXP-20260119-003/art…`
+  - cmd: `uv run python run_cli.py --artifacts-root "research/workspaces/research_1/artifacts" params-add --strategy-id <removed_strategy>_composite_v1 --file "research/experiments/EXP-20260119-003/art…`
 - 2026-01-19T16:49:17Z ts=1768841357 conv=14f086d6-fe4f-484a-888e-e2746c3210ed gen=f6f4a84c-25f5-4a20-ab55-0d28a0f5d3fb perm=allow reason=workflow_gate_soft_missing_docs
-  - cmd: `uv run python run_cli.py --artifacts-root "research/workspaces/research_1/artifacts" params-add --strategy-id tickbot_composite_v1 --file "research/experiments/EXP-20260119-003/art…`
+  - cmd: `uv run python run_cli.py --artifacts-root "research/workspaces/research_1/artifacts" params-add --strategy-id <removed_strategy>_composite_v1 --file "research/experiments/EXP-20260119-003/art…`
 - 2026-01-19T16:49:20Z ts=1768841360 conv=14f086d6-fe4f-484a-888e-e2746c3210ed gen=f6f4a84c-25f5-4a20-ab55-0d28a0f5d3fb perm=allow reason=workflow_gate_soft_missing_docs
-  - cmd: `uv run python run_cli.py --artifacts-root "research/workspaces/research_1/artifacts" params-add --strategy-id tickbot_composite_v1 --file "research/experiments/EXP-20260119-003/art…`
+  - cmd: `uv run python run_cli.py --artifacts-root "research/workspaces/research_1/artifacts" params-add --strategy-id <removed_strategy>_composite_v1 --file "research/experiments/EXP-20260119-003/art…`
 - 2026-01-19T16:49:32Z ts=1768841372 conv=14f086d6-fe4f-484a-888e-e2746c3210ed gen=f6f4a84c-25f5-4a20-ab55-0d28a0f5d3fb perm=allow reason=workflow_gate_soft_missing_docs
-  - cmd: `uv run python run_cli.py --artifacts-root "research/workspaces/research_1/artifacts" run-job --strategy-id tickbot_composite_v1 --build-id a433405d800e --params-id 5aad805b720d --s…`
+  - cmd: `uv run python run_cli.py --artifacts-root "research/workspaces/research_1/artifacts" run-job --strategy-id <removed_strategy>_composite_v1 --build-id a433405d800e --params-id 5aad805b720d --s…`
 - 2026-01-19T16:51:22Z ts=1768841482 conv=14f086d6-fe4f-484a-888e-e2746c3210ed gen=f6f4a84c-25f5-4a20-ab55-0d28a0f5d3fb perm=allow reason=workflow_gate_soft_missing_docs
-  - cmd: `uv run python run_cli.py --artifacts-root "research/workspaces/research_1/artifacts" run-job --strategy-id tickbot_composite_v1 --build-id a433405d800e --params-id 5aad805b720d --s…`
+  - cmd: `uv run python run_cli.py --artifacts-root "research/workspaces/research_1/artifacts" run-job --strategy-id <removed_strategy>_composite_v1 --build-id a433405d800e --params-id 5aad805b720d --s…`
 - 2026-01-19T16:53:23Z ts=1768841603 conv=14f086d6-fe4f-484a-888e-e2746c3210ed gen=f6f4a84c-25f5-4a20-ab55-0d28a0f5d3fb perm=allow reason=workflow_gate_soft_missing_docs
-  - cmd: `uv run python run_cli.py --artifacts-root "research/workspaces/research_1/artifacts" build-dotnet --strategy-id tickbot_composite_v1 --csproj "research/shared/strategies/tickbot_co…`
+  - cmd: `uv run python run_cli.py --artifacts-root "research/workspaces/research_1/artifacts" build-dotnet --strategy-id <removed_strategy>_composite_v1 --csproj "research/shared/strategies/<removed_strategy>_co…`
 - 2026-01-19T16:53:32Z ts=1768841612 conv=14f086d6-fe4f-484a-888e-e2746c3210ed gen=f6f4a84c-25f5-4a20-ab55-0d28a0f5d3fb perm=allow reason=workflow_gate_soft_missing_docs
-  - cmd: `uv run python run_cli.py --artifacts-root "research/workspaces/research_1/artifacts" run-job --strategy-id tickbot_composite_v1 --build-id 6bac07d7e10a --params-id 5aad805b720d --s…`
+  - cmd: `uv run python run_cli.py --artifacts-root "research/workspaces/research_1/artifacts" run-job --strategy-id <removed_strategy>_composite_v1 --build-id 6bac07d7e10a --params-id 5aad805b720d --s…`
 - 2026-01-19T16:54:24Z ts=1768841664 conv=14f086d6-fe4f-484a-888e-e2746c3210ed gen=f6f4a84c-25f5-4a20-ab55-0d28a0f5d3fb perm=allow reason=workflow_gate_soft_missing_docs
-  - cmd: `uv run python run_cli.py --artifacts-root "research/workspaces/research_1/artifacts" run-job --strategy-id tickbot_composite_v1 --build-id 6bac07d7e10a --params-id 5aad805b720d --s…`
+  - cmd: `uv run python run_cli.py --artifacts-root "research/workspaces/research_1/artifacts" run-job --strategy-id <removed_strategy>_composite_v1 --build-id 6bac07d7e10a --params-id 5aad805b720d --s…`
 - 2026-01-19T16:55:44Z ts=1768841744 conv=14f086d6-fe4f-484a-888e-e2746c3210ed gen=f6f4a84c-25f5-4a20-ab55-0d28a0f5d3fb perm=allow reason=workflow_gate_soft_missing_docs
-  - cmd: `uv run python run_cli.py --artifacts-root "research/workspaces/research_1/artifacts" build-dotnet --strategy-id tickbot_composite_v1 --csproj "research/shared/strategies/tickbot_co…`
+  - cmd: `uv run python run_cli.py --artifacts-root "research/workspaces/research_1/artifacts" build-dotnet --strategy-id <removed_strategy>_composite_v1 --csproj "research/shared/strategies/<removed_strategy>_co…`
 - 2026-01-19T16:55:51Z ts=1768841751 conv=14f086d6-fe4f-484a-888e-e2746c3210ed gen=f6f4a84c-25f5-4a20-ab55-0d28a0f5d3fb perm=allow reason=workflow_gate_soft_missing_docs
-  - cmd: `uv run python run_cli.py --artifacts-root "research/workspaces/research_1/artifacts" run-job --strategy-id tickbot_composite_v1 --build-id c2a6418d82ca --params-id 5aad805b720d --s…`
+  - cmd: `uv run python run_cli.py --artifacts-root "research/workspaces/research_1/artifacts" run-job --strategy-id <removed_strategy>_composite_v1 --build-id c2a6418d82ca --params-id 5aad805b720d --s…`
 - 2026-01-19T16:56:25Z ts=1768841785 conv=14f086d6-fe4f-484a-888e-e2746c3210ed gen=f6f4a84c-25f5-4a20-ab55-0d28a0f5d3fb perm=allow reason=workflow_gate_soft_missing_docs
-  - cmd: `uv run python run_cli.py --artifacts-root "research/workspaces/research_1/artifacts" run-job --strategy-id tickbot_composite_v1 --build-id c2a6418d82ca --params-id 13633bb63896 --s…`
+  - cmd: `uv run python run_cli.py --artifacts-root "research/workspaces/research_1/artifacts" run-job --strategy-id <removed_strategy>_composite_v1 --build-id c2a6418d82ca --params-id 13633bb63896 --s…`
 - 2026-01-19T16:58:40Z ts=1768841920 conv=14f086d6-fe4f-484a-888e-e2746c3210ed gen=f6f4a84c-25f5-4a20-ab55-0d28a0f5d3fb perm=allow reason=workflow_gate_soft_missing_docs
-  - cmd: `uv run python "research/experiments/EXP-20260119-003/artifacts/analyze_tickbot_stress.py" 2>&1 | tee "tmp/agent/BEHAVIORAL_SENTIMENT_PROXY_NAS100_SB/stress_proxy_diagnostics.log"`
+  - cmd: `uv run python "research/experiments/EXP-20260119-003/artifacts/analyze_<removed_strategy>_stress.py" 2>&1 | tee "tmp/agent/BEHAVIORAL_SENTIMENT_PROXY_NAS100_SB/stress_proxy_diagnostics.log"`
 - 2026-01-19T16:59:16Z ts=1768841956 conv=14f086d6-fe4f-484a-888e-e2746c3210ed gen=f6f4a84c-25f5-4a20-ab55-0d28a0f5d3fb perm=allow reason=workflow_gate_soft_missing_docs
-  - cmd: `uv run python run_cli.py --artifacts-root "research/workspaces/research_1/artifacts" params-add --strategy-id tickbot_composite_v1 --file "research/experiments/EXP-20260119-003/art…`
+  - cmd: `uv run python run_cli.py --artifacts-root "research/workspaces/research_1/artifacts" params-add --strategy-id <removed_strategy>_composite_v1 --file "research/experiments/EXP-20260119-003/art…`
 - 2026-01-19T16:59:16Z ts=1768841956 conv=14f086d6-fe4f-484a-888e-e2746c3210ed gen=f6f4a84c-25f5-4a20-ab55-0d28a0f5d3fb perm=allow reason=workflow_gate_soft_missing_docs
-  - cmd: `uv run python run_cli.py --artifacts-root "research/workspaces/research_1/artifacts" params-add --strategy-id tickbot_composite_v1 --file "research/experiments/EXP-20260119-003/art…`
+  - cmd: `uv run python run_cli.py --artifacts-root "research/workspaces/research_1/artifacts" params-add --strategy-id <removed_strategy>_composite_v1 --file "research/experiments/EXP-20260119-003/art…`
 - 2026-01-19T16:59:24Z ts=1768841964 conv=14f086d6-fe4f-484a-888e-e2746c3210ed gen=f6f4a84c-25f5-4a20-ab55-0d28a0f5d3fb perm=allow reason=workflow_gate_soft_missing_docs
-  - cmd: `uv run python run_cli.py --artifacts-root "research/workspaces/research_1/artifacts" run-job --strategy-id tickbot_composite_v1 --build-id c2a6418d82ca --params-id 495b94a76d04 --s…`
+  - cmd: `uv run python run_cli.py --artifacts-root "research/workspaces/research_1/artifacts" run-job --strategy-id <removed_strategy>_composite_v1 --build-id c2a6418d82ca --params-id 495b94a76d04 --s…`
 - 2026-01-19T17:00:43Z ts=1768842043 conv=14f086d6-fe4f-484a-888e-e2746c3210ed gen=f6f4a84c-25f5-4a20-ab55-0d28a0f5d3fb perm=allow reason=workflow_gate_soft_missing_docs
-  - cmd: `uv run python "research/experiments/EXP-20260119-003/artifacts/analyze_tickbot_stress.py" 2>&1 | tee "tmp/agent/BEHAVIORAL_SENTIMENT_PROXY_NAS100_SB/stress_proxy_diagnostics_th025.…`
+  - cmd: `uv run python "research/experiments/EXP-20260119-003/artifacts/analyze_<removed_strategy>_stress.py" 2>&1 | tee "tmp/agent/BEHAVIORAL_SENTIMENT_PROXY_NAS100_SB/stress_proxy_diagnostics_th025.…`
 - 2026-01-19T17:01:08Z ts=1768842068 conv=14f086d6-fe4f-484a-888e-e2746c3210ed gen=f6f4a84c-25f5-4a20-ab55-0d28a0f5d3fb perm=allow reason=workflow_gate_soft_missing_docs
-  - cmd: `uv run python run_cli.py --artifacts-root "research/workspaces/research_1/artifacts" build-dotnet --strategy-id tickbot_composite_v1 --csproj "research/shared/strategies/tickbot_co…`
+  - cmd: `uv run python run_cli.py --artifacts-root "research/workspaces/research_1/artifacts" build-dotnet --strategy-id <removed_strategy>_composite_v1 --csproj "research/shared/strategies/<removed_strategy>_co…`
 - 2026-01-19T17:01:18Z ts=1768842078 conv=14f086d6-fe4f-484a-888e-e2746c3210ed gen=f6f4a84c-25f5-4a20-ab55-0d28a0f5d3fb perm=allow reason=workflow_gate_soft_missing_docs
-  - cmd: `uv run python run_cli.py --artifacts-root "research/workspaces/research_1/artifacts" run-job --strategy-id tickbot_composite_v1 --build-id 5422507c7e70 --params-id 0b239d8d01e8 --s…`
+  - cmd: `uv run python run_cli.py --artifacts-root "research/workspaces/research_1/artifacts" run-job --strategy-id <removed_strategy>_composite_v1 --build-id 5422507c7e70 --params-id 0b239d8d01e8 --s…`
 - 2026-01-19T17:02:01Z ts=1768842121 conv=14f086d6-fe4f-484a-888e-e2746c3210ed gen=f6f4a84c-25f5-4a20-ab55-0d28a0f5d3fb perm=allow reason=workflow_gate_soft_missing_docs
-  - cmd: `uv run python "research/experiments/EXP-20260119-003/artifacts/analyze_tickbot_stress.py" 2>&1 | tee "tmp/agent/BEHAVIORAL_SENTIMENT_PROXY_NAS100_SB/stress_proxy_diagnostics_th025_…`
+  - cmd: `uv run python "research/experiments/EXP-20260119-003/artifacts/analyze_<removed_strategy>_stress.py" 2>&1 | tee "tmp/agent/BEHAVIORAL_SENTIMENT_PROXY_NAS100_SB/stress_proxy_diagnostics_th025_…`
 - 2026-01-19T17:02:29Z ts=1768842149 conv=14f086d6-fe4f-484a-888e-e2746c3210ed gen=f6f4a84c-25f5-4a20-ab55-0d28a0f5d3fb perm=allow reason=workflow_gate_soft_missing_docs
-  - cmd: `uv run python "research/experiments/EXP-20260119-003/artifacts/analyze_tickbot_stress.py" 2>&1 | tee "tmp/agent/BEHAVIORAL_SENTIMENT_PROXY_NAS100_SB/stress_proxy_diagnostics_th025_…`
+  - cmd: `uv run python "research/experiments/EXP-20260119-003/artifacts/analyze_<removed_strategy>_stress.py" 2>&1 | tee "tmp/agent/BEHAVIORAL_SENTIMENT_PROXY_NAS100_SB/stress_proxy_diagnostics_th025_…`
 - 2026-01-19T17:03:50Z ts=1768842230 conv=14f086d6-fe4f-484a-888e-e2746c3210ed gen=f6f4a84c-25f5-4a20-ab55-0d28a0f5d3fb perm=allow reason=workflow_gate_soft_missing_docs
   - cmd: `date -u "+%Y-%m-%dT%H:%M:%SZ"`
 - 2026-01-19T17:04:14Z ts=1768842254 conv=14f086d6-fe4f-484a-888e-e2746c3210ed gen=f6f4a84c-25f5-4a20-ab55-0d28a0f5d3fb perm=allow reason=workflow_gate_soft_missing_docs

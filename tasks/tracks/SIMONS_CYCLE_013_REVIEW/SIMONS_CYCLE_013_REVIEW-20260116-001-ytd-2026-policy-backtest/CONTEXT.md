@@ -17,14 +17,14 @@ Run a “what params today?” YTD-2026 validation (Jan 1 → Jan 16, 2026) by c
   - `research/workspaces/research_1/simons_approach/cycle_013/session_feature_battery.py`
 - Assumptions:
   - YTD-2026 market bars can be captured via existing cTrader harness jobs (same mechanism used for 2022).
-  - Tickbot can be minimally modified to suppress entries before a configured session boundary without changing other behavior.
+  - <removed_strategy> can be minimally modified to suppress entries before a configured session boundary without changing other behavior.
 - Data window (if relevant):
   - 2026-01-01 (inclusive) to 2026-01-16 (inclusive; “today” is Fri 2026-01-16)
 
 # Outputs expected
 - Files to change:
   - Scenario/params JSONs for YTD-2026 backtests (new files under `research/.../out/...`).
-  - Possibly `tickbot_composite_v1` source to add a time boundary parameter (minimal).
+  - Possibly `<removed_strategy>_composite_v1` source to add a time boundary parameter (minimal).
 - Artifacts to produce:
   - YTD-2026 bar files (from barcapture jobs).
   - Backtest job outputs and summary report (location TBD; follow existing conventions).

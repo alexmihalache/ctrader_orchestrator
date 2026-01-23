@@ -27,7 +27,7 @@ Your project is a **.NET 6** project (`TargetFramework` is `net6.0`), so you bui
   - Open **Terminal** in Cursor (menu: Terminal → New Terminal), then run:
 
 ```bash
-cd "<cAlgo_path>/Sources/Robots/a1_tickbot_2_v0.2_nas/a1_tickbot_2_v0.2_nas"
+cd "<cAlgo_path>/Sources/Robots/a1_<removed_strategy>_2_v0.2_nas/a1_<removed_strategy>_2_v0.2_nas"
 dotnet restore
 dotnet build -c Debug
 ```
@@ -49,7 +49,7 @@ Your `.vscode/launch.json` indicates the extension couldn’t load the project; 
 If you want, paste the output of `dotnet restore` if it fails and I’ll tell you exactly what to fix. (You’re in Ask mode, so I can’t run the commands for you—switch to Agent mode if you want me to.)
 
 ```shellscript
-cd "<cAlgo_path>/Sources/Robots/a1_tickbot_2_v0.2_nas/a1_tickbot_2_v0.2_nas"
+cd "<cAlgo_path>/Sources/Robots/a1_<removed_strategy>_2_v0.2_nas/a1_<removed_strategy>_2_v0.2_nas"
 dotnet restore
 dotnet build -c Debug
 ```
@@ -85,7 +85,7 @@ Create a file at `.vscode/tasks.json` (or ask me to do it in **Agent mode**) wit
             "type": "process",
             "args": [
                 "build",
-                "${workspaceFolder}/a1_tickbot_2_v0.2_nas.csproj",
+                "${workspaceFolder}/a1_<removed_strategy>_2_v0.2_nas.csproj",
                 "/property:GenerateFullPaths=true",
                 "/consoleloggerparameters:NoSummary"
             ],
@@ -133,7 +133,7 @@ dotnet build
             "type": "process",
             "args": [
                 "build",
-                "${workspaceFolder}/a1_tickbot_2_v0.2_nas.csproj",
+                "${workspaceFolder}/a1_<removed_strategy>_2_v0.2_nas.csproj",
                 "/property:GenerateFullPaths=true",
                 "/consoleloggerparameters:NoSummary"
             ],
@@ -176,7 +176,7 @@ go ahead
             "type": "process",
             "args": [
                 "build",
-                "${workspaceFolder}/a1_tickbot_2_v0.2_nas.csproj",
+                "${workspaceFolder}/a1_<removed_strategy>_2_v0.2_nas.csproj",
                 "/property:GenerateFullPaths=true",
                 "/consoleloggerparameters:NoSummary"
             ],
@@ -192,7 +192,7 @@ go ahead
             "type": "process",
             "args": [
                 "publish",
-                "${workspaceFolder}/a1_tickbot_2_v0.2_nas.csproj",
+                "${workspaceFolder}/a1_<removed_strategy>_2_v0.2_nas.csproj",
                 "/property:GenerateFullPaths=true",
                 "/consoleloggerparameters:NoSummary"
             ],
@@ -206,7 +206,7 @@ go ahead
                 "watch",
                 "run",
                 "--project",
-                "${workspaceFolder}/a1_tickbot_2_v0.2_nas.csproj"
+                "${workspaceFolder}/a1_<removed_strategy>_2_v0.2_nas.csproj"
             ],
             "problemMatcher": "$msCompile"
         }
@@ -224,7 +224,7 @@ go ahead
             "type": "coreclr",
             "request": "launch",
             "preLaunchTask": "build",
-            "program": "${workspaceFolder}/bin/Debug/net6.0/a1_tickbot_2_v0.2_nas.dll",
+            "program": "${workspaceFolder}/bin/Debug/net6.0/a1_<removed_strategy>_2_v0.2_nas.dll",
             "args": [],
             "cwd": "${workspaceFolder}",
             "console": "internalConsole",
@@ -244,7 +244,7 @@ I have configured your build environment. You can now build the project directly
 
 ### What I changed:
 1.  **Created `.vscode/tasks.json`**: This defines the `build` task, allowing you to use standard shortcuts.
-2.  **Updated `.vscode/launch.json`**: I fixed the placeholders so that the debugger knows exactly where your built `.dll` is located (`bin/Debug/net6.0/a1_tickbot_2_v0.2_nas.dll`).
+2.  **Updated `.vscode/launch.json`**: I fixed the placeholders so that the debugger knows exactly where your built `.dll` is located (`bin/Debug/net6.0/a1_<removed_strategy>_2_v0.2_nas.dll`).
 3.  **Verified the Build**: I ran `dotnet restore` and `dotnet build` to ensure everything is working. The build succeeded with 0 errors.
 
 ### How to build now:

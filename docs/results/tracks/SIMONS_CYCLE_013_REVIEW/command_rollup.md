@@ -7,17 +7,17 @@ TRK: SIMONS_CYCLE_013_REVIEW
 - 2026-01-16T10:06:38Z ts=1768557998 conv=9b753dd6-eee0-4d04-8a68-67d83c09b584 gen=1367ec14-7926-4606-ba3f-5ce97936fef7 perm=allow reason=workflow_gate_soft_missing_docs
   - cmd: `uv run python - <<'PY'`
 - 2026-01-16T10:07:13Z ts=1768558033 conv=9b753dd6-eee0-4d04-8a68-67d83c09b584 gen=1367ec14-7926-4606-ba3f-5ce97936fef7 perm=allow reason=workflow_gate_soft_missing_docs
-  - cmd: `uv run python run_cli.py build-dotnet --strategy-id tickbot_composite_v1 --csproj "research/shared/strategies/tickbot_composite_v1/tickbot_composite_v1/tickbot_composite_v1.csproj"…`
+  - cmd: `uv run python run_cli.py build-dotnet --strategy-id <removed_strategy>_composite_v1 --csproj "research/shared/strategies/<removed_strategy>_composite_v1/<removed_strategy>_composite_v1/<removed_strategy>_composite_v1.csproj"…`
 - 2026-01-16T10:07:23Z ts=1768558043 conv=9b753dd6-eee0-4d04-8a68-67d83c09b584 gen=1367ec14-7926-4606-ba3f-5ce97936fef7 perm=allow reason=workflow_gate_soft_missing_docs
   - cmd: `uv run python research/workspaces/research_1/simons_approach/cycle_013/ytd_2026_daily_policy_backtest.py --bar-dir research/workspaces/research_1/simons_approach/cycle_013/out/mark…`
 - 2026-01-16T10:07:34Z ts=1768558054 conv=9b753dd6-eee0-4d04-8a68-67d83c09b584 gen=1367ec14-7926-4606-ba3f-5ce97936fef7 perm=allow reason=workflow_gate_soft_missing_docs
   - cmd: `uv run python - <<'PY'`
 - 2026-01-16T10:07:37Z ts=1768558057 conv=9b753dd6-eee0-4d04-8a68-67d83c09b584 gen=1367ec14-7926-4606-ba3f-5ce97936fef7 perm=allow reason=workflow_gate_soft_missing_docs
-  - cmd: `uv run python run_cli.py workflow-run --manifest research/workspaces/research_1/simons_approach/cycle_013/out/ytd_2026_policy_v2/jobs_tickbot_policy_ytd_2026.jsonl --ctrader-bin /A…`
+  - cmd: `uv run python run_cli.py workflow-run --manifest research/workspaces/research_1/simons_approach/cycle_013/out/ytd_2026_policy_v2/jobs_<removed_strategy>_policy_ytd_2026.jsonl --ctrader-bin /A…`
 - 2026-01-16T10:07:38Z ts=1768558058 conv=9b753dd6-eee0-4d04-8a68-67d83c09b584 gen=1367ec14-7926-4606-ba3f-5ce97936fef7 perm=allow reason=workflow_gate_soft_missing_docs
-  - cmd: `uv run python run_cli.py workflow-run --manifest research/workspaces/research_1/simons_approach/cycle_013/out/ytd_2026_policy_v2/jobs_tickbot_baseline_gated_ytd_2026.jsonl --ctrade…`
+  - cmd: `uv run python run_cli.py workflow-run --manifest research/workspaces/research_1/simons_approach/cycle_013/out/ytd_2026_policy_v2/jobs_<removed_strategy>_baseline_gated_ytd_2026.jsonl --ctrade…`
 - 2026-01-16T10:09:03Z ts=1768558143 conv=9b753dd6-eee0-4d04-8a68-67d83c09b584 gen=1367ec14-7926-4606-ba3f-5ce97936fef7 perm=allow reason=workflow_gate_soft_missing_docs
-  - cmd: `uv run python run_cli.py workflow-run --manifest research/workspaces/research_1/simons_approach/cycle_013/out/ytd_2026_policy_v2/jobs_tickbot_baseline_ungated_ytd_2026.jsonl --ctra…`
+  - cmd: `uv run python run_cli.py workflow-run --manifest research/workspaces/research_1/simons_approach/cycle_013/out/ytd_2026_policy_v2/jobs_<removed_strategy>_baseline_ungated_ytd_2026.jsonl --ctra…`
 - 2026-01-16T10:10:46Z ts=1768558246 conv=9b753dd6-eee0-4d04-8a68-67d83c09b584 gen=1367ec14-7926-4606-ba3f-5ce97936fef7 perm=allow reason=workflow_gate_soft_missing_docs
   - cmd: `uv run python - <<'PY'`
 - 2026-01-16T10:10:52Z ts=1768558252 conv=9b753dd6-eee0-4d04-8a68-67d83c09b584 gen=1367ec14-7926-4606-ba3f-5ce97936fef7 perm=allow reason=workflow_gate_soft_missing_docs
@@ -33,9 +33,9 @@ TRK: SIMONS_CYCLE_013_REVIEW
 - 2026-01-16T10:35:18Z ts=1768559718 conv=fa15199d-8220-4303-8a2f-7c5dfbe8f92f gen=97d89f15-076b-4586-9684-d14c13af19fe perm=allow reason=allow
   - cmd: `cd <repo_root> && python3 -m py_compile .cursor/hooks/*.py`
 - 2026-01-16T10:40:42Z ts=1768560042 conv=9b753dd6-eee0-4d04-8a68-67d83c09b584 gen=83c48216-23fe-4939-b837-db5bab1c7893 perm=allow reason=workflow_gate_soft_missing_docs
-  - cmd: `uv run python run_cli.py params-add --strategy-id tickbot_composite_v1 --file research/workspaces/research_1/simons_approach/cycle_013/out/ytd_2026_policy_minatr_1p20/params/params…`
+  - cmd: `uv run python run_cli.py params-add --strategy-id <removed_strategy>_composite_v1 --file research/workspaces/research_1/simons_approach/cycle_013/out/ytd_2026_policy_minatr_1p20/params/params…`
 - 2026-01-16T10:40:50Z ts=1768560050 conv=9b753dd6-eee0-4d04-8a68-67d83c09b584 gen=83c48216-23fe-4939-b837-db5bab1c7893 perm=allow reason=workflow_gate_soft_missing_docs
-  - cmd: `uv run python run_cli.py params-add --strategy-id tickbot_composite_v1 --file research/workspaces/research_1/simons_approach/cycle_013/out/ytd_2026_policy_minatr_1p15/params/params…`
+  - cmd: `uv run python run_cli.py params-add --strategy-id <removed_strategy>_composite_v1 --file research/workspaces/research_1/simons_approach/cycle_013/out/ytd_2026_policy_minatr_1p15/params/params…`
 - 2026-01-16T10:40:57Z ts=1768560057 conv=9b753dd6-eee0-4d04-8a68-67d83c09b584 gen=83c48216-23fe-4939-b837-db5bab1c7893 perm=allow reason=workflow_gate_soft_missing_docs
   - cmd: `python3 - <<'PY'`
 - 2026-01-16T10:41:04Z ts=1768560064 conv=9b753dd6-eee0-4d04-8a68-67d83c09b584 gen=83c48216-23fe-4939-b837-db5bab1c7893 perm=allow reason=workflow_gate_soft_missing_docs
@@ -49,9 +49,9 @@ TRK: SIMONS_CYCLE_013_REVIEW
 - 2026-01-16T10:41:31Z ts=1768560091 conv=9b753dd6-eee0-4d04-8a68-67d83c09b584 gen=83c48216-23fe-4939-b837-db5bab1c7893 perm=allow reason=workflow_gate_soft_missing_docs
   - cmd: `uv run python - <<'PY'`
 - 2026-01-16T10:41:40Z ts=1768560100 conv=9b753dd6-eee0-4d04-8a68-67d83c09b584 gen=83c48216-23fe-4939-b837-db5bab1c7893 perm=allow reason=workflow_gate_soft_missing_docs
-  - cmd: `uv run python run_cli.py workflow-run --manifest research/workspaces/research_1/simons_approach/cycle_013/out/ytd_2026_policy_minatr_1p20/run/jobs_tickbot_policy_ytd_2026.jsonl --c…`
+  - cmd: `uv run python run_cli.py workflow-run --manifest research/workspaces/research_1/simons_approach/cycle_013/out/ytd_2026_policy_minatr_1p20/run/jobs_<removed_strategy>_policy_ytd_2026.jsonl --c…`
 - 2026-01-16T10:41:44Z ts=1768560104 conv=9b753dd6-eee0-4d04-8a68-67d83c09b584 gen=83c48216-23fe-4939-b837-db5bab1c7893 perm=allow reason=workflow_gate_soft_missing_docs
-  - cmd: `uv run python run_cli.py workflow-run --manifest research/workspaces/research_1/simons_approach/cycle_013/out/ytd_2026_policy_minatr_1p15/run/jobs_tickbot_policy_ytd_2026.jsonl --c…`
+  - cmd: `uv run python run_cli.py workflow-run --manifest research/workspaces/research_1/simons_approach/cycle_013/out/ytd_2026_policy_minatr_1p15/run/jobs_<removed_strategy>_policy_ytd_2026.jsonl --c…`
 - 2026-01-16T10:44:53Z ts=1768560293 conv=9b753dd6-eee0-4d04-8a68-67d83c09b584 gen=83c48216-23fe-4939-b837-db5bab1c7893 perm=allow reason=workflow_gate_soft_missing_docs
   - cmd: `uv run python - <<'PY'`
 - 2026-01-16T10:44:57Z ts=1768560297 conv=9b753dd6-eee0-4d04-8a68-67d83c09b584 gen=83c48216-23fe-4939-b837-db5bab1c7893 perm=allow reason=workflow_gate_soft_missing_docs

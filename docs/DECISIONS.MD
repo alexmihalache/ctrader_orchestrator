@@ -89,10 +89,10 @@ Consequences:
 - Next step:
   - Choose a default production gate (**abs** for higher retention; **rolling** for more aggressive tail-risk reduction) and implement it as a reusable module for downstream strategies (ALLOW / COOLDOWN / SIZE_DOWN).
 
-## 2026-01-09 (cycle_009 plan + implementation: executed-layer gate validation on tickbot_composite_v1) [TRK: GATE_EXEC]
+## 2026-01-09 (cycle_009 plan + implementation: executed-layer gate validation on <removed_strategy>_composite_v1) [TRK: GATE_EXEC]
 
 - Date: 2026-01-09
-- Decision: Validate the cycle_008 tradability gates on **executed-layer** backtests by integrating a past-only gate into `tickbot_composite_v1` and running a cycle_009 A/B test (no-gate vs abs vs rolling).
+- Decision: Validate the cycle_008 tradability gates on **executed-layer** backtests by integrating a past-only gate into `<removed_strategy>_composite_v1` and running a cycle_009 A/B test (no-gate vs abs vs rolling).
 - Context:
   - cycle_008 demonstrates robust, past-only, entry-time gating improvements on quoted-layer avoided-loss framing.
   - shipping requires confirming that gating improves **executed** outcomes (PnL, drawdown, tail) for real strategy execution dynamics.
@@ -218,10 +218,10 @@ Revisit trigger:
 
 ---
 
-## 2026-01-19c-D001 [TRK: BEHAVIORAL_SENTIMENT_PROXY_NAS100_SB] Do not promote initial stress proxy gate (tickbot_composite_v1)
+## 2026-01-19c-D001 [TRK: BEHAVIORAL_SENTIMENT_PROXY_NAS100_SB] Do not promote initial stress proxy gate (<removed_strategy>_composite_v1)
 
 - Date: 2026-01-19
-- Decision: Do **not** promote the initial bar-shape stress proxy as a production gate/sizer for `tickbot_composite_v1` on `NAS100_SB` yet.
+- Decision: Do **not** promote the initial bar-shape stress proxy as a production gate/sizer for `<removed_strategy>_composite_v1` on `NAS100_SB` yet.
 - Context:
   - Implemented a non-leaky, price/volume-only stress proxy computed from M5 bar shapes (range expansion + rejection, tail clustering, gap-like moves, volume shock + fade, churn).
   - Ran IS/OOS A/B on `NAS100_SB` M5 with commission=10 and logged per-trade stress metadata in `report.json`.

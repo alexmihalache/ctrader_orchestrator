@@ -26,7 +26,7 @@ The intent was to keep rollback cheap and avoid moving large artifacts.
 1) Remove the compatibility symlink:
 
 ```bash
-cd <your_path>/ctrader_orchestrator
+cd <repo_root>
 rm src
 mkdir -p src
 ```

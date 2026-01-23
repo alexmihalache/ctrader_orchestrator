@@ -2,7 +2,7 @@
 
 Build **time-bucket bars directly from ticks** and emit a compact “inside-the-bar” feature set that is **much smaller than raw tick dumps**, while keeping runtime memory bounded via frequent flushing.
 
-This is intentionally **more minimal than** `/Users/alexmihalache/cAlgo/Sources/Robots/barcap_detailed/barcap_detailed/barcap_detailed.cs`, but pulls over the **highest-signal** ideas that remain **online/O(1)**.
+This is intentionally **more minimal than** `<cAlgo_path>/Sources/Robots/barcap_detailed/barcap_detailed/barcap_detailed.cs`, but pulls over the **highest-signal** ideas that remain **online/O(1)**.
 
 ## Objectives
 - Build bars from ticks (no `MarketData.GetBars(...)` dependency for the bar itself).

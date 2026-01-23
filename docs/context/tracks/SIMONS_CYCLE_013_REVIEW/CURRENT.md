@@ -18,7 +18,7 @@ Run a live-like YTD-2026 validation (2026-01-01 → 2026-01-16) using the sessio
 # Next actions
 1) Capture YTD-2026 bars for the test window (timeframes required for early-session features).
 2) Define a small set of backtest scenarios (baseline + ShortBias-profile variants + gating policy).
-3) Add minimal `no-trade-before` boundary to `tickbot_composite_v1` (if needed to mimic “decide after first N minutes”).
+3) Add minimal `no-trade-before` boundary to `<removed_strategy>_composite_v1` (if needed to mimic “decide after first N minutes”).
 4) Run the YTD-2026 backtests and summarize results + any deviations from 2022 expectations.
 
 # Verification (minimum)

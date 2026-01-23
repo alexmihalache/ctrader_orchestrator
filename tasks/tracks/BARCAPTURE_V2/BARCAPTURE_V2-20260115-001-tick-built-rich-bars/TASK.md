@@ -16,7 +16,7 @@ Produce a minimal, implementation-ready plan for `barcapture_v2`: build bars dir
 - Reference implementations:
   - `research/shared/strategies/barcapture_v1/barcapture_v1/barcapture_v1.cs`
   - `research/shared/strategies/tickcapture_v1/tickcapture_v1/tickcapture_v1.cs`
-  - External example: `<your_path>/cAlgo/Sources/Robots/tickcapture_v1/tickcapture_v1/tickcapture_v1.cs`
+  - External example: `<cAlgo_path>/Sources/Robots/tickcapture_v1/tickcapture_v1/tickcapture_v1.cs`
 - Likely new strategy location (future implementation, not in this task):
   - `research/shared/strategies/barcapture_v2/`
 
