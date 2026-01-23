@@ -357,10 +357,8 @@ That keeps the core stable while still letting you move fast.
 
 In this repo, you can see that pattern clearly in `research/workspaces/research_1/` where I let the agent build small “local instrumentation” tools, for example:
 
-- Orchestration helpers (queue/run work the core didn’t yet automate), e.g. `research/workspaces/research_1/legacy_root_scripts/run_sweep_sequential.py`
-- Live monitoring (progress + early top performers), e.g. `research/workspaces/research_1/legacy_root_scripts/monitor_sweep.py`
-- Post-run analysis (turn raw outputs into readable diagnostics), e.g. `research/workspaces/research_1/legacy_root_scripts/analyze_sweep_results.py`
 - Deterministic metrics extraction / reporting (small JSON/CSV artifacts instead of chat paste), e.g. `research/workspaces/research_1/research_log/tools/report_metrics.py`
+- Simple portfolio aggregation from multiple runs, e.g. `research/workspaces/research_1/research_log/tools/portfolio_curve.py`
 
 This matters because it:
 - keeps velocity high without destabilizing the core mid-research

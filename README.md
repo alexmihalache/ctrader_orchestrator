@@ -627,7 +627,7 @@ See the “Limits + when not to use this” section in [documentation/ARTICLE_v2
 - **Discussions**: Questions and community support
 - **Full Article**: [documentation/ARTICLE_v2.md](documentation/ARTICLE_v2.md) - The complete story
 
-**Author**: [Your Name / GitHub Profile]
+**Author**: [Alex Mihalache](https://github.com/alexmihalache)
 
 ---
 

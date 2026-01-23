@@ -610,3 +610,19 @@ TRK: INFO_THEORY_FEATURES_NAS100_SB
   - cmd: `cd <repo_root> && git remote -v`
 - 2026-01-23T17:14:23Z ts=1769188463 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=e90a20d2-224d-4d38-9155-eb1001aeee58 perm=allow reason=allow
   - cmd: `cd <repo_root> && git add -A && git commit -m "$(cat <<'EOF'`
+- 2026-01-23T17:37:54Z ts=1769189874 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=f2e57435-e77f-4f8f-bc9c-abe9ecfe2c3a perm=allow reason=allow
+  - cmd: `<your_path>/sync_to_public.sh`
+- 2026-01-23T17:42:17Z ts=1769190137 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=f2e57435-e77f-4f8f-bc9c-abe9ecfe2c3a perm=allow reason=allow
+  - cmd: `cd <repo_root> && git status --short | head -60 && git diff --stat | head -80 && git remote -v`
+- 2026-01-23T17:42:23Z ts=1769190143 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=f2e57435-e77f-4f8f-bc9c-abe9ecfe2c3a perm=allow reason=allow
+  - cmd: `cd <repo_root> && git add -A && git commit -m "$(cat <<'EOF'`
+- 2026-01-23T17:46:50Z ts=1769190410 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=613b40cf-3790-4742-b8eb-57dbbf528200 perm=allow reason=allow
+  - cmd: `chmod +x "<repo_root>/local/sync_to_public.sh" && bash -n "<repo_root>/local/sync_to_public.sh" && echo "O…`
+- 2026-01-23T17:46:53Z ts=1769190413 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=613b40cf-3790-4742-b8eb-57dbbf528200 perm=allow reason=allow
+  - cmd: `test -f "<your_path>/sync_to_public.sh" && echo "ERROR: still exists" || echo "OK: removed"`
+- 2026-01-23T17:46:58Z ts=1769190418 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=613b40cf-3790-4742-b8eb-57dbbf528200 perm=allow reason=allow
+  - cmd: `cd <repo_root> && git status --short | head -50 && git status --ignored --short | grep -E "local/sync_to_public\.sh|SYNC_WORKFLOW\.md|SYNC_QUIC…`
+- 2026-01-23T17:47:25Z ts=1769190445 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=613b40cf-3790-4742-b8eb-57dbbf528200 perm=allow reason=allow
+  - cmd: `cd <repo_root> && git check-ignore -v local/sync_to_public.sh || echo "NOT_IGNORED"`
+- 2026-01-23T17:50:52Z ts=1769190652 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=8ec3081e-c656-4f9e-aaf2-219fb9a6decb perm=allow reason=allow
+  - cmd: `<repo_root>/local/sync_to_public.sh`
