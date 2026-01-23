@@ -137,7 +137,7 @@ TRK: INFO_THEORY_FEATURES_NAS100_SB
 - 2026-01-20T08:04:00Z ts=1768896240 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=42ac3374-6c0c-4092-9967-d9131891cd9d perm=allow reason=allow
   - cmd: `cd <repo_root> && git status --short | wc -l`
 - 2026-01-20T08:04:08Z ts=1768896248 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=42ac3374-6c0c-4092-9967-d9131891cd9d perm=allow reason=allow
-  - cmd: `cd <repo_root> && grep "<your_path>" documentation/ARTICLE_v2.md documentation/README.md documentation/TWI…`
+  - cmd: `cd <repo_root> && grep "<your_path>" documentation/ARTICLE_v2.md documentation/README.md documentation/ARTICLE_v2.md documentation/TWI…`
 - 2026-01-20T08:04:08Z ts=1768896248 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=42ac3374-6c0c-4092-9967-d9131891cd9d perm=allow reason=allow
   - cmd: `cd <repo_root> && git diff --stat`
 - 2026-01-20T08:04:20Z ts=1768896260 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=42ac3374-6c0c-4092-9967-d9131891cd9d perm=allow reason=allow
@@ -480,3 +480,119 @@ TRK: INFO_THEORY_FEATURES_NAS100_SB
   - cmd: `cd <repo_root> && git diff --stat SYNC_WORKFLOW.md SYNC_QUICK_REFERENCE.md | cat`
 - 2026-01-23T15:58:05Z ts=1769183885 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=2caa0030-737e-41cc-9aac-415a56c528f8 perm=allow reason=allow
   - cmd: `cd <repo_root> && git status --short | head -50`
+- 2026-01-23T16:00:22Z ts=1769184022 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=cfa57625-1637-4c68-92a9-f9b63cb72dfd perm=allow reason=allow
+  - cmd: `cd <repo_root> && git status --short`
+- 2026-01-23T16:00:22Z ts=1769184022 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=cfa57625-1637-4c68-92a9-f9b63cb72dfd perm=allow reason=allow
+  - cmd: `cd <repo_root> && git diff --stat`
+- 2026-01-23T16:00:24Z ts=1769184024 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=cfa57625-1637-4c68-92a9-f9b63cb72dfd perm=allow reason=allow
+  - cmd: `cd <repo_root> && git branch --show-current && git log --oneline -10`
+- 2026-01-23T16:03:13Z ts=1769184193 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=cfa57625-1637-4c68-92a9-f9b63cb72dfd perm=allow reason=allow
+  - cmd: `bash -n <your_path>/sync_to_public.sh`
+- 2026-01-23T16:03:15Z ts=1769184195 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=cfa57625-1637-4c68-92a9-f9b63cb72dfd perm=allow reason=allow
+  - cmd: `<your_path>/sync_to_public.sh`
+- 2026-01-23T16:07:00Z ts=1769184420 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=cfa57625-1637-4c68-92a9-f9b63cb72dfd perm=allow reason=allow
+  - cmd: `python3 - <<'PY'`
+- 2026-01-23T16:07:24Z ts=1769184444 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=cfa57625-1637-4c68-92a9-f9b63cb72dfd perm=allow reason=allow
+  - cmd: `cd <repo_root> && git ls-files SYNC_WORKFLOW.md SYNC_QUICK_REFERENCE.md | cat`
+- 2026-01-23T16:07:24Z ts=1769184444 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=cfa57625-1637-4c68-92a9-f9b63cb72dfd perm=allow reason=allow
+  - cmd: `cd <repo_root> && git remote -v || true`
+- 2026-01-23T16:07:24Z ts=1769184444 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=cfa57625-1637-4c68-92a9-f9b63cb72dfd perm=allow reason=allow
+  - cmd: `cd <repo_root> && git rm --cached -f SYNC_WORKFLOW.md SYNC_QUICK_REFERENCE.md`
+- 2026-01-23T16:07:29Z ts=1769184449 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=cfa57625-1637-4c68-92a9-f9b63cb72dfd perm=allow reason=allow
+  - cmd: `cd <repo_root> && git status --short | head -60`
+- 2026-01-23T16:07:30Z ts=1769184450 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=cfa57625-1637-4c68-92a9-f9b63cb72dfd perm=allow reason=allow
+  - cmd: `cd <repo_root> && git status --ignored --short | grep SYNC_ | head -20; true`
+- 2026-01-23T16:08:08Z ts=1769184488 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=cfa57625-1637-4c68-92a9-f9b63cb72dfd perm=allow reason=allow
+  - cmd: `<your_path>/sync_to_public.sh`
+- 2026-01-23T16:12:15Z ts=1769184735 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=cfa57625-1637-4c68-92a9-f9b63cb72dfd perm=allow reason=allow
+  - cmd: `cd <repo_root> && git status --ignored --short | grep SYNC_ | head -20; true`
+- 2026-01-23T16:12:28Z ts=1769184748 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=cfa57625-1637-4c68-92a9-f9b63cb72dfd perm=allow reason=allow
+  - cmd: `cd <repo_root> && git add -A`
+- 2026-01-23T16:12:30Z ts=1769184750 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=cfa57625-1637-4c68-92a9-f9b63cb72dfd perm=allow reason=allow
+  - cmd: `cd <repo_root> && git diff --cached --stat | head -80`
+- 2026-01-23T16:12:37Z ts=1769184757 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=cfa57625-1637-4c68-92a9-f9b63cb72dfd perm=allow reason=allow
+  - cmd: `cd <repo_root> && git diff --cached --stat | head -200`
+- 2026-01-23T16:12:46Z ts=1769184766 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=cfa57625-1637-4c68-92a9-f9b63cb72dfd perm=allow reason=allow
+  - cmd: `cd <repo_root> && git commit -m "$(cat <<'EOF'`
+- 2026-01-23T16:12:51Z ts=1769184771 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=cfa57625-1637-4c68-92a9-f9b63cb72dfd perm=allow reason=allow
+  - cmd: `cd <repo_root> && git remote add origin https://github.com/alexmihalache/ctrader_orchestrator.git`
+- 2026-01-23T16:12:51Z ts=1769184771 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=cfa57625-1637-4c68-92a9-f9b63cb72dfd perm=allow reason=allow
+  - cmd: `cd <repo_root> && git fetch origin`
+- 2026-01-23T16:12:52Z ts=1769184772 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=cfa57625-1637-4c68-92a9-f9b63cb72dfd perm=allow reason=allow
+  - cmd: `cd <repo_root> && git branch -r`
+- 2026-01-23T16:12:58Z ts=1769184778 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=cfa57625-1637-4c68-92a9-f9b63cb72dfd perm=allow reason=allow
+  - cmd: `cd <repo_root> && git log --oneline --decorate -3 origin/main && git log --oneline --decorate -3 HEAD`
+- 2026-01-23T16:13:04Z ts=1769184784 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=cfa57625-1637-4c68-92a9-f9b63cb72dfd perm=allow reason=allow
+  - cmd: `cd <repo_root> && git merge origin/main --allow-unrelated-histories`
+- 2026-01-23T16:13:31Z ts=1769184811 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=cfa57625-1637-4c68-92a9-f9b63cb72dfd perm=allow reason=allow
+  - cmd: `cd <repo_root> && git add LICENSE && git commit -m "$(cat <<'EOF'`
+- 2026-01-23T16:13:36Z ts=1769184816 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=cfa57625-1637-4c68-92a9-f9b63cb72dfd perm=allow reason=allow
+  - cmd: `cd <repo_root> && git push -u origin master:main`
+- 2026-01-23T16:13:37Z ts=1769184817 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=cfa57625-1637-4c68-92a9-f9b63cb72dfd perm=allow reason=allow
+  - cmd: `cd <repo_root> && git ls-remote --heads origin main`
+- 2026-01-23T16:13:40Z ts=1769184820 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=cfa57625-1637-4c68-92a9-f9b63cb72dfd perm=allow reason=allow
+  - cmd: `cd <repo_root> && git status`
+- 2026-01-23T16:16:16Z ts=1769184976 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=130fdc84-9426-4c8d-8557-85a5f432131b perm=allow reason=allow
+  - cmd: `cd <repo_root> && git remote set-url origin https://alexmihalache@github.com/alexmihalache/ctrader_orchestrator.git && git push -u origin maste…`
+- 2026-01-23T16:37:58Z ts=1769186278 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=3d0d7d69-43a8-4055-b5a0-137f32d8ab96 perm=allow reason=allow
+  - cmd: `cd <repo_root> && git status --short | head -60`
+- 2026-01-23T16:39:37Z ts=1769186377 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=5ef4baf0-8d3a-44f4-8d40-55d9a7c126df perm=allow reason=allow
+  - cmd: `cd <repo_root> && git status --short && git branch --show-current`
+- 2026-01-23T16:39:37Z ts=1769186377 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=5ef4baf0-8d3a-44f4-8d40-55d9a7c126df perm=allow reason=allow
+  - cmd: `cd <repo_root> && git diff --stat`
+- 2026-01-23T16:39:38Z ts=1769186378 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=5ef4baf0-8d3a-44f4-8d40-55d9a7c126df perm=allow reason=allow
+  - cmd: `cd <repo_root> && git log --oneline -5`
+- 2026-01-23T16:39:45Z ts=1769186385 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=5ef4baf0-8d3a-44f4-8d40-55d9a7c126df perm=allow reason=allow
+  - cmd: `cd <repo_root> && git add -A && git commit -m "$(cat <<'EOF'`
+- 2026-01-23T16:39:48Z ts=1769186388 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=5ef4baf0-8d3a-44f4-8d40-55d9a7c126df perm=allow reason=allow
+  - cmd: `cd <repo_root> && git push origin master:main`
+- 2026-01-23T16:40:31Z ts=1769186431 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=5ef4baf0-8d3a-44f4-8d40-55d9a7c126df perm=allow reason=allow
+  - cmd: `cd <repo_root> && git status --short | head -50`
+- 2026-01-23T16:40:38Z ts=1769186438 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=5ef4baf0-8d3a-44f4-8d40-55d9a7c126df perm=allow reason=allow
+  - cmd: `cd <repo_root> && git add docs/RUNBOOK.md && git commit -m "$(cat <<'EOF'`
+- 2026-01-23T16:45:04Z ts=1769186704 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=4aad5e94-2127-489e-a6f6-cd38dafff036 perm=allow reason=allow
+  - cmd: `cd <repo_root> && git add -A && git commit -m "$(cat <<'EOF'`
+- 2026-01-23T16:45:05Z ts=1769186705 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=4aad5e94-2127-489e-a6f6-cd38dafff036 perm=allow reason=allow
+  - cmd: `cd <repo_root> && git push origin master:main`
+- 2026-01-23T16:45:07Z ts=1769186707 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=4aad5e94-2127-489e-a6f6-cd38dafff036 perm=allow reason=allow
+  - cmd: `cd <repo_root> && git status`
+- 2026-01-23T16:49:28Z ts=1769186968 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=21f5dc5b-4a6c-4481-a310-69bc56f89cb3 perm=allow reason=allow
+  - cmd: `rm -rf "<repo_root>/docs/context/tracks/GATE_EXEC" "<repo_root>/docs/results/tracks/GATE_EXEC" "/Users/ale…`
+- 2026-01-23T16:49:45Z ts=1769186985 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=21f5dc5b-4a6c-4481-a310-69bc56f89cb3 perm=allow reason=allow
+  - cmd: `cd <repo_root> && git status --short | head -80`
+- 2026-01-23T16:49:48Z ts=1769186988 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=21f5dc5b-4a6c-4481-a310-69bc56f89cb3 perm=allow reason=allow
+  - cmd: `test -d <repo_root>/docs/context/tracks/GATE_EXEC && echo "ERROR" || echo "OK docs/context removed"; test -d <your_path>/ctrader_orche…`
+- 2026-01-23T16:49:53Z ts=1769186993 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=21f5dc5b-4a6c-4481-a310-69bc56f89cb3 perm=allow reason=allow
+  - cmd: `cd <repo_root> && git add -A && git commit -m "$(cat <<'EOF'`
+- 2026-01-23T16:50:02Z ts=1769187002 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=21f5dc5b-4a6c-4481-a310-69bc56f89cb3 perm=allow reason=allow
+  - cmd: `cd <repo_root> && git status`
+- 2026-01-23T16:52:36Z ts=1769187156 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=be019140-559a-4425-90d1-0fe6a4582336 perm=allow reason=allow
+  - cmd: `cd <repo_root> && git branch --show-current && git remote -v && git log --oneline -3`
+- 2026-01-23T16:52:36Z ts=1769187156 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=be019140-559a-4425-90d1-0fe6a4582336 perm=allow reason=allow
+  - cmd: `git filter-repo --version`
+- 2026-01-23T16:52:36Z ts=1769187156 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=be019140-559a-4425-90d1-0fe6a4582336 perm=allow reason=allow
+  - cmd: `command -v brew && brew --version | head -n 1 || true`
+- 2026-01-23T16:52:42Z ts=1769187162 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=be019140-559a-4425-90d1-0fe6a4582336 perm=allow reason=allow
+  - cmd: `brew install git-filter-repo`
+- 2026-01-23T16:54:34Z ts=1769187274 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=be019140-559a-4425-90d1-0fe6a4582336 perm=allow reason=allow
+  - cmd: `git filter-repo --version`
+- 2026-01-23T16:54:43Z ts=1769187283 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=be019140-559a-4425-90d1-0fe6a4582336 perm=allow reason=allow
+  - cmd: `cd <repo_root> && git branch backup/pre-history-rewrite-$(date +%Y%m%d-%H%M%S)`
+- 2026-01-23T16:54:50Z ts=1769187290 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=be019140-559a-4425-90d1-0fe6a4582336 perm=allow reason=allow
+  - cmd: `cd <repo_root> && git filter-repo --force \`
+- 2026-01-23T16:55:01Z ts=1769187301 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=be019140-559a-4425-90d1-0fe6a4582336 perm=allow reason=allow
+  - cmd: `cd <repo_root> && git remote add origin git@github.com:alexmihalache/ctrader_orchestrator.git && git remote -v`
+- 2026-01-23T16:55:03Z ts=1769187303 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=be019140-559a-4425-90d1-0fe6a4582336 perm=allow reason=allow
+  - cmd: `cd <repo_root> && \`
+- 2026-01-23T16:55:04Z ts=1769187304 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=be019140-559a-4425-90d1-0fe6a4582336 perm=allow reason=allow
+  - cmd: `cd <repo_root> && git log --oneline -5 && git status`
+- 2026-01-23T16:55:10Z ts=1769187310 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=be019140-559a-4425-90d1-0fe6a4582336 perm=allow reason=allow
+  - cmd: `cd <repo_root> && git push --force origin master:main`
+- 2026-01-23T16:55:20Z ts=1769187320 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=be019140-559a-4425-90d1-0fe6a4582336 perm=allow reason=allow
+  - cmd: `cd <repo_root> && git ls-remote --heads origin main`
+- 2026-01-23T16:56:18Z ts=1769187378 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=c6bda0cf-14b7-4718-89be-261f3902cbe5 perm=allow reason=allow
+  - cmd: `cd <repo_root> && git remote -v && git branch --show-current && git status --short`
+- 2026-01-23T16:56:24Z ts=1769187384 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=c6bda0cf-14b7-4718-89be-261f3902cbe5 perm=allow reason=allow
+  - cmd: `cd <repo_root> && git remote set-url origin git@github.com:alexmihalache/cursor_domain_agent.git && git remote -v && git fetch origin`
+- 2026-01-23T16:56:31Z ts=1769187391 conv=a46213d0-687e-4401-8862-4cae988a90d5 gen=c6bda0cf-14b7-4718-89be-261f3902cbe5 perm=allow reason=allow
+  - cmd: `cd <repo_root> && git branch -u origin/main master && git status -sb`

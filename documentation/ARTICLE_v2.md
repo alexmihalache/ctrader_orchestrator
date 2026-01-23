@@ -1,5 +1,7 @@
 # Teaching AI Agents to Think Like Domain Experts (v2): A Quant Research “Idea Discovery” Loop
 
+Repo: [alexmihalache/cursor_domain_agent](https://github.com/alexmihalache/cursor_domain_agent)
+
 ## How to read this (pick your path)
 
 - **Curious builder / generalist**: read the **Main article** only.
