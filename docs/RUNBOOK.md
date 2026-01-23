@@ -97,3 +97,7 @@ Instead of reading hundreds of stop reports, use:
 Notes:
 - `commands.jsonl` is written by the `beforeShellExecution` hook (so it captures the command and gate decision, but not exit codes).
 - By default, the agent can’t read `commands.jsonl` into model context (it lives under tmp); use the durable rollup for review/resume.
+
+## Public repo doc policy (for sync)
+When syncing private → public, the public repo keeps **only** `documentation/ARTICLE_v2.md` as the long-form narrative.
+Legacy drafts/posts (e.g. `documentation/ARTICLE.md`, `documentation/LINKEDIN_POST.md`, `documentation/TWITTER_THREAD.md`, etc.) should be removed during sync, and any links updated to point at `documentation/ARTICLE_v2.md`.
